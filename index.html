@@ -143,7 +143,7 @@
       background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border);
       border-radius: var(--radius-xl); padding: 15px 20px; box-shadow: var(--shadow-card);
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .title-group h1 { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .live-pill {
@@ -154,7 +154,11 @@
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
     .title-group p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
-    .topbar-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .period-picker {
+      background: var(--bg-input); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--text-primary);
+      padding: 7px 11px; border-radius: var(--radius-md); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
     .clock-chip {
       background: var(--bg-subtle); border: 1px solid var(--border); padding: 8px 12px;
       border-radius: var(--radius-md); font-size: 12px; font-weight: 700; color: var(--text-secondary);
@@ -166,8 +170,27 @@
     }
     .btn-nota {
       background: linear-gradient(135deg, #eab308, #ca8a04); color: #0b1912; border: none;
-      padding: 9px 16px; border-radius: var(--radius-md); font-size: 12px; font-weight: 800; cursor: pointer;
+      padding: 9px 14px; border-radius: var(--radius-md); font-size: 12px; font-weight: 800; cursor: pointer;
     }
+    .btn-closebook {
+      background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none;
+      padding: 9px 14px; border-radius: var(--radius-md); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    .cycle-banner {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-card);
+    }
+    .cycle-info { font-size: 12.5px; color: var(--text-secondary); }
+    .cycle-info strong { color: var(--text-primary); }
+    .cycle-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cycle-tag {
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .cycle-tag.warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+    .cycle-tag.locked { background: rgba(244, 63, 94, 0.16); color: #fb7185; border-color: rgba(244, 63, 94, 0.35); }
 
     .view-section { display: none; }
     .view-section.active { display: block; }
@@ -195,7 +218,7 @@
     .chart-header h2 { font-size: 14.5px; font-weight: 700; }
     .chart-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
     .unit-tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary); }
-    .chart-canvas-wrap { position: relative; height: 255px; width: 100%; }
+    .chart-canvas-wrap { position: relative; height: 245px; width: 100%; }
 
     .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; margin-top: 16px; }
     .section-head h3 { font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; color: var(--text-secondary); }
@@ -221,7 +244,7 @@
     }
     .mini-box span { display: block; font-size: 11px; color: var(--text-secondary); font-weight: 700; }
     .mini-box strong { display: block; font-size: 15px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .mini-box small { display: block; font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+    .mini-box small { display: block; font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
 
     .panel {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl);
@@ -352,7 +375,7 @@
       <div style="width:30px;height:30px;border-radius:8px;background:#10b981;display:grid;place-items:center;font-weight:800;">BJ</div>
       <div>
         <div style="font-size:13px;font-weight:800;">UD. BERAS JASMINE</div>
-        <div style="font-size:10px;color:#a7f3d0;">Rice Business Control Center</div>
+        <div style="font-size:10px;color:#a7f3d0;">Siklus Tgl 1 – 28</div>
       </div>
     </div>
     <button class="hamburger-btn" onclick="toggleDrawer()">☰ Menu</button>
@@ -367,18 +390,18 @@
         <div>
           <div class="brand-name">BERAS JASMINE</div>
           <div class="brand-tag">NGEUNAH • TALUN</div>
-          <div class="brand-motto">Kelola Hari Ini Untuk Masa Depan</div>
+          <div class="brand-motto">Siklus Buku Tgl 1 – 28</div>
         </div>
       </div>
 
       <nav class="nav-list">
         <button class="nav-btn active" data-view="dashboard" onclick="showDataView('dashboard', this)">📊 Dashboard</button>
-        <button class="nav-btn" data-view="modal" onclick="showDataView('modal', this)">💰 Pengelolaan Modal</button>
+        <button class="nav-btn" data-view="modal" onclick="showDataView('modal', this)">💰 Budget Modal Bulan Ini</button>
         <button class="nav-btn" data-view="gabah" onclick="showDataView('gabah', this)">🌾 Data Gabah Masuk</button>
         <button class="nav-btn" data-view="biaya" onclick="showDataView('biaya', this)">🧾 Biaya Operasional</button>
         <button class="nav-btn" data-view="keluar" onclick="showDataView('keluar', this)">🍚 Data Beras Keluar</button>
         <button class="nav-btn" data-view="po" onclick="showDataView('po', this)">📦 Purchase Order (PO)</button>
-        <button class="nav-btn" data-view="stoktrx" onclick="showDataView('stoktrx', this)">🏷️ Stok & Status Trx</button>
+        <button class="nav-btn" data-view="stoktrx" onclick="showDataView('stoktrx', this)">🏷️ Stok, Target & Tutup Buku</button>
         <button class="nav-btn" data-view="labarugi" onclick="showDataView('labarugi', this)">📈 Laporan & Rekap Laba Rugi</button>
         <button class="nav-btn" data-view="nota" onclick="showDataView('nota', this)">🧾 Nota Penjualan</button>
       </nav>
@@ -401,31 +424,45 @@
       </div>
 
       <div class="topbar-actions">
+        <input type="month" id="activePeriodInput" class="period-picker" onchange="changeActivePeriod(this.value)" title="Pilih Periode Bulan (Tgl 1 - 28)" />
         <div class="clock-chip" id="liveClock">-- --- ---- • --:--:--</div>
         <button class="btn-theme" id="themeBtn" onclick="toggleTheme()">☀️ Mode Terang</button>
+        <button class="btn-closebook" onclick="openCloseBookModal()">🔒 Tutup Buku Tgl 28</button>
         <button class="btn-nota" onclick="showDataView('nota')">🧾 NOTA</button>
       </div>
     </header>
+
+    <!-- BANNER SIKLUS TGL 1 - 28 -->
+    <div class="cycle-banner">
+      <div class="cycle-info" id="cycleBannerText">
+        Periode Aktif: <strong>01 – 28</strong> • Modal baru tiap awal bulan, sisa gabah/beras pindah jika belum habis di Tgl 28.
+      </div>
+      <div class="cycle-pills">
+        <span class="cycle-tag" id="pillStatusBuku">PERIODE BERJALAN</span>
+        <span class="cycle-tag" id="pillTargetGiling">Sisa Gabah: 0 Kg</span>
+        <span class="cycle-tag" id="pillTargetJual">Sisa Beras: 0 Kg</span>
+      </div>
+    </div>
 
     <!-- VIEW 1: DASHBOARD -->
     <section class="view-section active" id="view-dashboard">
       <div class="kpi-grid">
         <div class="kpi-card" style="--card-accent:#10b981; --icon-bg:rgba(16,185,129,0.14);">
-          <div class="kpi-top"><span class="kpi-label">Modal Masuk</span><div class="kpi-icon">💰</div></div>
+          <div class="kpi-top"><span class="kpi-label">Budget Modal Bulan Ini</span><div class="kpi-icon">💰</div></div>
           <div class="kpi-value" id="kpiModal">Rp 100.000.000</div>
-          <span class="kpi-badge badge-flat" id="kpiModalSub">Sisa kas: Rp 0</span>
+          <span class="kpi-badge badge-flat" id="kpiModalSub">Sisa budget: Rp 0</span>
         </div>
 
         <div class="kpi-card" style="--card-accent:#22c55e; --icon-bg:rgba(34,197,94,0.14);">
-          <div class="kpi-top"><span class="kpi-label">Gabah Masuk</span><div class="kpi-icon">🌾</div></div>
+          <div class="kpi-top"><span class="kpi-label">Gabah Bulan Ini</span><div class="kpi-icon">🌾</div></div>
           <div class="kpi-value" id="kpiGabahMasuk">0 Kg</div>
-          <span class="kpi-badge badge-up" id="kpiGabahSub">0 transaksi</span>
+          <span class="kpi-badge badge-up" id="kpiGabahSub">0 transaksi + 0 Kg sisa lalu</span>
         </div>
 
         <div class="kpi-card" style="--card-accent:#eab308; --icon-bg:rgba(234,179,8,0.15);">
-          <div class="kpi-top"><span class="kpi-label">Nilai Gabah</span><div class="kpi-icon">🏷️</div></div>
+          <div class="kpi-top"><span class="kpi-label">Belanja Gabah</span><div class="kpi-icon">🏷️</div></div>
           <div class="kpi-value" id="kpiNilaiGabah">Rp 0</div>
-          <span class="kpi-badge badge-flat">Total pembelian gabah</span>
+          <span class="kpi-badge badge-flat" id="kpiNilaiGabahSub">Pembelian gabah periode ini</span>
         </div>
 
         <div class="kpi-card" style="--card-accent:#38bdf8; --icon-bg:rgba(56,189,248,0.15);">
@@ -435,7 +472,7 @@
         </div>
 
         <div class="kpi-card" style="--card-accent:#a855f7; --icon-bg:rgba(168,85,247,0.15);">
-          <div class="kpi-top"><span class="kpi-label">Laba Bersih</span><div class="kpi-icon">📈</div></div>
+          <div class="kpi-top"><span class="kpi-label">Laba Bersih Bulan Ini</span><div class="kpi-icon">📈</div></div>
           <div class="kpi-value" id="kpiLaba">Rp 0</div>
           <span class="kpi-badge badge-flat" id="kpiMarginSub">Margin 0.0%</span>
         </div>
@@ -444,7 +481,7 @@
       <div class="charts-grid">
         <div class="chart-card">
           <div class="chart-header">
-            <div><h2>Gabah Masuk (Kg)</h2><div class="chart-sub">Akumulasi berat masuk per bulan</div></div>
+            <div><h2>Gabah Masuk per Bulan (Kg)</h2><div class="chart-sub">Akumulasi berat gabah masuk (siklus tgl 1–28)</div></div>
             <span class="unit-tag">Kg</span>
           </div>
           <div class="chart-canvas-wrap"><canvas id="chartGabah"></canvas></div>
@@ -452,7 +489,7 @@
 
         <div class="chart-card">
           <div class="chart-header">
-            <div><h2>Pendapatan vs Biaya vs Laba</h2><div class="chart-sub">Performa rekap bulanan (Jan – Jun)</div></div>
+            <div><h2>Pendapatan vs Biaya vs Laba</h2><div class="chart-sub">Perbandingan laba bersih bulanan</div></div>
             <span class="unit-tag">IDR</span>
           </div>
           <div class="chart-canvas-wrap"><canvas id="chartKeuangan"></canvas></div>
@@ -463,15 +500,15 @@
       <div class="actions-grid">
         <button class="action-card" style="--tile-color:#10b981; --tile-bg:rgba(16,185,129,0.15);" onclick="openFormOnly('gabah')">
           <div class="action-top"><div class="action-icon">➕</div><span>→</span></div>
-          <div><strong>INPUT GABAH</strong><span>Form tambah gabah masuk</span></div>
+          <div><strong>INPUT GABAH</strong><span>Tambah gabah masuk bulan ini</span></div>
         </button>
         <button class="action-card" style="--tile-color:#eab308; --tile-bg:rgba(234,179,8,0.16);" onclick="openFormOnly('keluar')">
           <div class="action-top"><div class="action-icon">🍚</div><span>→</span></div>
-          <div><strong>INPUT BERAS KELUAR</strong><span>Form tambah beras keluar</span></div>
+          <div><strong>INPUT BERAS KELUAR</strong><span>Tambah penjualan beras bulan ini</span></div>
         </button>
         <button class="action-card" style="--tile-color:#38bdf8; --tile-bg:rgba(56,189,248,0.15);" onclick="openFormOnly('biaya')">
           <div class="action-top"><div class="action-icon">💵</div><span>→</span></div>
-          <div><strong>TAMBAH BIAYA</strong><span>Form tambah biaya operasional</span></div>
+          <div><strong>TAMBAH BIAYA</strong><span>Tambah biaya operasional</span></div>
         </button>
         <button class="action-card" style="--tile-color:#f59e0b; --tile-bg:rgba(245,158,11,0.15);" onclick="openFormOnly('po')">
           <div class="action-top"><div class="action-icon">📦</div><span>→</span></div>
@@ -479,50 +516,50 @@
         </button>
         <button class="action-card" style="--tile-color:#34d399; --tile-bg:rgba(52,211,153,0.15);" onclick="showDataView('stoktrx')">
           <div class="action-top"><div class="action-icon">🏷️</div><span>→</span></div>
-          <div><strong>STOK & STATUS TRX</strong><span>Gabah, beras, lunas/utang</span></div>
+          <div><strong>TARGET & STOK</strong><span>Cek giling & jual sebelum tgl 28</span></div>
         </button>
-        <button class="action-card" style="--tile-color:#a855f7; --tile-bg:rgba(168,85,247,0.15);" onclick="showDataView('labarugi')">
-          <div class="action-top"><div class="action-icon">📉</div><span>→</span></div>
-          <div><strong>LAPORAN LABA RUGI</strong><span>Data laporan & rekap</span></div>
+        <button class="action-card" style="--tile-color:#f97316; --tile-bg:rgba(249,115,22,0.15);" onclick="openCloseBookModal()">
+          <div class="action-top"><div class="action-icon">🔒</div><span>→</span></div>
+          <div><strong>TUTUP BUKU TGL 28</strong><span>Kunci laba & pindah sisa stok</span></div>
         </button>
       </div>
 
-      <div class="section-head"><h3>Ringkasan Stok & Status Pembayaran</h3></div>
+      <div class="section-head"><h3>Target Habis Tgl 28 & Status Pembayaran Bulan Ini</h3></div>
       <div class="summary-strip">
         <div class="mini-box">
-          <span>STOK GABAH GUDANG</span>
+          <span>SISA GABAH BELUM GILING</span>
           <strong id="dashStokGabah">0 Kg</strong>
-          <small id="dashStokGabahSub">Masuk - terpakai giling</small>
+          <small id="dashStokGabahSub">Target 0 Kg sebelum tgl 28</small>
         </div>
         <div class="mini-box">
-          <span>STOK BERAS SIAP JUAL</span>
+          <span>SISA BERAS BELUM JUAL</span>
           <strong id="dashStokBeras">0 Kg</strong>
-          <small id="dashStokBerasSub">Penyesuaian + hasil giling - keluar</small>
+          <small id="dashStokBerasSub">Target 0 Kg sebelum tgl 28</small>
         </div>
         <div class="mini-box">
-          <span>STATUS LUNAS & PENDING</span>
+          <span>LUNAS & PENDING BULAN INI</span>
           <strong id="dashLunasPending">L: Rp 0 • P: Rp 0</strong>
-          <small>Gabah + Keluar + PO</small>
+          <small>Gabah + Keluar + PO periode ini</small>
         </div>
         <div class="mini-box">
-          <span>TOTAL UTANG / TEMPO</span>
+          <span>UTANG / TEMPO BULAN INI</span>
           <strong id="dashTotalUtang" style="color:#fb7185;">Rp 0</strong>
-          <small id="dashPoAktif">0 PO aktif</small>
+          <small id="dashPoAktif">0 PO periode ini</small>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: PENGELOLAAN MODAL -->
+    <!-- VIEW 2: PENGELOLAAN MODAL PER BULAN -->
     <section class="view-section" id="view-modal">
       <div class="panel">
         <div class="panel-toolbar">
           <div class="toolbar-left">
-            <h2>PENGELOLAAN MODAL</h2>
-            <p>Data alokasi modal masuk, belanja gabah maksimal, cadangan kas, dan proyeksi bulanan</p>
+            <h2>BUDGET MODAL BULAN <span id="lblModalPeriod"></span></h2>
+            <p>Modal di-set khusus per awal bulan (tidak tercampur sisa kas bulan lalu). Bulan depan bisa ganti ke Rp 150 jt dst.</p>
           </div>
           <div class="toolbar-right">
             <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
-            <button class="btn-ghost" onclick="resetModalConfig()">Reset Default</button>
+            <button class="btn-ghost" onclick="resetModalConfig()">Reset Rp 100 Jt</button>
           </div>
         </div>
 
@@ -530,7 +567,7 @@
           <div>
             <div class="form-grid">
               <div class="form-group full">
-                <label>I. MODAL MASUK BULAN INI (Rp)</label>
+                <label>I. BUDGET MODAL BARU BULAN INI (Rp)</label>
                 <input type="number" id="cfgModalMasuk" class="form-control" oninput="saveModalConfig()" />
               </div>
               <div class="form-group">
@@ -559,14 +596,14 @@
           <div class="table-wrap">
             <table class="kv-table">
               <tbody>
-                <tr><td>I. MODAL MASUK BULAN INI</td><td id="outModalMasuk">Rp 0</td></tr>
+                <tr><td>I. BUDGET MODAL BULAN INI (FRESH)</td><td id="outModalMasuk">Rp 0</td></tr>
                 <tr><td>III. JATAH MAKSIMAL BELANJA GABAH</td><td id="outJatahGabah">0</td></tr>
                 <tr><td>III. SIMPANAN CADANGAN KAS</td><td id="outSimpananKas">0</td></tr>
                 <tr><td>IV. Gaji Karyawan Tetap (1 orang)</td><td id="outEstGaji">0</td></tr>
                 <tr><td>IV. Operasional Umum (Air, Kopi, Izin, dll)</td><td id="outEstUmum">0</td></tr>
                 <tr><td>IV. Solar Mesin Giling (Estimasi)</td><td id="outEstSolar">0</td></tr>
                 <tr class="kv-total"><td>TOTAL PROYEKSI PENGELUARAN (IV)</td><td id="outTotalProyeksi">0</td></tr>
-                <tr class="kv-total"><td>SISA CADANGAN KAS AMAN</td><td id="outSisaCadangan">0</td></tr>
+                <tr class="kv-total"><td>SISA BUDGET BELANJA BULAN INI</td><td id="outSisaCadangan">0</td></tr>
               </tbody>
             </table>
           </div>
@@ -579,8 +616,8 @@
       <div class="panel">
         <div class="panel-toolbar">
           <div class="toolbar-left">
-            <h2>DATA GABAH MASUK</h2>
-            <p>Data transaksi pembelian gabah masuk (otomatis kirim ke Google Sheets)</p>
+            <h2>DATA GABAH MASUK (<span id="lblGabahPeriod"></span>)</h2>
+            <p>Menampilkan pembelian gabah pada periode aktif (siklus tanggal 1 – 28)</p>
           </div>
           <div class="toolbar-right">
             <select class="search-input" id="filterStatusGabah" onchange="renderGabahTable()">
@@ -614,7 +651,7 @@
             <tbody id="gabahTableBody"></tbody>
             <tfoot>
               <tr>
-                <td colspan="3">Total</td>
+                <td colspan="3">Total Bulan Ini</td>
                 <td class="num-right" id="footGabahBerat">0</td>
                 <td></td>
                 <td class="num-right" id="footGabahTotal">Rp0</td>
@@ -631,8 +668,8 @@
       <div class="panel">
         <div class="panel-toolbar">
           <div class="toolbar-left">
-            <h2>BIAYA OPERASIONAL</h2>
-            <p>Data pengeluaran operasional harian & bulanan (otomatis kirim ke Google Sheets)</p>
+            <h2>BIAYA OPERASIONAL (<span id="lblBiayaPeriod"></span>)</h2>
+            <p>Pengeluaran operasional pada periode aktif (siklus tanggal 1 – 28)</p>
           </div>
           <div class="toolbar-right">
             <input type="text" class="search-input" id="searchBiaya" placeholder="Cari kategori / deskripsi..." oninput="renderBiayaTable()" />
@@ -656,7 +693,7 @@
             <tbody id="biayaTableBody"></tbody>
             <tfoot>
               <tr>
-                <td colspan="3">Total</td>
+                <td colspan="3">Total Bulan Ini</td>
                 <td class="num-right" id="footBiayaTotal">0</td>
                 <td colspan="2"></td>
               </tr>
@@ -671,8 +708,8 @@
       <div class="panel">
         <div class="panel-toolbar">
           <div class="toolbar-left">
-            <h2>DATA BERAS KELUAR</h2>
-            <p>Data penjualan beras & produk sampingan (otomatis kirim ke Google Sheets)</p>
+            <h2>DATA BERAS KELUAR (<span id="lblKeluarPeriod"></span>)</h2>
+            <p>Penjualan beras & produk sampingan pada periode aktif (siklus tanggal 1 – 28)</p>
           </div>
           <div class="toolbar-right">
             <select class="search-input" id="filterStatusKeluar" onchange="renderKeluarTable()">
@@ -693,10 +730,10 @@
               <tr>
                 <th>Tanggal</th>
                 <th>Nama Pelanggan</th>
-                <th>Jenis Barang (Beras Super/Beras Biasa/Dedak/Sekam)</th>
+                <th>Jenis Barang</th>
                 <th class="num-right">Jumlah (Kg/Sak)</th>
                 <th class="num-right">Harga Satuan (Rp)</th>
-                <th class="num-right">Total Omzet (Otomatis)</th>
+                <th class="num-right">Total Omzet</th>
                 <th class="num-center">Status</th>
                 <th>Keterangan</th>
                 <th class="num-center">Aksi</th>
@@ -705,7 +742,7 @@
             <tbody id="keluarTableBody"></tbody>
             <tfoot>
               <tr>
-                <td colspan="3">Total</td>
+                <td colspan="3">Total Bulan Ini</td>
                 <td class="num-right" id="footKeluarQty">0</td>
                 <td></td>
                 <td class="num-right" id="footKeluarOmzet">0</td>
@@ -722,8 +759,8 @@
       <div class="panel">
         <div class="panel-toolbar">
           <div class="toolbar-left">
-            <h2>PURCHASE ORDER (PO)</h2>
-            <p>Kelola pesanan pembelian gabah / beras / karung & pantau status LUNAS, PENDING, atau UTANG</p>
+            <h2>PURCHASE ORDER (PO) (<span id="lblPoPeriod"></span>)</h2>
+            <p>Pesanan pembelian & status pembayaran (LUNAS / PENDING / UTANG)</p>
           </div>
           <div class="toolbar-right">
             <select class="search-input" id="filterStatusPO" onchange="renderPOTable()">
@@ -755,7 +792,7 @@
             <tbody id="poTableBody"></tbody>
             <tfoot>
               <tr>
-                <td colspan="4">Total PO</td>
+                <td colspan="4">Total PO Bulan Ini</td>
                 <td class="num-right" id="footPoQty">0</td>
                 <td></td>
                 <td class="num-right" id="footPoTotal">Rp 0</td>
@@ -767,38 +804,43 @@
       </div>
     </section>
 
-    <!-- VIEW 7: STOK GABAH & BERAS + REKAP STATUS TRANSAKSI -->
+    <!-- VIEW 7: STOK, TARGET TGL 28 & RIWAYAT TUTUP BUKU -->
     <section class="view-section" id="view-stoktrx">
       <div class="panel">
         <div class="panel-toolbar">
           <div class="toolbar-left">
-            <h2>STOK GABAH & BERAS + STATUS TRANSAKSI</h2>
-            <p>Pantau estimasi stok gudang serta rekap transaksi berstatus LUNAS, PENDING, dan UTANG</p>
+            <h2>TARGET TGL 1 – 28, STOK MENGENDAP & TUTUP BUKU</h2>
+            <p>Pastikan gabah tergiling semua & beras terjual habis sebelum tgl 28. Sisa yang mengendap otomatis pindah ke bulan depan saat Tutup Buku.</p>
           </div>
           <div class="toolbar-right">
+            <button class="btn-closebook" onclick="openCloseBookModal()">🔒 Tutup Buku Tgl 28</button>
             <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
           </div>
         </div>
 
         <div class="sub-grid-2">
           <div class="panel" style="margin-bottom:0;">
-            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Pengaturan Stok & Rendemen Giling</h3>
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Catatan Giling & Stok Pindahan Bulan Ini</h3>
             <div class="form-grid">
               <div class="form-group">
-                <label>Stok Awal Gabah (Kg)</label>
+                <label>Sisa Gabah Pindahan Bulan Lalu (Kg)</label>
                 <input type="number" id="cfgStokAwalGabah" class="form-control" oninput="saveStokConfig()" />
               </div>
               <div class="form-group">
-                <label>Gabah Terpakai / Digiling (Kg)</label>
+                <label>Gabah Sudah Digiling Bulan Ini (Kg)</label>
                 <input type="number" id="cfgGabahDigiling" class="form-control" oninput="saveStokConfig()" />
               </div>
               <div class="form-group">
-                <label>Stok Awal Beras (Kg)</label>
+                <label>Sisa Beras Pindahan Bulan Lalu (Kg)</label>
                 <input type="number" id="cfgStokAwalBeras" class="form-control" oninput="saveStokConfig()" />
               </div>
               <div class="form-group">
-                <label>Hasil Giling Beras Tambahan (Kg)</label>
+                <label>Hasil Giling Jadi Beras Bulan Ini (Kg)</label>
                 <input type="number" id="cfgHasilGilingBeras" class="form-control" oninput="saveStokConfig()" />
+              </div>
+              <div class="form-group full">
+                <label>Nilai HPP Stok Pindahan Bulan Lalu (Rp)</label>
+                <input type="number" id="cfgCarryHppRp" class="form-control" oninput="saveStokConfig()" />
               </div>
             </div>
           </div>
@@ -806,38 +848,62 @@
           <div class="table-wrap">
             <table class="kv-table">
               <tbody>
-                <tr><td>Total Gabah Masuk (Dari Tabel)</td><td id="stTotalGabahMasuk">0 Kg</td></tr>
-                <tr><td>Gabah Terpakai Giling</td><td id="stGabahDigiling">0 Kg</td></tr>
-                <tr class="kv-total"><td>ESTIMASI SISA STOK GABAH</td><td id="stSisaGabah">0 Kg</td></tr>
-                <tr><td>Stok Awal + Hasil Giling Beras</td><td id="stMasukBeras">0 Kg</td></tr>
-                <tr><td>Total Beras / Produk Keluar</td><td id="stBerasKeluar">0 Kg</td></tr>
-                <tr class="kv-total"><td>ESTIMASI SISA STOK BERAS</td><td id="stSisaBeras">0 Kg</td></tr>
+                <tr><td>Sisa Gabah Bulan Lalu + Gabah Masuk Bulan Ini</td><td id="stTotalGabahMasuk">0 Kg</td></tr>
+                <tr><td>Gabah Sudah Digiling Bulan Ini</td><td id="stGabahDigiling">0 Kg</td></tr>
+                <tr class="kv-total"><td>SISA GABAH BELUM TERGILING (TARGET 0 KG)</td><td id="stSisaGabah">0 Kg</td></tr>
+                <tr><td>Sisa Beras Bulan Lalu + Hasil Giling Bulan Ini</td><td id="stMasukBeras">0 Kg</td></tr>
+                <tr><td>Beras Terjual / Keluar Bulan Ini</td><td id="stBerasKeluar">0 Kg</td></tr>
+                <tr class="kv-total"><td>SISA BERAS BELUM TERJUAL (TARGET 0 KG)</td><td id="stSisaBeras">0 Kg</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="summary-strip" style="margin-top:16px;">
+        <div class="summary-strip" style="margin-top:16px; margin-bottom:18px;">
           <div class="mini-box">
-            <span>TOTAL LUNAS</span>
+            <span>TOTAL LUNAS BULAN INI</span>
             <strong id="stValLunas" style="color:#10b981;">Rp 0</strong>
             <small>Gabah + Keluar + PO</small>
           </div>
           <div class="mini-box">
-            <span>TOTAL PENDING</span>
+            <span>TOTAL PENDING BULAN INI</span>
             <strong id="stValPending" style="color:#fbbf24;">Rp 0</strong>
-            <small>Menunggu konfirmasi/bayar</small>
+            <small>Menunggu pelunasan</small>
           </div>
           <div class="mini-box">
-            <span>TOTAL UTANG / PIUTANG</span>
+            <span>TOTAL UTANG / TEMPO</span>
             <strong id="stValUtang" style="color:#fb7185;">Rp 0</strong>
-            <small>Perlu ditindaklanjuti</small>
+            <small>Tagihan belum lunas</small>
           </div>
           <div class="mini-box">
-            <span>JUMLAH ITEM PO</span>
-            <strong id="stCountPO">0 PO</strong>
-            <small>Tersimpan lokal & antrean</small>
+            <span>STATUS BUKU PERIODE INI</span>
+            <strong id="stBookState">TERBUKA</strong>
+            <small id="stBookNote">Tutup buku setiap tgl 28</small>
           </div>
+        </div>
+
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>RIWAYAT TUTUP BUKU BULANAN (TGL 28)</h2>
+            <p>Arsip laba bersih per bulan & sisa stok yang dipindahkan ke bulan berikutnya</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Periode</th>
+                <th>Tgl Tutup Buku</th>
+                <th class="num-right">Budget Modal</th>
+                <th class="num-right">Pendapatan</th>
+                <th class="num-right">Total HPP & Biaya</th>
+                <th class="num-right">Laba Bersih</th>
+                <th class="num-right">Sisa Gabah Pindah</th>
+                <th class="num-right">Sisa Beras Pindah</th>
+              </tr>
+            </thead>
+            <tbody id="closedBooksBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -847,8 +913,8 @@
       <div class="panel">
         <div class="panel-toolbar">
           <div class="toolbar-left">
-            <h2>LAPORAN LABA RUGI</h2>
-            <p>Ringkasan pendapatan, HPP, biaya tetap/overhead, laba bersih, dan margin keuntungan</p>
+            <h2>LAPORAN LABA RUGI BULAN <span id="lblLrPeriod"></span></h2>
+            <p>Perhitungan laba bersih murni per siklus bulan (tgl 1 – 28)</p>
           </div>
           <div class="toolbar-right">
             <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
@@ -858,13 +924,13 @@
         <div class="table-wrap" style="margin-bottom:18px;">
           <table class="kv-table">
             <tbody>
-              <tr><td><strong>I. PENDAPATAN</strong> — Penjualan Beras & Produk Sampingan</td><td id="lrPendapatan">0</td></tr>
+              <tr><td><strong>I. PENDAPATAN</strong> — Penjualan Beras & Produk Sampingan Bulan Ini</td><td id="lrPendapatan">0</td></tr>
               <tr class="kv-total"><td>TOTAL PENDAPATAN (A)</td><td id="lrTotalPendapatan">0</td></tr>
-              <tr><td><strong>II. HARGA POKOK PENJUALAN (HPP)</strong> — Pembelian Gabah & HPP</td><td id="lrHppGabah">Rp 0</td></tr>
+              <tr><td><strong>II. HPP</strong> — Belanja Gabah Bulan Ini + HPP Stok Pindahan</td><td id="lrHppGabah">Rp 0</td></tr>
               <tr class="kv-total"><td>TOTAL HPP (B)</td><td id="lrTotalHpp">0</td></tr>
               <tr class="kv-total"><td>III. LABA KOTOR (A - B)</td><td id="lrLabaKotor">0</td></tr>
-              <tr><td>IV. BIAYA TETAP (OVERHEAD) — Total Biaya Operasional</td><td id="lrBiayaOperasional">0</td></tr>
-              <tr class="kv-total"><td>V. LABA BERSIH (C - D)</td><td id="lrLabaBersih">0</td></tr>
+              <tr><td>IV. BIAYA OPERASIONAL BULAN INI</td><td id="lrBiayaOperasional">0</td></tr>
+              <tr class="kv-total"><td>V. LABA BERSIH BULAN INI (C - D)</td><td id="lrLabaBersih">0</td></tr>
               <tr><td>(F) MARGIN KEUNTUNGAN (%)</td><td id="lrMargin">0.0%</td></tr>
             </tbody>
           </table>
@@ -872,8 +938,8 @@
 
         <div class="panel-toolbar">
           <div class="toolbar-left">
-            <h2>REKAP LABA RUGI</h2>
-            <p>Posisi modal, pengeluaran, sisa kas, dan rekap bulanan</p>
+            <h2>POSISI BUDGET MODAL & REKAP ANTARBULAN</h2>
+            <p>Budget modal awal bulan vs realisasi pengeluaran bulan berjalan</p>
           </div>
         </div>
 
@@ -881,10 +947,10 @@
           <div class="table-wrap">
             <table class="kv-table">
               <tbody>
-                <tr><td>Modal Awal / Jatah Belanja</td><td id="rkModalAwal">0</td></tr>
-                <tr><td>Total Pengeluaran (Gabah + Operasional)</td><td id="rkTotalPengeluaran">Rp 0</td></tr>
-                <tr><td>Sisa Modal / Sisa Kas</td><td id="rkSisaKas">Rp 0</td></tr>
-                <tr class="kv-total"><td>Laba Bersih Akhir</td><td id="rkLabaAkhir">Rp 0</td></tr>
+                <tr><td>Budget Modal Bulan Ini (Fresh Start)</td><td id="rkModalAwal">0</td></tr>
+                <tr><td>Total Belanja Gabah + Biaya Operasional</td><td id="rkTotalPengeluaran">Rp 0</td></tr>
+                <tr><td>Sisa Budget Modal Bulan Ini</td><td id="rkSisaKas">Rp 0</td></tr>
+                <tr class="kv-total"><td>Laba Bersih Bulan Ini</td><td id="rkLabaAkhir">Rp 0</td></tr>
               </tbody>
             </table>
           </div>
@@ -893,11 +959,11 @@
             <table>
               <thead>
                 <tr>
-                  <th>Bulan</th>
-                  <th class="num-right">Gabah Masuk (Kg)</th>
+                  <th>Periode</th>
+                  <th class="num-right">Gabah (Kg)</th>
                   <th class="num-right">Pendapatan</th>
-                  <th class="num-right">Biaya</th>
-                  <th class="num-right">Laba</th>
+                  <th class="num-right">Biaya+HPP</th>
+                  <th class="num-right">Laba Bersih</th>
                 </tr>
               </thead>
               <tbody id="rekapBulananBody"></tbody>
@@ -925,13 +991,13 @@
           <div class="form-grid">
             <div class="form-group">
               <label>No. Nota</label>
-              <input type="text" id="notaNo" class="form-control" value="NT-090926-01" oninput="updateNotaPreview()" />
+              <input type="text" id="notaNo" class="form-control" value="NT-01" oninput="updateNotaPreview()" />
             </div>
             <div class="form-group">
               <label>Tanggal</label>
-              <input type="date" id="notaTanggal" class="form-control" value="2026-09-09" oninput="updateNotaPreview()" />
+              <input type="date" id="notaTanggal" class="form-control" oninput="updateNotaPreview()" />
             </div>
-            <div class="form-group">
+            <div class="form-group full">
               <label>Nama Pelanggan</label>
               <input type="text" id="notaPelanggan" class="form-control" placeholder="Nama pelanggan..." oninput="updateNotaPreview()" />
             </div>
@@ -966,8 +1032,8 @@
               <p>Pusat Grosir & Eceran Beras Kualitas Super</p>
               <p>085888777653</p>
             </div>
-            <div class="nota-row"><span>No. Nota</span><span id="pNoNota">: NT-090926-01</span></div>
-            <div class="nota-row"><span>Tanggal</span><span id="pTanggal">: 09/09/2026</span></div>
+            <div class="nota-row"><span>No. Nota</span><span id="pNoNota">: NT-01</span></div>
+            <div class="nota-row"><span>Tanggal</span><span id="pTanggal">: -</span></div>
             <div class="nota-row"><span>Nama Pelanggan</span><span id="pPelanggan">: -</span></div>
             <div class="nota-row"><span>Status</span><span id="pStatus">: LUNAS</span></div>
             <div class="nota-divider"></div>
@@ -996,6 +1062,47 @@
           <button type="submit" class="btn-save">Simpan & Kirim ke Sheets</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL TUTUP BUKU TGL 28 -->
+  <div class="modal-backdrop" id="closeBookModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Tutup Buku Periode <span id="cbPeriodTitle"></span> (Tgl 28)</h3>
+        <button class="modal-close" onclick="closeCloseBookModal()">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
+            Tutup buku akan mengunci catatan laba bersih bulan ini. <strong>Modal/kas tidak dipindahkan</strong> (bulan baru mulai dari budget modal fresh), sedangkan <strong>sisa gabah & beras yang belum habis akan dipindahkan</strong> sebagai stok awal bulan berikutnya.
+          </p>
+        </div>
+        <div class="form-group">
+          <label>Laba Bersih Periode Ini</label>
+          <input type="text" id="cbLabaPreview" class="form-control" readonly />
+        </div>
+        <div class="form-group">
+          <label>Budget Modal Bulan Depan (Rp)</label>
+          <input type="number" id="cbNextBudget" class="form-control" value="100000000" />
+        </div>
+        <div class="form-group">
+          <label>Sisa Gabah Pindah ke Bulan Depan (Kg)</label>
+          <input type="number" step="0.01" id="cbCarryGabah" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Sisa Beras Pindah ke Bulan Depan (Kg)</label>
+          <input type="number" step="0.01" id="cbCarryBeras" class="form-control" />
+        </div>
+        <div class="form-group full">
+          <label>Estimasi Nilai HPP Stok Pindahan (Rp)</label>
+          <input type="number" id="cbCarryHpp" class="form-control" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" onclick="closeCloseBookModal()">Batal</button>
+        <button type="button" class="btn-closebook" onclick="confirmCloseBook()">🔒 Kunci Tutup Buku & Buka Bulan Baru</button>
+      </div>
     </div>
   </div>
 
@@ -1028,12 +1135,14 @@
     const DEFAULT_APPS_SCRIPT_URL = "";
 
     const KEYS = {
-      modal: "beras_cc_modal_v1",
+      modalByPeriod: "beras_cc_modal_period_v2",
+      stokByPeriod: "beras_cc_stok_period_v2",
+      closedBooks: "beras_cc_closed_books_v2",
+      activePeriod: "beras_cc_active_period_v2",
       gabah: "beras_cc_gabah_v1",
       biaya: "beras_cc_biaya_v1",
       keluar: "beras_cc_keluar_v1",
       po: "beras_cc_po_v1",
-      stok: "beras_cc_stok_v1",
       gsUrl: "beras_cc_gs_url_v1",
       outbox: "beras_cc_gs_outbox_v1"
     };
@@ -1053,44 +1162,45 @@
       stokAwalGabah: 0,
       gabahDigiling: 0,
       stokAwalBeras: 0,
-      hasilGilingBeras: 0
+      hasilGilingBeras: 0,
+      carryHppRp: 0
     };
 
-    const SEED_GABAH = [
-      { id: 1, tanggal: "2026-09-07", supplier: "talun", jenis: "sarinah", berat: 1000, harga: 8000, kadarAir: 15, status: "LUNAS", keterangan: "panen" },
-      { id: 2, tanggal: "2026-09-08", supplier: "SAWAH TALUN", jenis: "SARINAH", berat: 1000, harga: 8000, kadarAir: 15, status: "LUNAS", keterangan: "25 KARUNG" },
-      { id: 3, tanggal: "2026-10-08", supplier: "WA ENDANG", jenis: "SARINAH", berat: 2000, harga: 7500, kadarAir: 15, status: "PENDING", keterangan: "50 KARUNG" },
-      { id: 4, tanggal: "2026-10-07", supplier: "petani talun", jenis: "sarinah", berat: 1000, harga: 7500, kadarAir: 60, status: "LUNAS", keterangan: "lunas" }
-    ];
+    function getCurrentYYYYMM() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
 
-    const SEED_BIAYA = [
-      { id: 101, tanggal: "2026-09-07", kategori: "listrik", deskripsi: "bulanan", jumlah: 100000, keterangan: "september" },
-      { id: 102, tanggal: "2026-09-08", kategori: "Gaji", deskripsi: "jaja", jumlah: 1500000, keterangan: "september" },
-      { id: 103, tanggal: "2026-09-08", kategori: "Solar", deskripsi: "minggu ke 2", jumlah: 500000, keterangan: "september" },
-      { id: 104, tanggal: "2026-09-08", kategori: "Ojek", deskripsi: "3 orang", jumlah: 100000, keterangan: "angkut gabah panen" },
-      { id: 105, tanggal: "2026-09-08", kategori: "Gaji", deskripsi: "1 bulan", jumlah: 2000000, keterangan: "september" }
-    ];
+    function getNextYYYYMM(ym) {
+      const [y, m] = ym.split("-").map(Number);
+      const nextM = m === 12 ? 1 : m + 1;
+      const nextY = m === 12 ? y + 1 : y;
+      return `${nextY}-${String(nextM).padStart(2, "0")}`;
+    }
 
-    const SEED_KELUAR = [
-      { id: 201, tanggal: "2023-10-02", pelanggan: "Toko Berkah - Pasar", jenis: "Beras Super (Premium)", jumlah: 2000, harga: 11500, status: "LUNAS", keterangan: "Dijual eceran/karung 25kg" },
-      { id: 202, tanggal: "2023-10-03", pelanggan: "Grosir Jaya - Kota", jenis: "Beras Biasa (Medium)", jumlah: 1500, harga: 10200, status: "UTANG", keterangan: "Partai besar" },
-      { id: 203, tanggal: "2023-10-04", pelanggan: "Bapak Tani (Peternak)", jenis: "Dedak Halus", jumlah: 5000, harga: 3500, status: "LUNAS", keterangan: "Ambil langsung" },
-      { id: 204, tanggal: "2023-10-04", pelanggan: "Pabrik Bata (Bakar)", jenis: "Sekam Padi", jumlah: 1000, harga: 5000, status: "PENDING", keterangan: "Per karung besar" },
-      { id: 205, tanggal: "2026-10-07", pelanggan: "cibodas", jenis: "beras sarinah", jumlah: 1000, harga: 14000, status: "LUNAS", keterangan: "lunas" }
-    ];
+    function formatPeriodLabel(ym) {
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const [y, m] = ym.split("-").map(Number);
+      return `${months[(m || 1) - 1]} ${y}`;
+    }
 
-    const SEED_PO = [
-      { id: 301, tanggal: "2026-10-10", noPo: "PO-001", pihak: "Kelompok Tani Talun", barang: "Gabah Sarinah", qty: 3000, harga: 7600, status: "PENDING" }
-    ];
+    function isDateInCycle(isoDate, ym) {
+      if (!isoDate || !isoDate.startsWith(ym + "-")) return false;
+      const day = parseInt(isoDate.split("-")[2], 10);
+      return day >= 1 && day <= 28;
+    }
 
-    const SEED_REKAP_BULANAN = [
-      { bulan: "Jan", gabah: 7500, pendapatan: 45000000, biaya: 30000000, laba: 15000000 },
-      { bulan: "Feb", gabah: 9200, pendapatan: 50000000, biaya: 32000000, laba: 18000000 },
-      { bulan: "Mar", gabah: 8000, pendapatan: 48000000, biaya: 29000000, laba: 19000000 },
-      { bulan: "Apr", gabah: 11500, pendapatan: 65000000, biaya: 40000000, laba: 25000000 },
-      { bulan: "Mei", gabah: 10200, pendapatan: 60000000, biaya: 38000000, laba: 22000000 },
-      { bulan: "Jun", gabah: 12500, pendapatan: 72500000, biaya: 43800000, laba: 28700000 }
-    ];
+    function isDateInMonthAnyDay(isoDate, ym) {
+      return Boolean(isoDate && isoDate.startsWith(ym + "-"));
+    }
+
+    function warnIfAfter28(isoDate) {
+      if (!isoDate) return;
+      const day = parseInt(isoDate.split("-")[2], 10);
+      if (day > 28) {
+        alert("Catatan: Tanggal transaksi di atas tgl 28. Sesuai aturan siklus Tgl 1–28, sebaiknya dicatat ke periode bulan berikutnya atau tutup buku dulu.");
+      }
+    }
 
     function normalizeStatus(st) {
       const up = String(st || "LUNAS").toUpperCase();
@@ -1103,31 +1213,49 @@
       return `<span class="status-badge ${cls}" title="Klik untuk ubah status" onclick="cycleStatus('${type}', ${id})">${norm}</span>`;
     }
 
-    function loadArray(key, seed) {
+    function loadArray(key, fallback = []) {
       try {
         const raw = localStorage.getItem(key);
         if (!raw) {
-          localStorage.setItem(key, JSON.stringify(seed));
-          return [...seed];
+          localStorage.setItem(key, JSON.stringify(fallback));
+          return [...fallback];
         }
         const arr = JSON.parse(raw);
-        return Array.isArray(arr) ? arr : [...seed];
+        return Array.isArray(arr) ? arr : [...fallback];
       } catch {
-        return [...seed];
+        return [...fallback];
       }
     }
 
-    function loadConfigObj(key, defObj) {
+    function loadMapObj(key) {
       try {
-        const raw = localStorage.getItem(key);
-        if (!raw) {
-          localStorage.setItem(key, JSON.stringify(defObj));
-          return { ...defObj };
-        }
-        return { ...defObj, ...JSON.parse(raw) };
+        return JSON.parse(localStorage.getItem(key) || "{}");
       } catch {
-        return { ...defObj };
+        return {};
       }
+    }
+
+    let activePeriod = localStorage.getItem(KEYS.activePeriod) || getCurrentYYYYMM();
+    let modalByPeriod = loadMapObj(KEYS.modalByPeriod);
+    let stokByPeriod = loadMapObj(KEYS.stokByPeriod);
+    let closedBooks = loadArray(KEYS.closedBooks, []);
+
+    let gabahList = loadArray(KEYS.gabah, []);
+    let biayaList = loadArray(KEYS.biaya, []);
+    let keluarList = loadArray(KEYS.keluar, []);
+    let poList = loadArray(KEYS.po, []);
+    let activeFormKind = null;
+
+    function getModalCfgFor(ym) {
+      return { ...DEFAULT_MODAL, ...(modalByPeriod[ym] || {}) };
+    }
+
+    function getStokCfgFor(ym) {
+      return { ...DEFAULT_STOK, ...(stokByPeriod[ym] || {}) };
+    }
+
+    function isPeriodClosed(ym) {
+      return closedBooks.some(b => b.period === ym);
     }
 
     function getSheetUrl() {
@@ -1228,14 +1356,6 @@
       closeSheetSettingsModal();
     }
 
-    let modalCfg = loadConfigObj(KEYS.modal, DEFAULT_MODAL);
-    let stokCfg = loadConfigObj(KEYS.stok, DEFAULT_STOK);
-    let gabahList = loadArray(KEYS.gabah, SEED_GABAH);
-    let biayaList = loadArray(KEYS.biaya, SEED_BIAYA);
-    let keluarList = loadArray(KEYS.keluar, SEED_KELUAR);
-    let poList = loadArray(KEYS.po, SEED_PO);
-    let activeFormKind = null;
-
     function fmtNum(n) { return Number(n || 0).toLocaleString("id-ID"); }
     function fmtRp(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
     function fmtPlainRp(n) { return "Rp" + Number(n || 0).toLocaleString("id-ID"); }
@@ -1258,6 +1378,14 @@
       document.getElementById("backdrop").classList.toggle("show");
     }
 
+    function changeActivePeriod(ym) {
+      if (!ym) return;
+      activePeriod = ym;
+      localStorage.setItem(KEYS.activePeriod, activePeriod);
+      populateModalInputs();
+      syncAll();
+    }
+
     function showDataView(viewName, btnEl = null) {
       document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
       const target = document.getElementById("view-" + viewName);
@@ -1275,16 +1403,26 @@
       if (viewName === "nota") updateNotaPreview();
     }
 
+    function getDefaultDateForActivePeriod() {
+      const now = new Date();
+      const curYm = getCurrentYYYYMM();
+      if (activePeriod === curYm) {
+        const d = Math.min(now.getDate(), 28);
+        return `${activePeriod}-${String(d).padStart(2, "0")}`;
+      }
+      return `${activePeriod}-01`;
+    }
+
     function openFormOnly(kind) {
       activeFormKind = kind;
       const box = document.getElementById("inputOnlyFields");
       const title = document.getElementById("formModalTitle");
-      const today = new Date().toISOString().split("T")[0];
+      const defDate = getDefaultDateForActivePeriod();
 
       if (kind === "gabah") {
-        title.textContent = "Form Input Gabah Masuk";
+        title.textContent = "Form Input Gabah Masuk (Siklus Tgl 1–28)";
         box.innerHTML = `
-          <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
+          <div class="form-group"><label>Tanggal (Tgl 1–28)</label><input type="date" id="mTanggal" class="form-control" value="${defDate}" required /></div>
           <div class="form-group"><label>Status Pembayaran</label><select id="mStatus" class="form-control"><option value="LUNAS">LUNAS</option><option value="PENDING">PENDING</option><option value="UTANG">UTANG</option></select></div>
           <div class="form-group"><label>Supplier/Petani</label><input type="text" id="mSupplier" class="form-control" placeholder="SAWAH TALUN" required /></div>
           <div class="form-group"><label>Jenis Gabah</label><input type="text" id="mJenis" class="form-control" placeholder="SARINAH" required /></div>
@@ -1295,9 +1433,9 @@
           <div class="preview-box"><span>Total Pembelian Gabah</span><strong id="mPreview">Rp 0</strong></div>
         `;
       } else if (kind === "keluar") {
-        title.textContent = "Form Input Beras Keluar";
+        title.textContent = "Form Input Beras Keluar (Siklus Tgl 1–28)";
         box.innerHTML = `
-          <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
+          <div class="form-group"><label>Tanggal (Tgl 1–28)</label><input type="date" id="mTanggal" class="form-control" value="${defDate}" required /></div>
           <div class="form-group"><label>Status Pembayaran</label><select id="mStatus" class="form-control"><option value="LUNAS">LUNAS</option><option value="PENDING">PENDING</option><option value="UTANG">UTANG</option></select></div>
           <div class="form-group"><label>Nama Pelanggan</label><input type="text" id="mPelanggan" class="form-control" placeholder="Nama pelanggan / toko" required /></div>
           <div class="form-group"><label>Jenis Barang</label><input type="text" id="mJenis" class="form-control" placeholder="Beras Super (Premium)" required /></div>
@@ -1309,7 +1447,7 @@
       } else if (kind === "biaya") {
         title.textContent = "Form Tambah Biaya Operasional";
         box.innerHTML = `
-          <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
+          <div class="form-group"><label>Tanggal (Tgl 1–28)</label><input type="date" id="mTanggal" class="form-control" value="${defDate}" required /></div>
           <div class="form-group"><label>Kategori Biaya</label><input type="text" id="mKategori" class="form-control" placeholder="Listrik / Gaji / Solar / Ojek" required /></div>
           <div class="form-group"><label>Deskripsi</label><input type="text" id="mDeskripsi" class="form-control" placeholder="Deskripsi pengeluaran" required /></div>
           <div class="form-group"><label>Jumlah Biaya (Rp)</label><input type="number" id="mJumlah" class="form-control" placeholder="100000" required /></div>
@@ -1318,8 +1456,8 @@
       } else if (kind === "po") {
         title.textContent = "Form Purchase Order (PO)";
         box.innerHTML = `
-          <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
-          <div class="form-group"><label>No. PO</label><input type="text" id="mNoPo" class="form-control" placeholder="PO-002" required /></div>
+          <div class="form-group"><label>Tanggal (Tgl 1–28)</label><input type="date" id="mTanggal" class="form-control" value="${defDate}" required /></div>
+          <div class="form-group"><label>No. PO</label><input type="text" id="mNoPo" class="form-control" placeholder="PO-01" required /></div>
           <div class="form-group"><label>Supplier / Pihak</label><input type="text" id="mPihak" class="form-control" placeholder="Nama supplier / petani" required /></div>
           <div class="form-group"><label>Barang</label><input type="text" id="mBarang" class="form-control" placeholder="Gabah / Beras / Karung" required /></div>
           <div class="form-group"><label>Qty (Kg)</label><input type="number" step="0.01" id="mQtyPo" class="form-control" placeholder="1000" oninput="calcModalPreview()" required /></div>
@@ -1352,10 +1490,13 @@
 
     async function submitFormOnly(e) {
       e.preventDefault();
+      const tglVal = document.getElementById("mTanggal").value;
+      warnIfAfter28(tglVal);
+
       if (activeFormKind === "gabah") {
         const entry = {
           id: Date.now(),
-          tanggal: document.getElementById("mTanggal").value,
+          tanggal: tglVal,
           supplier: document.getElementById("mSupplier").value.trim(),
           jenis: document.getElementById("mJenis").value.trim(),
           berat: parseFloat(document.getElementById("mBerat").value) || 0,
@@ -1370,7 +1511,7 @@
       } else if (activeFormKind === "keluar") {
         const entry = {
           id: Date.now(),
-          tanggal: document.getElementById("mTanggal").value,
+          tanggal: tglVal,
           pelanggan: document.getElementById("mPelanggan").value.trim(),
           jenis: document.getElementById("mJenis").value.trim(),
           jumlah: parseFloat(document.getElementById("mJumlah").value) || 0,
@@ -1384,7 +1525,7 @@
       } else if (activeFormKind === "biaya") {
         const entry = {
           id: Date.now(),
-          tanggal: document.getElementById("mTanggal").value,
+          tanggal: tglVal,
           kategori: document.getElementById("mKategori").value.trim(),
           deskripsi: document.getElementById("mDeskripsi").value.trim(),
           jumlah: parseFloat(document.getElementById("mJumlah").value) || 0,
@@ -1396,7 +1537,7 @@
       } else if (activeFormKind === "po") {
         const entry = {
           id: Date.now(),
-          tanggal: document.getElementById("mTanggal").value,
+          tanggal: tglVal,
           noPo: document.getElementById("mNoPo").value.trim(),
           pihak: document.getElementById("mPihak").value.trim(),
           barang: document.getElementById("mBarang").value.trim(),
@@ -1443,21 +1584,25 @@
     }
 
     function populateModalInputs() {
-      document.getElementById("cfgModalMasuk").value = modalCfg.modalMasuk;
-      document.getElementById("cfgPersenGabah").value = modalCfg.persenGabah;
-      document.getElementById("cfgCadanganRate").value = modalCfg.cadanganRate;
-      document.getElementById("cfgEstGaji").value = modalCfg.estGaji;
-      document.getElementById("cfgEstUmum").value = modalCfg.estUmum;
-      document.getElementById("cfgEstSolar").value = modalCfg.estSolar;
+      const mCfg = getModalCfgFor(activePeriod);
+      const sCfg = getStokCfgFor(activePeriod);
 
-      document.getElementById("cfgStokAwalGabah").value = stokCfg.stokAwalGabah;
-      document.getElementById("cfgGabahDigiling").value = stokCfg.gabahDigiling;
-      document.getElementById("cfgStokAwalBeras").value = stokCfg.stokAwalBeras;
-      document.getElementById("cfgHasilGilingBeras").value = stokCfg.hasilGilingBeras;
+      document.getElementById("cfgModalMasuk").value = mCfg.modalMasuk;
+      document.getElementById("cfgPersenGabah").value = mCfg.persenGabah;
+      document.getElementById("cfgCadanganRate").value = mCfg.cadanganRate;
+      document.getElementById("cfgEstGaji").value = mCfg.estGaji;
+      document.getElementById("cfgEstUmum").value = mCfg.estUmum;
+      document.getElementById("cfgEstSolar").value = mCfg.estSolar;
+
+      document.getElementById("cfgStokAwalGabah").value = sCfg.stokAwalGabah;
+      document.getElementById("cfgGabahDigiling").value = sCfg.gabahDigiling;
+      document.getElementById("cfgStokAwalBeras").value = sCfg.stokAwalBeras;
+      document.getElementById("cfgHasilGilingBeras").value = sCfg.hasilGilingBeras;
+      document.getElementById("cfgCarryHppRp").value = sCfg.carryHppRp;
     }
 
     function saveModalConfig() {
-      modalCfg = {
+      modalByPeriod[activePeriod] = {
         modalMasuk: parseFloat(document.getElementById("cfgModalMasuk").value) || 0,
         persenGabah: parseFloat(document.getElementById("cfgPersenGabah").value) || 0,
         cadanganRate: parseFloat(document.getElementById("cfgCadanganRate").value) || 0,
@@ -1465,32 +1610,137 @@
         estUmum: parseFloat(document.getElementById("cfgEstUmum").value) || 0,
         estSolar: parseFloat(document.getElementById("cfgEstSolar").value) || 0
       };
-      localStorage.setItem(KEYS.modal, JSON.stringify(modalCfg));
+      localStorage.setItem(KEYS.modalByPeriod, JSON.stringify(modalByPeriod));
       syncAll();
     }
 
     function saveStokConfig() {
-      stokCfg = {
+      stokByPeriod[activePeriod] = {
         stokAwalGabah: parseFloat(document.getElementById("cfgStokAwalGabah").value) || 0,
         gabahDigiling: parseFloat(document.getElementById("cfgGabahDigiling").value) || 0,
         stokAwalBeras: parseFloat(document.getElementById("cfgStokAwalBeras").value) || 0,
-        hasilGilingBeras: parseFloat(document.getElementById("cfgHasilGilingBeras").value) || 0
+        hasilGilingBeras: parseFloat(document.getElementById("cfgHasilGilingBeras").value) || 0,
+        carryHppRp: parseFloat(document.getElementById("cfgCarryHppRp").value) || 0
       };
-      localStorage.setItem(KEYS.stok, JSON.stringify(stokCfg));
+      localStorage.setItem(KEYS.stokByPeriod, JSON.stringify(stokByPeriod));
       syncAll();
     }
 
     function resetModalConfig() {
-      modalCfg = { ...DEFAULT_MODAL };
-      localStorage.setItem(KEYS.modal, JSON.stringify(modalCfg));
+      modalByPeriod[activePeriod] = { ...DEFAULT_MODAL };
+      localStorage.setItem(KEYS.modalByPeriod, JSON.stringify(modalByPeriod));
       populateModalInputs();
       syncAll();
+    }
+
+    function getCycleRows(list) {
+      return list.filter(r => isDateInCycle(r.tanggal, activePeriod));
+    }
+
+    function computeMetricsForPeriod(ym) {
+      const mCfg = getModalCfgFor(ym);
+      const sCfg = getStokCfgFor(ym);
+      const pGabah = gabahList.filter(r => isDateInCycle(r.tanggal, ym));
+      const pBiaya = biayaList.filter(r => isDateInCycle(r.tanggal, ym));
+      const pKeluar = keluarList.filter(r => isDateInCycle(r.tanggal, ym));
+      const pPo = poList.filter(r => isDateInCycle(r.tanggal, ym));
+
+      const gabahMasukKg = pGabah.reduce((s, r) => s + (Number(r.berat) || 0), 0);
+      const gabahBeliRp = pGabah.reduce((s, r) => s + ((Number(r.berat) || 0) * (Number(r.harga) || 0)), 0);
+      const biayaRp = pBiaya.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
+      const keluarQty = pKeluar.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
+      const pendapatanRp = pKeluar.reduce((s, r) => s + ((Number(r.jumlah) || 0) * (Number(r.harga) || 0)), 0);
+
+      const totalGabahTersedia = (Number(sCfg.stokAwalGabah) || 0) + gabahMasukKg;
+      const sisaGabah = Math.max(0, totalGabahTersedia - (Number(sCfg.gabahDigiling) || 0));
+      const totalBerasTersedia = (Number(sCfg.stokAwalBeras) || 0) + (Number(sCfg.hasilGilingBeras) || 0);
+      const sisaBeras = Math.max(0, totalBerasTersedia - keluarQty);
+
+      const totalHpp = gabahBeliRp + (Number(sCfg.carryHppRp) || 0);
+      const labaKotor = pendapatanRp - totalHpp;
+      const labaBersih = labaKotor - biayaRp;
+      const marginPct = pendapatanRp > 0 ? ((labaBersih / pendapatanRp) * 100).toFixed(1) : "0.0";
+
+      const avgHargaGabah = gabahMasukKg > 0 ? (gabahBeliRp / gabahMasukKg) : 0;
+      const estNilaiSisaStok = Math.round(sisaGabah * avgHargaGabah);
+
+      return {
+        mCfg, sCfg, pGabah, pBiaya, pKeluar, pPo,
+        gabahMasukKg, gabahBeliRp, biayaRp, keluarQty, pendapatanRp,
+        totalGabahTersedia, sisaGabah, totalBerasTersedia, sisaBeras,
+        totalHpp, labaKotor, labaBersih, marginPct, estNilaiSisaStok
+      };
+    }
+
+    function openCloseBookModal() {
+      const m = computeMetricsForPeriod(activePeriod);
+      const nextYm = getNextYYYYMM(activePeriod);
+      const nextCfg = getModalCfgFor(nextYm);
+
+      document.getElementById("cbPeriodTitle").textContent = formatPeriodLabel(activePeriod);
+      document.getElementById("cbLabaPreview").value = fmtRp(m.labaBersih);
+      document.getElementById("cbNextBudget").value = nextCfg.modalMasuk || 100000000;
+      document.getElementById("cbCarryGabah").value = m.sisaGabah;
+      document.getElementById("cbCarryBeras").value = m.sisaBeras;
+      document.getElementById("cbCarryHpp").value = m.estNilaiSisaStok;
+      document.getElementById("closeBookModal").classList.add("open");
+    }
+
+    function closeCloseBookModal() {
+      document.getElementById("closeBookModal").classList.remove("open");
+    }
+
+    async function confirmCloseBook() {
+      const m = computeMetricsForPeriod(activePeriod);
+      const nextYm = getNextYYYYMM(activePeriod);
+      const nextBudget = parseFloat(document.getElementById("cbNextBudget").value) || 0;
+      const carryGabah = parseFloat(document.getElementById("cbCarryGabah").value) || 0;
+      const carryBeras = parseFloat(document.getElementById("cbCarryBeras").value) || 0;
+      const carryHpp = parseFloat(document.getElementById("cbCarryHpp").value) || 0;
+
+      const record = {
+        period: activePeriod,
+        closedAt: new Date().toISOString().split("T")[0],
+        budgetModal: m.mCfg.modalMasuk,
+        pendapatan: m.pendapatanRp,
+        totalBiayaHpp: m.totalHpp + m.biayaRp,
+        labaBersih: m.labaBersih,
+        carryGabah,
+        carryBeras,
+        carryHpp
+      };
+
+      closedBooks = closedBooks.filter(b => b.period !== activePeriod);
+      closedBooks.unshift(record);
+      localStorage.setItem(KEYS.closedBooks, JSON.stringify(closedBooks));
+
+      // Set bulan berikutnya dengan budget modal baru & hanya bawa sisa stok fisik (tidak bawa sisa uang kas)
+      modalByPeriod[nextYm] = { ...DEFAULT_MODAL, ...(modalByPeriod[nextYm] || {}), modalMasuk: nextBudget };
+      stokByPeriod[nextYm] = {
+        ...DEFAULT_STOK,
+        ...(stokByPeriod[nextYm] || {}),
+        stokAwalGabah: carryGabah,
+        stokAwalBeras: carryBeras,
+        carryHppRp: carryHpp
+      };
+      localStorage.setItem(KEYS.modalByPeriod, JSON.stringify(modalByPeriod));
+      localStorage.setItem(KEYS.stokByPeriod, JSON.stringify(stokByPeriod));
+
+      await pushToGoogleSheets("tutup_buku", record);
+
+      closeCloseBookModal();
+      activePeriod = nextYm;
+      localStorage.setItem(KEYS.activePeriod, activePeriod);
+      document.getElementById("activePeriodInput").value = activePeriod;
+      populateModalInputs();
+      syncAll();
+      alert(`Tutup buku ${formatPeriodLabel(record.period)} selesai! Sekarang masuk periode baru ${formatPeriodLabel(nextYm)} dengan budget modal ${fmtRp(nextBudget)}.`);
     }
 
     function renderGabahTable() {
       const q = (document.getElementById("searchGabah").value || "").toLowerCase().trim();
       const stFilter = document.getElementById("filterStatusGabah").value;
-      const rows = gabahList.filter(r => {
+      const rows = getCycleRows(gabahList).filter(r => {
         const st = normalizeStatus(r.status);
         if (stFilter && st !== stFilter) return false;
         return (
@@ -1528,7 +1778,7 @@
 
     function renderBiayaTable() {
       const q = (document.getElementById("searchBiaya").value || "").toLowerCase().trim();
-      const rows = biayaList.filter(r =>
+      const rows = getCycleRows(biayaList).filter(r =>
         fmtDate(r.tanggal).toLowerCase().includes(q) ||
         (r.kategori || "").toLowerCase().includes(q) ||
         (r.deskripsi || "").toLowerCase().includes(q) ||
@@ -1555,7 +1805,7 @@
     function renderKeluarTable() {
       const q = (document.getElementById("searchKeluar").value || "").toLowerCase().trim();
       const stFilter = document.getElementById("filterStatusKeluar").value;
-      const rows = keluarList.filter(r => {
+      const rows = getCycleRows(keluarList).filter(r => {
         const st = normalizeStatus(r.status);
         if (stFilter && st !== stFilter) return false;
         return (
@@ -1593,7 +1843,7 @@
     function renderPOTable() {
       const q = (document.getElementById("searchPO").value || "").toLowerCase().trim();
       const stFilter = document.getElementById("filterStatusPO").value;
-      const rows = poList.filter(r => {
+      const rows = getCycleRows(poList).filter(r => {
         const st = normalizeStatus(r.status);
         if (stFilter && st !== stFilter) return false;
         return (
@@ -1629,6 +1879,13 @@
     }
 
     function syncAll() {
+      document.getElementById("activePeriodInput").value = activePeriod;
+      const pLabel = formatPeriodLabel(activePeriod);
+      ["lblModalPeriod", "lblGabahPeriod", "lblBiayaPeriod", "lblKeluarPeriod", "lblPoPeriod", "lblLrPeriod"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = pLabel;
+      });
+
       renderGabahTable();
       renderBiayaTable();
       renderKeluarTable();
@@ -1636,109 +1893,139 @@
       flushOutbox();
       refreshSheetStatusBadge();
 
-      const totalGabahKg = gabahList.reduce((s, r) => s + (Number(r.berat) || 0), 0);
-      const totalGabahRp = gabahList.reduce((s, r) => s + ((Number(r.berat) || 0) * (Number(r.harga) || 0)), 0);
-      const totalBiayaRp = biayaList.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
-      const totalKeluarQty = keluarList.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
-      const totalPendapatanRp = keluarList.reduce((s, r) => s + ((Number(r.jumlah) || 0) * (Number(r.harga) || 0)), 0);
+      const m = computeMetricsForPeriod(activePeriod);
+      const closed = isPeriodClosed(activePeriod);
 
-      const sisaGabah = (Number(stokCfg.stokAwalGabah) || 0) + totalGabahKg - (Number(stokCfg.gabahDigiling) || 0);
-      const masukBeras = (Number(stokCfg.stokAwalBeras) || 0) + (Number(stokCfg.hasilGilingBeras) || 0);
-      const sisaBeras = masukBeras - totalKeluarQty;
+      document.getElementById("cycleBannerText").innerHTML =
+        `Periode Aktif: <strong>01 – 28 ${pLabel}</strong> • Budget modal khusus bulan ini: <strong>${fmtRp(m.mCfg.modalMasuk)}</strong> (Sisa gabah lalu: ${fmtNum(m.sCfg.stokAwalGabah)} Kg, sisa beras lalu: ${fmtNum(m.sCfg.stokAwalBeras)} Kg).`;
+
+      const pillBook = document.getElementById("pillStatusBuku");
+      pillBook.textContent = closed ? "SUDAH TUTUP BUKU" : "SIKLUS AKTIF (TGL 1–28)";
+      pillBook.className = "cycle-tag " + (closed ? "locked" : "");
+
+      const pillGiling = document.getElementById("pillTargetGiling");
+      pillGiling.textContent = `Sisa Gabah: ${fmtNum(m.sisaGabah)} Kg`;
+      pillGiling.className = "cycle-tag " + (m.sisaGabah > 0 ? "warn" : "");
+
+      const pillJual = document.getElementById("pillTargetJual");
+      pillJual.textContent = `Sisa Beras: ${fmtNum(m.sisaBeras)} Kg`;
+      pillJual.className = "cycle-tag " + (m.sisaBeras > 0 ? "warn" : "");
 
       const statusTotals = { LUNAS: 0, PENDING: 0, UTANG: 0 };
-      gabahList.forEach(r => {
-        const st = normalizeStatus(r.status);
-        statusTotals[st] += (Number(r.berat) || 0) * (Number(r.harga) || 0);
-      });
-      keluarList.forEach(r => {
-        const st = normalizeStatus(r.status);
-        statusTotals[st] += (Number(r.jumlah) || 0) * (Number(r.harga) || 0);
-      });
-      poList.forEach(r => {
-        const st = normalizeStatus(r.status);
-        statusTotals[st] += (Number(r.qty) || 0) * (Number(r.harga) || 0);
-      });
+      m.pGabah.forEach(r => { statusTotals[normalizeStatus(r.status)] += (Number(r.berat) || 0) * (Number(r.harga) || 0); });
+      m.pKeluar.forEach(r => { statusTotals[normalizeStatus(r.status)] += (Number(r.jumlah) || 0) * (Number(r.harga) || 0); });
+      m.pPo.forEach(r => { statusTotals[normalizeStatus(r.status)] += (Number(r.qty) || 0) * (Number(r.harga) || 0); });
 
-      document.getElementById("stTotalGabahMasuk").textContent = fmtNum(totalGabahKg) + " Kg";
-      document.getElementById("stGabahDigiling").textContent = fmtNum(stokCfg.gabahDigiling) + " Kg";
-      document.getElementById("stSisaGabah").textContent = fmtNum(sisaGabah) + " Kg";
-      document.getElementById("stMasukBeras").textContent = fmtNum(masukBeras) + " Kg";
-      document.getElementById("stBerasKeluar").textContent = fmtNum(totalKeluarQty) + " Kg";
-      document.getElementById("stSisaBeras").textContent = fmtNum(sisaBeras) + " Kg";
+      document.getElementById("stTotalGabahMasuk").textContent = fmtNum(m.totalGabahTersedia) + " Kg";
+      document.getElementById("stGabahDigiling").textContent = fmtNum(m.sCfg.gabahDigiling) + " Kg";
+      document.getElementById("stSisaGabah").textContent = fmtNum(m.sisaGabah) + " Kg";
+      document.getElementById("stMasukBeras").textContent = fmtNum(m.totalBerasTersedia) + " Kg";
+      document.getElementById("stBerasKeluar").textContent = fmtNum(m.keluarQty) + " Kg";
+      document.getElementById("stSisaBeras").textContent = fmtNum(m.sisaBeras) + " Kg";
       document.getElementById("stValLunas").textContent = fmtRp(statusTotals.LUNAS);
       document.getElementById("stValPending").textContent = fmtRp(statusTotals.PENDING);
       document.getElementById("stValUtang").textContent = fmtRp(statusTotals.UTANG);
-      document.getElementById("stCountPO").textContent = poList.length + " PO";
+      document.getElementById("stBookState").textContent = closed ? "TERKUNCI (TUTUP BUKU)" : "TERBUKA";
+      document.getElementById("stBookNote").textContent = closed ? "Sudah dikunci pada tutup buku" : "Tutup buku setiap tgl 28";
 
-      document.getElementById("dashStokGabah").textContent = fmtNum(sisaGabah) + " Kg";
-      document.getElementById("dashStokBeras").textContent = fmtNum(sisaBeras) + " Kg";
-      document.getElementById("dashLunasPending").textContent =
-        `L: ${fmtRp(statusTotals.LUNAS)} • P: ${fmtRp(statusTotals.PENDING)}`;
+      document.getElementById("dashStokGabah").textContent = fmtNum(m.sisaGabah) + " Kg";
+      document.getElementById("dashStokGabahSub").textContent = m.sisaGabah === 0 ? "Target giling tuntas!" : "Target 0 Kg sebelum tgl 28";
+      document.getElementById("dashStokBeras").textContent = fmtNum(m.sisaBeras) + " Kg";
+      document.getElementById("dashStokBerasSub").textContent = m.sisaBeras === 0 ? "Target jual tuntas!" : "Target 0 Kg sebelum tgl 28";
+      document.getElementById("dashLunasPending").textContent = `L: ${fmtRp(statusTotals.LUNAS)} • P: ${fmtRp(statusTotals.PENDING)}`;
       document.getElementById("dashTotalUtang").textContent = fmtRp(statusTotals.UTANG);
-      document.getElementById("dashPoAktif").textContent = `${poList.length} PO tercatat`;
+      document.getElementById("dashPoAktif").textContent = `${m.pPo.length} PO periode ini`;
 
-      const jatahGabah = modalCfg.modalMasuk * (modalCfg.persenGabah / 100);
-      const simpananKas = modalCfg.modalMasuk * modalCfg.cadanganRate;
-      const totalProyeksi = modalCfg.estGaji + modalCfg.estUmum + modalCfg.estSolar;
-      const sisaCadangan = simpananKas - totalProyeksi;
+      const jatahGabah = m.mCfg.modalMasuk * (m.mCfg.persenGabah / 100);
+      const simpananKas = m.mCfg.modalMasuk * m.mCfg.cadanganRate;
+      const totalProyeksi = m.mCfg.estGaji + m.mCfg.estUmum + m.mCfg.estSolar;
+      const totalPengeluaran = m.gabahBeliRp + m.biayaRp;
+      const sisaBudget = m.mCfg.modalMasuk - totalPengeluaran;
 
-      document.getElementById("outModalMasuk").textContent = fmtRp(modalCfg.modalMasuk);
+      document.getElementById("outModalMasuk").textContent = fmtRp(m.mCfg.modalMasuk);
       document.getElementById("outJatahGabah").textContent = fmtNum(jatahGabah);
       document.getElementById("outSimpananKas").textContent = fmtNum(simpananKas);
-      document.getElementById("outEstGaji").textContent = fmtNum(modalCfg.estGaji);
-      document.getElementById("outEstUmum").textContent = fmtNum(modalCfg.estUmum);
-      document.getElementById("outEstSolar").textContent = fmtNum(modalCfg.estSolar);
+      document.getElementById("outEstGaji").textContent = fmtNum(m.mCfg.estGaji);
+      document.getElementById("outEstUmum").textContent = fmtNum(m.mCfg.estUmum);
+      document.getElementById("outEstSolar").textContent = fmtNum(m.mCfg.estSolar);
       document.getElementById("outTotalProyeksi").textContent = fmtNum(totalProyeksi);
-      document.getElementById("outSisaCadangan").textContent = fmtNum(sisaCadangan);
+      document.getElementById("outSisaCadangan").textContent = fmtRp(sisaBudget);
 
-      const labaKotor = totalPendapatanRp - totalGabahRp;
-      const labaBersih = labaKotor - totalBiayaRp;
-      const marginPct = totalPendapatanRp > 0 ? ((labaBersih / totalPendapatanRp) * 100).toFixed(1) : "0.0";
+      document.getElementById("lrPendapatan").textContent = fmtNum(m.pendapatanRp);
+      document.getElementById("lrTotalPendapatan").textContent = fmtNum(m.pendapatanRp);
+      document.getElementById("lrHppGabah").textContent = fmtPlainRp(m.totalHpp);
+      document.getElementById("lrTotalHpp").textContent = fmtNum(m.totalHpp);
+      document.getElementById("lrLabaKotor").textContent = fmtNum(m.labaKotor);
+      document.getElementById("lrBiayaOperasional").textContent = fmtNum(m.biayaRp);
+      document.getElementById("lrLabaBersih").textContent = fmtNum(m.labaBersih);
+      document.getElementById("lrMargin").textContent = m.marginPct + "%";
 
-      document.getElementById("lrPendapatan").textContent = fmtNum(totalPendapatanRp);
-      document.getElementById("lrTotalPendapatan").textContent = fmtNum(totalPendapatanRp);
-      document.getElementById("lrHppGabah").textContent = fmtPlainRp(totalGabahRp);
-      document.getElementById("lrTotalHpp").textContent = fmtNum(totalGabahRp);
-      document.getElementById("lrLabaKotor").textContent = fmtNum(labaKotor);
-      document.getElementById("lrBiayaOperasional").textContent = fmtNum(totalBiayaRp);
-      document.getElementById("lrLabaBersih").textContent = fmtNum(labaBersih);
-      document.getElementById("lrMargin").textContent = marginPct + "%";
-
-      const totalPengeluaran = totalGabahRp + totalBiayaRp;
-      const sisaKas = jatahGabah - totalPengeluaran;
-      document.getElementById("rkModalAwal").textContent = fmtNum(jatahGabah);
+      document.getElementById("rkModalAwal").textContent = fmtRp(m.mCfg.modalMasuk);
       document.getElementById("rkTotalPengeluaran").textContent = fmtPlainRp(totalPengeluaran);
-      document.getElementById("rkSisaKas").textContent = fmtPlainRp(sisaKas);
-      document.getElementById("rkLabaAkhir").textContent = fmtPlainRp(labaBersih);
+      document.getElementById("rkSisaKas").textContent = fmtPlainRp(sisaBudget);
+      document.getElementById("rkLabaAkhir").textContent = fmtPlainRp(m.labaBersih);
 
+      // Tabel riwayat tutup buku
+      const cbBody = document.getElementById("closedBooksBody");
+      cbBody.innerHTML = closedBooks.length
+        ? closedBooks.map(b => `
+            <tr>
+              <td><strong>${formatPeriodLabel(b.period)}</strong></td>
+              <td>${fmtDate(b.closedAt)}</td>
+              <td class="num-right">${fmtRp(b.budgetModal)}</td>
+              <td class="num-right">${fmtRp(b.pendapatan)}</td>
+              <td class="num-right">${fmtRp(b.totalBiayaHpp)}</td>
+              <td class="num-right"><strong>${fmtRp(b.labaBersih)}</strong></td>
+              <td class="num-right">${fmtNum(b.carryGabah)} Kg</td>
+              <td class="num-right">${fmtNum(b.carryBeras)} Kg</td>
+            </tr>`).join("")
+        : '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);">Belum ada arsip tutup buku. Klik "Tutup Buku Tgl 28" di akhir siklus bulan.</td></tr>';
+
+      // Rekap 6 bulan terakhir berdasarkan data riil
       const rekapBody = document.getElementById("rekapBulananBody");
       rekapBody.innerHTML = "";
-      SEED_REKAP_BULANAN.forEach(m => {
+      const recentPeriods = getRecent6Periods(activePeriod);
+      recentPeriods.forEach(ym => {
+        const pm = computeMetricsForPeriod(ym);
         rekapBody.innerHTML += `
           <tr>
-            <td>${m.bulan}</td>
-            <td class="num-right">${fmtNum(m.gabah)}</td>
-            <td class="num-right">${fmtNum(m.pendapatan)}</td>
-            <td class="num-right">${fmtNum(m.biaya)}</td>
-            <td class="num-right">${fmtNum(m.laba)}</td>
+            <td><strong>${formatPeriodLabel(ym)}</strong></td>
+            <td class="num-right">${fmtNum(pm.gabahMasukKg)}</td>
+            <td class="num-right">${fmtNum(pm.pendapatanRp)}</td>
+            <td class="num-right">${fmtNum(pm.totalHpp + pm.biayaRp)}</td>
+            <td class="num-right"><strong>${fmtNum(pm.labaBersih)}</strong></td>
           </tr>`;
       });
 
-      document.getElementById("kpiModal").textContent = fmtRp(modalCfg.modalMasuk);
-      document.getElementById("kpiModalSub").textContent = "Sisa kas: " + fmtRp(sisaKas);
-      document.getElementById("kpiGabahMasuk").textContent = fmtNum(totalGabahKg) + " Kg";
-      document.getElementById("kpiGabahSub").textContent = gabahList.length + " transaksi";
-      document.getElementById("kpiNilaiGabah").textContent = fmtRp(totalGabahRp);
-      document.getElementById("kpiBerasKeluar").textContent = fmtNum(totalKeluarQty) + " Kg/Sak";
-      document.getElementById("kpiOmzetSub").textContent = "Omzet " + fmtRp(totalPendapatanRp);
-      document.getElementById("kpiLaba").textContent = fmtRp(labaBersih);
-      document.getElementById("kpiMarginSub").textContent = "Margin " + marginPct + "%";
+      document.getElementById("kpiModal").textContent = fmtRp(m.mCfg.modalMasuk);
+      document.getElementById("kpiModalSub").textContent = "Sisa budget: " + fmtRp(sisaBudget);
+      document.getElementById("kpiGabahMasuk").textContent = fmtNum(m.gabahMasukKg) + " Kg";
+      document.getElementById("kpiGabahSub").textContent = `${m.pGabah.length} trx + ${fmtNum(m.sCfg.stokAwalGabah)} Kg sisa lalu`;
+      document.getElementById("kpiNilaiGabah").textContent = fmtRp(m.gabahBeliRp);
+      document.getElementById("kpiNilaiGabahSub").textContent = `HPP pindah: ${fmtRp(m.sCfg.carryHppRp)}`;
+      document.getElementById("kpiBerasKeluar").textContent = fmtNum(m.keluarQty) + " Kg/Sak";
+      document.getElementById("kpiOmzetSub").textContent = "Omzet " + fmtRp(m.pendapatanRp);
+      document.getElementById("kpiLaba").textContent = fmtRp(m.labaBersih);
+      document.getElementById("kpiMarginSub").textContent = "Margin " + m.marginPct + "%";
 
       buildCharts();
     }
 
+    function getRecent6Periods(endYm) {
+      const list = [];
+      let [y, m] = endYm.split("-").map(Number);
+      for (let i = 0; i < 6; i++) {
+        list.unshift(`${y}-${String(m).padStart(2, "0")}`);
+        m--;
+        if (m === 0) { m = 12; y--; }
+      }
+      return list;
+    }
+
     function updateNotaPreview() {
+      if (!document.getElementById("notaTanggal").value) {
+        document.getElementById("notaTanggal").value = getDefaultDateForActivePeriod();
+      }
       document.getElementById("pNoNota").textContent = ": " + (document.getElementById("notaNo").value || "-");
       document.getElementById("pTanggal").textContent = ": " + fmtDate(document.getElementById("notaTanggal").value);
       document.getElementById("pPelanggan").textContent = ": " + (document.getElementById("notaPelanggan").value || "-");
@@ -1755,10 +2042,13 @@
       const qty = parseFloat(document.getElementById("notaJumlah").value) || 0;
       const hr = parseFloat(document.getElementById("notaHarga").value) || 0;
       if (!qty || !hr) return alert("Isi Jumlah (Kg) dan Harga Satuan dulu cuk.");
+      const tglVal = document.getElementById("notaTanggal").value || getDefaultDateForActivePeriod();
+      warnIfAfter28(tglVal);
+
       const st = normalizeStatus(document.getElementById("notaStatus").value);
       const entry = {
         id: Date.now(),
-        tanggal: document.getElementById("notaTanggal").value || new Date().toISOString().split("T")[0],
+        tanggal: tglVal,
         pelanggan: document.getElementById("notaPelanggan").value.trim() || "Pelanggan Umum",
         jenis: document.getElementById("notaJenis").value.trim() || "Beras",
         jumlah: qty,
@@ -1774,19 +2064,19 @@
     }
 
     function exportCSV(type) {
-      let headers = [], rows = [], filename = "export.csv";
+      let headers = [], rows = [], filename = `export_${activePeriod}.csv`;
       if (type === "gabah") {
-        filename = "DATA_GABAH_MASUK.csv";
+        filename = `DATA_GABAH_${activePeriod}.csv`;
         headers = ["Tanggal", "Supplier/Petani", "Jenis Gabah", "Berat Masuk (Kg)", "Harga Beli/Kg", "Total Pembelian Gabah", "Kadar Air (%)", "Status", "Keterangan"];
-        rows = gabahList.map(r => [fmtDate(r.tanggal), r.supplier, r.jenis, r.berat, r.harga, r.berat * r.harga, r.kadarAir, normalizeStatus(r.status), r.keterangan]);
+        rows = getCycleRows(gabahList).map(r => [fmtDate(r.tanggal), r.supplier, r.jenis, r.berat, r.harga, r.berat * r.harga, r.kadarAir, normalizeStatus(r.status), r.keterangan]);
       } else if (type === "biaya") {
-        filename = "BIAYA_OPERASIONAL.csv";
+        filename = `BIAYA_OPERASIONAL_${activePeriod}.csv`;
         headers = ["Tanggal", "Kategori Biaya", "Deskripsi", "Jumlah Biaya (Rp)", "Keterangan"];
-        rows = biayaList.map(r => [fmtDate(r.tanggal), r.kategori, r.deskripsi, r.jumlah, r.keterangan]);
+        rows = getCycleRows(biayaList).map(r => [fmtDate(r.tanggal), r.kategori, r.deskripsi, r.jumlah, r.keterangan]);
       } else if (type === "keluar") {
-        filename = "DATA_BERAS_KELUAR.csv";
+        filename = `DATA_BERAS_KELUAR_${activePeriod}.csv`;
         headers = ["Tanggal", "Nama Pelanggan", "Jenis Barang", "Jumlah (Kg/Sak)", "Harga Satuan (Rp)", "Total Omzet", "Status", "Keterangan"];
-        rows = keluarList.map(r => [fmtDate(r.tanggal), r.pelanggan, r.jenis, r.jumlah, r.harga, r.jumlah * r.harga, normalizeStatus(r.status), r.keterangan]);
+        rows = getCycleRows(keluarList).map(r => [fmtDate(r.tanggal), r.pelanggan, r.jenis, r.jumlah, r.harga, r.jumlah * r.harga, normalizeStatus(r.status), r.keterangan]);
       }
       const csv = [headers.join(","), ...rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -1809,23 +2099,19 @@
       if (chartGabah) chartGabah.destroy();
       if (chartKeuangan) chartKeuangan.destroy();
 
-      const months = Array(12).fill(0);
-      gabahList.forEach(r => {
-        if (!r.tanggal) return;
-        const idx = parseInt(r.tanggal.split("-")[1], 10) - 1;
-        if (idx >= 0 && idx < 12) months[idx] += Number(r.berat) || 0;
-      });
+      const periods = getRecent6Periods(activePeriod);
+      const periodMetrics = periods.map(ym => computeMetricsForPeriod(ym));
 
       const ctx1 = c1.getContext("2d");
-      const gradGreen = ctx1.createLinearGradient(0, 0, 0, 255);
+      const gradGreen = ctx1.createLinearGradient(0, 0, 0, 245);
       gradGreen.addColorStop(0, "#10b981");
       gradGreen.addColorStop(1, "rgba(16, 185, 129, 0.22)");
 
       chartGabah = new Chart(ctx1, {
         type: "bar",
         data: {
-          labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
-          datasets: [{ label: "Gabah Masuk (Kg)", data: months, backgroundColor: gradGreen, borderColor: "#34d399", borderWidth: 1.5, borderRadius: 7 }]
+          labels: periods.map(formatPeriodLabel),
+          datasets: [{ label: "Gabah Masuk (Kg)", data: periodMetrics.map(x => x.gabahMasukKg), backgroundColor: gradGreen, borderColor: "#34d399", borderWidth: 1.5, borderRadius: 7 }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
@@ -1841,11 +2127,11 @@
       chartKeuangan = new Chart(ctx2, {
         type: "bar",
         data: {
-          labels: SEED_REKAP_BULANAN.map(x => x.bulan),
+          labels: periods.map(formatPeriodLabel),
           datasets: [
-            { label: "Pendapatan", data: SEED_REKAP_BULANAN.map(x => x.pendapatan), backgroundColor: "#38bdf8", borderRadius: 5 },
-            { label: "Biaya", data: SEED_REKAP_BULANAN.map(x => x.biaya), backgroundColor: "#f97316", borderRadius: 5 },
-            { label: "Laba", data: SEED_REKAP_BULANAN.map(x => x.laba), backgroundColor: "#eab308", borderRadius: 5 }
+            { label: "Pendapatan", data: periodMetrics.map(x => x.pendapatanRp), backgroundColor: "#38bdf8", borderRadius: 5 },
+            { label: "Biaya+HPP", data: periodMetrics.map(x => x.totalHpp + x.biayaRp), backgroundColor: "#f97316", borderRadius: 5 },
+            { label: "Laba Bersih", data: periodMetrics.map(x => x.labaBersih), backgroundColor: "#eab308", borderRadius: 5 }
           ]
         },
         options: {
@@ -1853,7 +2139,7 @@
           plugins: { legend: { position: "top", labels: { color: tickColor, usePointStyle: true, pointStyle: "circle", font: { size: 11, weight: "600" } } } },
           scales: {
             x: { grid: { display: false }, ticks: { color: tickColor, font: { weight: "600" } } },
-            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => "Rp " + (v / 1000000) + " Jt" } }
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => "Rp " + (v / 1000000).toFixed(1) + " Jt" } }
           }
         }
       });
