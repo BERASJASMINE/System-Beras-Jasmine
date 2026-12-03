@@ -88,7 +88,7 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .brand-emblem {
@@ -105,7 +105,7 @@
     .nav-list { display: flex; flex-direction: column; gap: 3px; }
     .nav-btn {
       width: 100%; border: 1px solid transparent; background: transparent;
-      color: #d1fae5; padding: 10px 13px; border-radius: var(--radius-md);
+      color: #d1fae5; padding: 9px 13px; border-radius: var(--radius-md);
       text-align: left; font-size: 13px; font-weight: 600; cursor: pointer;
       display: flex; align-items: center; gap: 10px; transition: var(--transition);
     }
@@ -197,7 +197,7 @@
     .unit-tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary); }
     .chart-canvas-wrap { position: relative; height: 255px; width: 100%; }
 
-    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; margin-top: 16px; }
     .section-head h3 { font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; color: var(--text-secondary); }
     .actions-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
     .action-card {
@@ -211,6 +211,17 @@
     .action-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--tile-bg, rgba(16,185,129,0.15)); }
     .action-card strong { display: block; font-size: 12px; font-weight: 800; }
     .action-card span { display: block; font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    .summary-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px;
+    }
+    .mini-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 13px 15px; box-shadow: var(--shadow-card);
+    }
+    .mini-box span { display: block; font-size: 11px; color: var(--text-secondary); font-weight: 700; }
+    .mini-box strong { display: block; font-size: 15px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .mini-box small { display: block; font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
 
     .panel {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl);
@@ -242,6 +253,14 @@
       background: rgba(244, 63, 94, 0.14); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.28);
       padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
+
+    .status-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px;
+      font-weight: 800; cursor: pointer; border: 1px solid transparent;
+    }
+    .st-lunas { background: rgba(16, 185, 129, 0.16); color: #10b981; border-color: rgba(16, 185, 129, 0.35); }
+    .st-pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+    .st-utang { background: rgba(244, 63, 94, 0.16); color: #fb7185; border-color: rgba(244, 63, 94, 0.35); }
 
     .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 720px; }
@@ -307,6 +326,7 @@
     @media (max-width: 1280px) {
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .actions-grid { grid-template-columns: repeat(3, 1fr); }
+      .summary-strip { grid-template-columns: repeat(2, 1fr); }
       .charts-grid, .sub-grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 860px) {
@@ -318,7 +338,7 @@
       .main-content { margin-left: 0; width: 100%; padding: 14px; }
     }
     @media (max-width: 540px) {
-      .kpi-grid, .actions-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-grid, .actions-grid, .summary-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .kpi-value { font-size: 16px; }
       .clock-chip { display: none; }
       .form-grid { grid-template-columns: 1fr; }
@@ -357,6 +377,8 @@
         <button class="nav-btn" data-view="gabah" onclick="showDataView('gabah', this)">🌾 Data Gabah Masuk</button>
         <button class="nav-btn" data-view="biaya" onclick="showDataView('biaya', this)">🧾 Biaya Operasional</button>
         <button class="nav-btn" data-view="keluar" onclick="showDataView('keluar', this)">🍚 Data Beras Keluar</button>
+        <button class="nav-btn" data-view="po" onclick="showDataView('po', this)">📦 Purchase Order (PO)</button>
+        <button class="nav-btn" data-view="stoktrx" onclick="showDataView('stoktrx', this)">🏷️ Stok & Status Trx</button>
         <button class="nav-btn" data-view="labarugi" onclick="showDataView('labarugi', this)">📈 Laporan & Rekap Laba Rugi</button>
         <button class="nav-btn" data-view="nota" onclick="showDataView('nota', this)">🧾 Nota Penjualan</button>
       </nav>
@@ -451,18 +473,42 @@
           <div class="action-top"><div class="action-icon">💵</div><span>→</span></div>
           <div><strong>TAMBAH BIAYA</strong><span>Form tambah biaya operasional</span></div>
         </button>
-        <button class="action-card" style="--tile-color:#a855f7; --tile-bg:rgba(168,85,247,0.15);" onclick="showDataView('modal')">
-          <div class="action-top"><div class="action-icon">💰</div><span>→</span></div>
-          <div><strong>PENGELOLAAN MODAL</strong><span>Data modal & cadangan kas</span></div>
+        <button class="action-card" style="--tile-color:#f59e0b; --tile-bg:rgba(245,158,11,0.15);" onclick="openFormOnly('po')">
+          <div class="action-top"><div class="action-icon">📦</div><span>→</span></div>
+          <div><strong>BUAT PO BARU</strong><span>Purchase Order supplier</span></div>
         </button>
-        <button class="action-card" style="--tile-color:#34d399; --tile-bg:rgba(52,211,153,0.15);" onclick="showDataView('labarugi')">
+        <button class="action-card" style="--tile-color:#34d399; --tile-bg:rgba(52,211,153,0.15);" onclick="showDataView('stoktrx')">
+          <div class="action-top"><div class="action-icon">🏷️</div><span>→</span></div>
+          <div><strong>STOK & STATUS TRX</strong><span>Gabah, beras, lunas/utang</span></div>
+        </button>
+        <button class="action-card" style="--tile-color:#a855f7; --tile-bg:rgba(168,85,247,0.15);" onclick="showDataView('labarugi')">
           <div class="action-top"><div class="action-icon">📉</div><span>→</span></div>
           <div><strong>LAPORAN LABA RUGI</strong><span>Data laporan & rekap</span></div>
         </button>
-        <button class="action-card" style="--tile-color:#f97316; --tile-bg:rgba(249,115,22,0.15);" onclick="showDataView('gabah')">
-          <div class="action-top"><div class="action-icon">📂</div><span>→</span></div>
-          <div><strong>DATA GABAH</strong><span>Data tabel gabah masuk</span></div>
-        </button>
+      </div>
+
+      <div class="section-head"><h3>Ringkasan Stok & Status Pembayaran</h3></div>
+      <div class="summary-strip">
+        <div class="mini-box">
+          <span>STOK GABAH GUDANG</span>
+          <strong id="dashStokGabah">0 Kg</strong>
+          <small id="dashStokGabahSub">Masuk - terpakai giling</small>
+        </div>
+        <div class="mini-box">
+          <span>STOK BERAS SIAP JUAL</span>
+          <strong id="dashStokBeras">0 Kg</strong>
+          <small id="dashStokBerasSub">Penyesuaian + hasil giling - keluar</small>
+        </div>
+        <div class="mini-box">
+          <span>STATUS LUNAS & PENDING</span>
+          <strong id="dashLunasPending">L: Rp 0 • P: Rp 0</strong>
+          <small>Gabah + Keluar + PO</small>
+        </div>
+        <div class="mini-box">
+          <span>TOTAL UTANG / TEMPO</span>
+          <strong id="dashTotalUtang" style="color:#fb7185;">Rp 0</strong>
+          <small id="dashPoAktif">0 PO aktif</small>
+        </div>
       </div>
     </section>
 
@@ -537,6 +583,12 @@
             <p>Data transaksi pembelian gabah masuk (otomatis kirim ke Google Sheets)</p>
           </div>
           <div class="toolbar-right">
+            <select class="search-input" id="filterStatusGabah" onchange="renderGabahTable()">
+              <option value="">Semua Status</option>
+              <option value="LUNAS">LUNAS</option>
+              <option value="PENDING">PENDING</option>
+              <option value="UTANG">UTANG</option>
+            </select>
             <input type="text" class="search-input" id="searchGabah" placeholder="Cari supplier / jenis / ket..." oninput="renderGabahTable()" />
             <button class="btn-add" onclick="openFormOnly('gabah')">+ Form Input Gabah</button>
             <button class="btn-ghost" onclick="exportCSV('gabah')">Export CSV</button>
@@ -554,6 +606,7 @@
                 <th class="num-right">Harga Beli/Kg</th>
                 <th class="num-right">Total Pembelian Gabah</th>
                 <th class="num-center">Kadar Air (%)</th>
+                <th class="num-center">Status</th>
                 <th>Keterangan</th>
                 <th class="num-center">Aksi</th>
               </tr>
@@ -565,7 +618,7 @@
                 <td class="num-right" id="footGabahBerat">0</td>
                 <td></td>
                 <td class="num-right" id="footGabahTotal">Rp0</td>
-                <td colspan="3"></td>
+                <td colspan="4"></td>
               </tr>
             </tfoot>
           </table>
@@ -622,6 +675,12 @@
             <p>Data penjualan beras & produk sampingan (otomatis kirim ke Google Sheets)</p>
           </div>
           <div class="toolbar-right">
+            <select class="search-input" id="filterStatusKeluar" onchange="renderKeluarTable()">
+              <option value="">Semua Status</option>
+              <option value="LUNAS">LUNAS</option>
+              <option value="PENDING">PENDING</option>
+              <option value="UTANG">UTANG</option>
+            </select>
             <input type="text" class="search-input" id="searchKeluar" placeholder="Cari pelanggan / jenis barang..." oninput="renderKeluarTable()" />
             <button class="btn-add" onclick="openFormOnly('keluar')">+ Form Input Beras Keluar</button>
             <button class="btn-ghost" onclick="exportCSV('keluar')">Export CSV</button>
@@ -638,6 +697,7 @@
                 <th class="num-right">Jumlah (Kg/Sak)</th>
                 <th class="num-right">Harga Satuan (Rp)</th>
                 <th class="num-right">Total Omzet (Otomatis)</th>
+                <th class="num-center">Status</th>
                 <th>Keterangan</th>
                 <th class="num-center">Aksi</th>
               </tr>
@@ -649,6 +709,56 @@
                 <td class="num-right" id="footKeluarQty">0</td>
                 <td></td>
                 <td class="num-right" id="footKeluarOmzet">0</td>
+                <td colspan="3"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: PURCHASE ORDER (PO) -->
+    <section class="view-section" id="view-po">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>PURCHASE ORDER (PO)</h2>
+            <p>Kelola pesanan pembelian gabah / beras / karung & pantau status LUNAS, PENDING, atau UTANG</p>
+          </div>
+          <div class="toolbar-right">
+            <select class="search-input" id="filterStatusPO" onchange="renderPOTable()">
+              <option value="">Semua Status</option>
+              <option value="LUNAS">LUNAS</option>
+              <option value="PENDING">PENDING</option>
+              <option value="UTANG">UTANG</option>
+            </select>
+            <input type="text" class="search-input" id="searchPO" placeholder="Cari no. PO / pihak / barang..." oninput="renderPOTable()" />
+            <button class="btn-add" onclick="openFormOnly('po')">+ Tambah PO</button>
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>No. PO</th>
+                <th>Supplier / Pihak</th>
+                <th>Barang</th>
+                <th class="num-right">Qty (Kg)</th>
+                <th class="num-right">Harga/Kg</th>
+                <th class="num-right">Total PO</th>
+                <th class="num-center">Status</th>
+                <th class="num-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="poTableBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">Total PO</td>
+                <td class="num-right" id="footPoQty">0</td>
+                <td></td>
+                <td class="num-right" id="footPoTotal">Rp 0</td>
                 <td colspan="2"></td>
               </tr>
             </tfoot>
@@ -657,7 +767,82 @@
       </div>
     </section>
 
-    <!-- VIEW 6: LAPORAN & REKAP LABA RUGI -->
+    <!-- VIEW 7: STOK GABAH & BERAS + REKAP STATUS TRANSAKSI -->
+    <section class="view-section" id="view-stoktrx">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>STOK GABAH & BERAS + STATUS TRANSAKSI</h2>
+            <p>Pantau estimasi stok gudang serta rekap transaksi berstatus LUNAS, PENDING, dan UTANG</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <div class="sub-grid-2">
+          <div class="panel" style="margin-bottom:0;">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Pengaturan Stok & Rendemen Giling</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Stok Awal Gabah (Kg)</label>
+                <input type="number" id="cfgStokAwalGabah" class="form-control" oninput="saveStokConfig()" />
+              </div>
+              <div class="form-group">
+                <label>Gabah Terpakai / Digiling (Kg)</label>
+                <input type="number" id="cfgGabahDigiling" class="form-control" oninput="saveStokConfig()" />
+              </div>
+              <div class="form-group">
+                <label>Stok Awal Beras (Kg)</label>
+                <input type="number" id="cfgStokAwalBeras" class="form-control" oninput="saveStokConfig()" />
+              </div>
+              <div class="form-group">
+                <label>Hasil Giling Beras Tambahan (Kg)</label>
+                <input type="number" id="cfgHasilGilingBeras" class="form-control" oninput="saveStokConfig()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="kv-table">
+              <tbody>
+                <tr><td>Total Gabah Masuk (Dari Tabel)</td><td id="stTotalGabahMasuk">0 Kg</td></tr>
+                <tr><td>Gabah Terpakai Giling</td><td id="stGabahDigiling">0 Kg</td></tr>
+                <tr class="kv-total"><td>ESTIMASI SISA STOK GABAH</td><td id="stSisaGabah">0 Kg</td></tr>
+                <tr><td>Stok Awal + Hasil Giling Beras</td><td id="stMasukBeras">0 Kg</td></tr>
+                <tr><td>Total Beras / Produk Keluar</td><td id="stBerasKeluar">0 Kg</td></tr>
+                <tr class="kv-total"><td>ESTIMASI SISA STOK BERAS</td><td id="stSisaBeras">0 Kg</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="summary-strip" style="margin-top:16px;">
+          <div class="mini-box">
+            <span>TOTAL LUNAS</span>
+            <strong id="stValLunas" style="color:#10b981;">Rp 0</strong>
+            <small>Gabah + Keluar + PO</small>
+          </div>
+          <div class="mini-box">
+            <span>TOTAL PENDING</span>
+            <strong id="stValPending" style="color:#fbbf24;">Rp 0</strong>
+            <small>Menunggu konfirmasi/bayar</small>
+          </div>
+          <div class="mini-box">
+            <span>TOTAL UTANG / PIUTANG</span>
+            <strong id="stValUtang" style="color:#fb7185;">Rp 0</strong>
+            <small>Perlu ditindaklanjuti</small>
+          </div>
+          <div class="mini-box">
+            <span>JUMLAH ITEM PO</span>
+            <strong id="stCountPO">0 PO</strong>
+            <small>Tersimpan lokal & antrean</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: LAPORAN & REKAP LABA RUGI -->
     <section class="view-section" id="view-labarugi">
       <div class="panel">
         <div class="panel-toolbar">
@@ -722,7 +907,7 @@
       </div>
     </section>
 
-    <!-- VIEW 7: NOTA -->
+    <!-- VIEW 9: NOTA -->
     <section class="view-section" id="view-nota">
       <div class="panel">
         <div class="panel-toolbar">
@@ -746,9 +931,17 @@
               <label>Tanggal</label>
               <input type="date" id="notaTanggal" class="form-control" value="2026-09-09" oninput="updateNotaPreview()" />
             </div>
-            <div class="form-group full">
+            <div class="form-group">
               <label>Nama Pelanggan</label>
               <input type="text" id="notaPelanggan" class="form-control" placeholder="Nama pelanggan..." oninput="updateNotaPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Status Pembayaran</label>
+              <select id="notaStatus" class="form-control" onchange="updateNotaPreview()">
+                <option value="LUNAS">LUNAS</option>
+                <option value="PENDING">PENDING</option>
+                <option value="UTANG">UTANG</option>
+              </select>
             </div>
             <div class="form-group">
               <label>Jenis Beras</label>
@@ -776,6 +969,7 @@
             <div class="nota-row"><span>No. Nota</span><span id="pNoNota">: NT-090926-01</span></div>
             <div class="nota-row"><span>Tanggal</span><span id="pTanggal">: 09/09/2026</span></div>
             <div class="nota-row"><span>Nama Pelanggan</span><span id="pPelanggan">: -</span></div>
+            <div class="nota-row"><span>Status</span><span id="pStatus">: LUNAS</span></div>
             <div class="nota-divider"></div>
             <div class="nota-row"><span>Jenis Beras</span><span id="pJenis">: -</span></div>
             <div class="nota-row"><span>Jumlah (Kg)</span><span id="pJumlah">: 0</span></div>
@@ -819,7 +1013,7 @@
         </div>
         <div class="form-group full">
           <p style="font-size:11.5px;color:var(--text-secondary);line-height:1.45;">
-            Antrean tertunda saat ini: <strong id="outboxCountLabel">0</strong> transaksi. Klik Simpan untuk menyeken URL & mengirim antrean.
+            Antrean tertunda saat ini: <strong id="outboxCountLabel">0</strong> transaksi. Klik Simpan untuk menyimpan URL & mengirim antrean.
           </p>
         </div>
       </div>
@@ -831,7 +1025,6 @@
   </div>
 
   <script>
-    // BISA LANGSUNG ISI DI SINI ATAU LEWAT MENU "URL Google Sheets"
     const DEFAULT_APPS_SCRIPT_URL = "";
 
     const KEYS = {
@@ -839,9 +1032,13 @@
       gabah: "beras_cc_gabah_v1",
       biaya: "beras_cc_biaya_v1",
       keluar: "beras_cc_keluar_v1",
+      po: "beras_cc_po_v1",
+      stok: "beras_cc_stok_v1",
       gsUrl: "beras_cc_gs_url_v1",
       outbox: "beras_cc_gs_outbox_v1"
     };
+
+    const STATUS_ORDER = ["LUNAS", "PENDING", "UTANG"];
 
     const DEFAULT_MODAL = {
       modalMasuk: 100000000,
@@ -852,11 +1049,18 @@
       estSolar: 3000000
     };
 
+    const DEFAULT_STOK = {
+      stokAwalGabah: 0,
+      gabahDigiling: 0,
+      stokAwalBeras: 0,
+      hasilGilingBeras: 0
+    };
+
     const SEED_GABAH = [
-      { id: 1, tanggal: "2026-09-07", supplier: "talun", jenis: "sarinah", berat: 1000, harga: 8000, kadarAir: 15, keterangan: "panen" },
-      { id: 2, tanggal: "2026-09-08", supplier: "SAWAH TALUN", jenis: "SARINAH", berat: 1000, harga: 8000, kadarAir: 15, keterangan: "25 KARUNG" },
-      { id: 3, tanggal: "2026-10-08", supplier: "WA ENDANG", jenis: "SARINAH", berat: 2000, harga: 7500, kadarAir: 15, keterangan: "50 KARUNG" },
-      { id: 4, tanggal: "2026-10-07", supplier: "petani talun", jenis: "sarinah", berat: 1000, harga: 7500, kadarAir: 60, keterangan: "lunas" }
+      { id: 1, tanggal: "2026-09-07", supplier: "talun", jenis: "sarinah", berat: 1000, harga: 8000, kadarAir: 15, status: "LUNAS", keterangan: "panen" },
+      { id: 2, tanggal: "2026-09-08", supplier: "SAWAH TALUN", jenis: "SARINAH", berat: 1000, harga: 8000, kadarAir: 15, status: "LUNAS", keterangan: "25 KARUNG" },
+      { id: 3, tanggal: "2026-10-08", supplier: "WA ENDANG", jenis: "SARINAH", berat: 2000, harga: 7500, kadarAir: 15, status: "PENDING", keterangan: "50 KARUNG" },
+      { id: 4, tanggal: "2026-10-07", supplier: "petani talun", jenis: "sarinah", berat: 1000, harga: 7500, kadarAir: 60, status: "LUNAS", keterangan: "lunas" }
     ];
 
     const SEED_BIAYA = [
@@ -868,11 +1072,15 @@
     ];
 
     const SEED_KELUAR = [
-      { id: 201, tanggal: "2023-10-02", pelanggan: "Toko Berkah - Pasar", jenis: "Beras Super (Premium)", jumlah: 2000, harga: 11500, keterangan: "Dijual eceran/karung 25kg" },
-      { id: 202, tanggal: "2023-10-03", pelanggan: "Grosir Jaya - Kota", jenis: "Beras Biasa (Medium)", jumlah: 1500, harga: 10200, keterangan: "Partai besar" },
-      { id: 203, tanggal: "2023-10-04", pelanggan: "Bapak Tani (Peternak)", jenis: "Dedak Halus", jumlah: 5000, harga: 3500, keterangan: "Ambil langsung" },
-      { id: 204, tanggal: "2023-10-04", pelanggan: "Pabrik Bata (Bakar)", jenis: "Sekam Padi", jumlah: 1000, harga: 5000, keterangan: "Per karung besar" },
-      { id: 205, tanggal: "2026-10-07", pelanggan: "cibodas", jenis: "beras sarinah", jumlah: 1000, harga: 14000, keterangan: "lunas" }
+      { id: 201, tanggal: "2023-10-02", pelanggan: "Toko Berkah - Pasar", jenis: "Beras Super (Premium)", jumlah: 2000, harga: 11500, status: "LUNAS", keterangan: "Dijual eceran/karung 25kg" },
+      { id: 202, tanggal: "2023-10-03", pelanggan: "Grosir Jaya - Kota", jenis: "Beras Biasa (Medium)", jumlah: 1500, harga: 10200, status: "UTANG", keterangan: "Partai besar" },
+      { id: 203, tanggal: "2023-10-04", pelanggan: "Bapak Tani (Peternak)", jenis: "Dedak Halus", jumlah: 5000, harga: 3500, status: "LUNAS", keterangan: "Ambil langsung" },
+      { id: 204, tanggal: "2023-10-04", pelanggan: "Pabrik Bata (Bakar)", jenis: "Sekam Padi", jumlah: 1000, harga: 5000, status: "PENDING", keterangan: "Per karung besar" },
+      { id: 205, tanggal: "2026-10-07", pelanggan: "cibodas", jenis: "beras sarinah", jumlah: 1000, harga: 14000, status: "LUNAS", keterangan: "lunas" }
+    ];
+
+    const SEED_PO = [
+      { id: 301, tanggal: "2026-10-10", noPo: "PO-001", pihak: "Kelompok Tani Talun", barang: "Gabah Sarinah", qty: 3000, harga: 7600, status: "PENDING" }
     ];
 
     const SEED_REKAP_BULANAN = [
@@ -883,6 +1091,17 @@
       { bulan: "Mei", gabah: 10200, pendapatan: 60000000, biaya: 38000000, laba: 22000000 },
       { bulan: "Jun", gabah: 12500, pendapatan: 72500000, biaya: 43800000, laba: 28700000 }
     ];
+
+    function normalizeStatus(st) {
+      const up = String(st || "LUNAS").toUpperCase();
+      return STATUS_ORDER.includes(up) ? up : "LUNAS";
+    }
+
+    function statusBadgeHtml(type, id, st) {
+      const norm = normalizeStatus(st);
+      const cls = norm === "LUNAS" ? "st-lunas" : (norm === "PENDING" ? "st-pending" : "st-utang");
+      return `<span class="status-badge ${cls}" title="Klik untuk ubah status" onclick="cycleStatus('${type}', ${id})">${norm}</span>`;
+    }
 
     function loadArray(key, seed) {
       try {
@@ -898,16 +1117,16 @@
       }
     }
 
-    function loadModalConfig() {
+    function loadConfigObj(key, defObj) {
       try {
-        const raw = localStorage.getItem(KEYS.modal);
+        const raw = localStorage.getItem(key);
         if (!raw) {
-          localStorage.setItem(KEYS.modal, JSON.stringify(DEFAULT_MODAL));
-          return { ...DEFAULT_MODAL };
+          localStorage.setItem(key, JSON.stringify(defObj));
+          return { ...defObj };
         }
-        return { ...DEFAULT_MODAL, ...JSON.parse(raw) };
+        return { ...defObj, ...JSON.parse(raw) };
       } catch {
-        return { ...DEFAULT_MODAL };
+        return { ...defObj };
       }
     }
 
@@ -1009,10 +1228,12 @@
       closeSheetSettingsModal();
     }
 
-    let modalCfg = loadModalConfig();
+    let modalCfg = loadConfigObj(KEYS.modal, DEFAULT_MODAL);
+    let stokCfg = loadConfigObj(KEYS.stok, DEFAULT_STOK);
     let gabahList = loadArray(KEYS.gabah, SEED_GABAH);
     let biayaList = loadArray(KEYS.biaya, SEED_BIAYA);
     let keluarList = loadArray(KEYS.keluar, SEED_KELUAR);
+    let poList = loadArray(KEYS.po, SEED_PO);
     let activeFormKind = null;
 
     function fmtNum(n) { return Number(n || 0).toLocaleString("id-ID"); }
@@ -1064,23 +1285,25 @@
         title.textContent = "Form Input Gabah Masuk";
         box.innerHTML = `
           <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
+          <div class="form-group"><label>Status Pembayaran</label><select id="mStatus" class="form-control"><option value="LUNAS">LUNAS</option><option value="PENDING">PENDING</option><option value="UTANG">UTANG</option></select></div>
           <div class="form-group"><label>Supplier/Petani</label><input type="text" id="mSupplier" class="form-control" placeholder="SAWAH TALUN" required /></div>
           <div class="form-group"><label>Jenis Gabah</label><input type="text" id="mJenis" class="form-control" placeholder="SARINAH" required /></div>
           <div class="form-group"><label>Kadar Air (%)</label><input type="number" step="0.1" id="mKadar" class="form-control" placeholder="15" required /></div>
           <div class="form-group"><label>Berat Masuk (Kg)</label><input type="number" step="0.01" id="mBerat" class="form-control" placeholder="1000" oninput="calcModalPreview()" required /></div>
           <div class="form-group"><label>Harga Beli/Kg (Rp)</label><input type="number" id="mHarga" class="form-control" placeholder="8000" oninput="calcModalPreview()" required /></div>
-          <div class="form-group full"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="25 KARUNG / lunas / panen" /></div>
+          <div class="form-group"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="25 KARUNG / panen" /></div>
           <div class="preview-box"><span>Total Pembelian Gabah</span><strong id="mPreview">Rp 0</strong></div>
         `;
       } else if (kind === "keluar") {
         title.textContent = "Form Input Beras Keluar";
         box.innerHTML = `
           <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
+          <div class="form-group"><label>Status Pembayaran</label><select id="mStatus" class="form-control"><option value="LUNAS">LUNAS</option><option value="PENDING">PENDING</option><option value="UTANG">UTANG</option></select></div>
           <div class="form-group"><label>Nama Pelanggan</label><input type="text" id="mPelanggan" class="form-control" placeholder="Nama pelanggan / toko" required /></div>
-          <div class="form-group full"><label>Jenis Barang (Beras Super/Beras Biasa/Dedak/Sekam)</label><input type="text" id="mJenis" class="form-control" placeholder="Beras Super (Premium)" required /></div>
+          <div class="form-group"><label>Jenis Barang</label><input type="text" id="mJenis" class="form-control" placeholder="Beras Super (Premium)" required /></div>
           <div class="form-group"><label>Jumlah (Kg/Sak)</label><input type="number" step="0.01" id="mJumlah" class="form-control" placeholder="1000" oninput="calcModalPreview()" required /></div>
           <div class="form-group"><label>Harga Satuan (Rp)</label><input type="number" id="mHarga" class="form-control" placeholder="12000" oninput="calcModalPreview()" required /></div>
-          <div class="form-group full"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="lunas / partai besar / dll" /></div>
+          <div class="form-group full"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="partai besar / tempo / dll" /></div>
           <div class="preview-box"><span>Total Omzet (Otomatis)</span><strong id="mPreview">Rp 0</strong></div>
         `;
       } else if (kind === "biaya") {
@@ -1092,13 +1315,32 @@
           <div class="form-group"><label>Jumlah Biaya (Rp)</label><input type="number" id="mJumlah" class="form-control" placeholder="100000" required /></div>
           <div class="form-group full"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="Catatan bulan / keterangan" /></div>
         `;
+      } else if (kind === "po") {
+        title.textContent = "Form Purchase Order (PO)";
+        box.innerHTML = `
+          <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
+          <div class="form-group"><label>No. PO</label><input type="text" id="mNoPo" class="form-control" placeholder="PO-002" required /></div>
+          <div class="form-group"><label>Supplier / Pihak</label><input type="text" id="mPihak" class="form-control" placeholder="Nama supplier / petani" required /></div>
+          <div class="form-group"><label>Barang</label><input type="text" id="mBarang" class="form-control" placeholder="Gabah / Beras / Karung" required /></div>
+          <div class="form-group"><label>Qty (Kg)</label><input type="number" step="0.01" id="mQtyPo" class="form-control" placeholder="1000" oninput="calcModalPreview()" required /></div>
+          <div class="form-group"><label>Harga/Kg (Rp)</label><input type="number" id="mHargaPo" class="form-control" placeholder="7500" oninput="calcModalPreview()" required /></div>
+          <div class="form-group full"><label>Status PO</label><select id="mStatus" class="form-control"><option value="PENDING">PENDING</option><option value="LUNAS">LUNAS</option><option value="UTANG">UTANG</option></select></div>
+          <div class="preview-box"><span>Total Nilai PO</span><strong id="mPreview">Rp 0</strong></div>
+        `;
       }
       document.getElementById("formModal").classList.add("open");
     }
 
     function calcModalPreview() {
-      const qty = parseFloat(document.getElementById("mBerat")?.value ?? document.getElementById("mJumlah")?.value) || 0;
-      const price = parseFloat(document.getElementById("mHarga")?.value) || 0;
+      const qty = parseFloat(
+        document.getElementById("mBerat")?.value ??
+        document.getElementById("mJumlah")?.value ??
+        document.getElementById("mQtyPo")?.value
+      ) || 0;
+      const price = parseFloat(
+        document.getElementById("mHarga")?.value ??
+        document.getElementById("mHargaPo")?.value
+      ) || 0;
       const el = document.getElementById("mPreview");
       if (el) el.textContent = fmtRp(qty * price);
     }
@@ -1119,6 +1361,7 @@
           berat: parseFloat(document.getElementById("mBerat").value) || 0,
           harga: parseFloat(document.getElementById("mHarga").value) || 0,
           kadarAir: parseFloat(document.getElementById("mKadar").value) || 0,
+          status: normalizeStatus(document.getElementById("mStatus")?.value),
           keterangan: document.getElementById("mKet").value.trim()
         };
         gabahList.push(entry);
@@ -1132,6 +1375,7 @@
           jenis: document.getElementById("mJenis").value.trim(),
           jumlah: parseFloat(document.getElementById("mJumlah").value) || 0,
           harga: parseFloat(document.getElementById("mHarga").value) || 0,
+          status: normalizeStatus(document.getElementById("mStatus")?.value),
           keterangan: document.getElementById("mKet").value.trim()
         };
         keluarList.push(entry);
@@ -1149,8 +1393,35 @@
         biayaList.push(entry);
         localStorage.setItem(KEYS.biaya, JSON.stringify(biayaList));
         await pushToGoogleSheets("biaya", entry);
+      } else if (activeFormKind === "po") {
+        const entry = {
+          id: Date.now(),
+          tanggal: document.getElementById("mTanggal").value,
+          noPo: document.getElementById("mNoPo").value.trim(),
+          pihak: document.getElementById("mPihak").value.trim(),
+          barang: document.getElementById("mBarang").value.trim(),
+          qty: parseFloat(document.getElementById("mQtyPo").value) || 0,
+          harga: parseFloat(document.getElementById("mHargaPo").value) || 0,
+          status: normalizeStatus(document.getElementById("mStatus")?.value)
+        };
+        poList.push(entry);
+        localStorage.setItem(KEYS.po, JSON.stringify(poList));
+        await pushToGoogleSheets("po", entry);
       }
       closeFormOnly();
+      syncAll();
+    }
+
+    function cycleStatus(type, id) {
+      const targetList = type === "gabah" ? gabahList : (type === "keluar" ? keluarList : poList);
+      const item = targetList.find(x => x.id === id);
+      if (!item) return;
+      const cur = normalizeStatus(item.status);
+      item.status = STATUS_ORDER[(STATUS_ORDER.indexOf(cur) + 1) % STATUS_ORDER.length];
+
+      if (type === "gabah") localStorage.setItem(KEYS.gabah, JSON.stringify(gabahList));
+      if (type === "keluar") localStorage.setItem(KEYS.keluar, JSON.stringify(keluarList));
+      if (type === "po") localStorage.setItem(KEYS.po, JSON.stringify(poList));
       syncAll();
     }
 
@@ -1164,6 +1435,9 @@
       } else if (type === "keluar") {
         keluarList = keluarList.filter(x => x.id !== id);
         localStorage.setItem(KEYS.keluar, JSON.stringify(keluarList));
+      } else if (type === "po") {
+        poList = poList.filter(x => x.id !== id);
+        localStorage.setItem(KEYS.po, JSON.stringify(poList));
       }
       syncAll();
     }
@@ -1175,6 +1449,11 @@
       document.getElementById("cfgEstGaji").value = modalCfg.estGaji;
       document.getElementById("cfgEstUmum").value = modalCfg.estUmum;
       document.getElementById("cfgEstSolar").value = modalCfg.estSolar;
+
+      document.getElementById("cfgStokAwalGabah").value = stokCfg.stokAwalGabah;
+      document.getElementById("cfgGabahDigiling").value = stokCfg.gabahDigiling;
+      document.getElementById("cfgStokAwalBeras").value = stokCfg.stokAwalBeras;
+      document.getElementById("cfgHasilGilingBeras").value = stokCfg.hasilGilingBeras;
     }
 
     function saveModalConfig() {
@@ -1190,6 +1469,17 @@
       syncAll();
     }
 
+    function saveStokConfig() {
+      stokCfg = {
+        stokAwalGabah: parseFloat(document.getElementById("cfgStokAwalGabah").value) || 0,
+        gabahDigiling: parseFloat(document.getElementById("cfgGabahDigiling").value) || 0,
+        stokAwalBeras: parseFloat(document.getElementById("cfgStokAwalBeras").value) || 0,
+        hasilGilingBeras: parseFloat(document.getElementById("cfgHasilGilingBeras").value) || 0
+      };
+      localStorage.setItem(KEYS.stok, JSON.stringify(stokCfg));
+      syncAll();
+    }
+
     function resetModalConfig() {
       modalCfg = { ...DEFAULT_MODAL };
       localStorage.setItem(KEYS.modal, JSON.stringify(modalCfg));
@@ -1199,12 +1489,18 @@
 
     function renderGabahTable() {
       const q = (document.getElementById("searchGabah").value || "").toLowerCase().trim();
-      const rows = gabahList.filter(r =>
-        fmtDate(r.tanggal).toLowerCase().includes(q) ||
-        (r.supplier || "").toLowerCase().includes(q) ||
-        (r.jenis || "").toLowerCase().includes(q) ||
-        (r.keterangan || "").toLowerCase().includes(q)
-      );
+      const stFilter = document.getElementById("filterStatusGabah").value;
+      const rows = gabahList.filter(r => {
+        const st = normalizeStatus(r.status);
+        if (stFilter && st !== stFilter) return false;
+        return (
+          fmtDate(r.tanggal).toLowerCase().includes(q) ||
+          (r.supplier || "").toLowerCase().includes(q) ||
+          (r.jenis || "").toLowerCase().includes(q) ||
+          st.toLowerCase().includes(q) ||
+          (r.keterangan || "").toLowerCase().includes(q)
+        );
+      });
       const tbody = document.getElementById("gabahTableBody");
       tbody.innerHTML = "";
       let sumBerat = 0, sumTotal = 0;
@@ -1221,6 +1517,7 @@
             <td class="num-right">${fmtPlainRp(r.harga)}</td>
             <td class="num-right"><strong>${fmtPlainRp(tot)}</strong></td>
             <td class="num-center">${r.kadarAir}</td>
+            <td class="num-center">${statusBadgeHtml("gabah", r.id, r.status)}</td>
             <td>${r.keterangan || "-"}</td>
             <td class="num-center"><button class="btn-del" onclick="deleteItem('gabah', ${r.id})">Hapus</button></td>
           </tr>`;
@@ -1257,12 +1554,18 @@
 
     function renderKeluarTable() {
       const q = (document.getElementById("searchKeluar").value || "").toLowerCase().trim();
-      const rows = keluarList.filter(r =>
-        fmtDate(r.tanggal).toLowerCase().includes(q) ||
-        (r.pelanggan || "").toLowerCase().includes(q) ||
-        (r.jenis || "").toLowerCase().includes(q) ||
-        (r.keterangan || "").toLowerCase().includes(q)
-      );
+      const stFilter = document.getElementById("filterStatusKeluar").value;
+      const rows = keluarList.filter(r => {
+        const st = normalizeStatus(r.status);
+        if (stFilter && st !== stFilter) return false;
+        return (
+          fmtDate(r.tanggal).toLowerCase().includes(q) ||
+          (r.pelanggan || "").toLowerCase().includes(q) ||
+          (r.jenis || "").toLowerCase().includes(q) ||
+          st.toLowerCase().includes(q) ||
+          (r.keterangan || "").toLowerCase().includes(q)
+        );
+      });
       const tbody = document.getElementById("keluarTableBody");
       tbody.innerHTML = "";
       let sumQty = 0, sumOmzet = 0;
@@ -1278,6 +1581,7 @@
             <td class="num-right">${fmtNum(r.jumlah)}</td>
             <td class="num-right">${fmtNum(r.harga)}</td>
             <td class="num-right"><strong>${fmtNum(omzet)}</strong></td>
+            <td class="num-center">${statusBadgeHtml("keluar", r.id, r.status)}</td>
             <td>${r.keterangan || "-"}</td>
             <td class="num-center"><button class="btn-del" onclick="deleteItem('keluar', ${r.id})">Hapus</button></td>
           </tr>`;
@@ -1286,10 +1590,49 @@
       document.getElementById("footKeluarOmzet").textContent = fmtNum(sumOmzet);
     }
 
+    function renderPOTable() {
+      const q = (document.getElementById("searchPO").value || "").toLowerCase().trim();
+      const stFilter = document.getElementById("filterStatusPO").value;
+      const rows = poList.filter(r => {
+        const st = normalizeStatus(r.status);
+        if (stFilter && st !== stFilter) return false;
+        return (
+          fmtDate(r.tanggal).toLowerCase().includes(q) ||
+          (r.noPo || "").toLowerCase().includes(q) ||
+          (r.pihak || "").toLowerCase().includes(q) ||
+          (r.barang || "").toLowerCase().includes(q) ||
+          st.toLowerCase().includes(q)
+        );
+      });
+      const tbody = document.getElementById("poTableBody");
+      tbody.innerHTML = "";
+      let sumQty = 0, sumTotal = 0;
+      rows.forEach(r => {
+        const tot = (Number(r.qty) || 0) * (Number(r.harga) || 0);
+        sumQty += Number(r.qty) || 0;
+        sumTotal += tot;
+        tbody.innerHTML += `
+          <tr>
+            <td>${fmtDate(r.tanggal)}</td>
+            <td><strong>${r.noPo}</strong></td>
+            <td>${r.pihak}</td>
+            <td>${r.barang}</td>
+            <td class="num-right">${fmtNum(r.qty)}</td>
+            <td class="num-right">${fmtRp(r.harga)}</td>
+            <td class="num-right"><strong>${fmtRp(tot)}</strong></td>
+            <td class="num-center">${statusBadgeHtml("po", r.id, r.status)}</td>
+            <td class="num-center"><button class="btn-del" onclick="deleteItem('po', ${r.id})">Hapus</button></td>
+          </tr>`;
+      });
+      document.getElementById("footPoQty").textContent = fmtNum(sumQty);
+      document.getElementById("footPoTotal").textContent = fmtRp(sumTotal);
+    }
+
     function syncAll() {
       renderGabahTable();
       renderBiayaTable();
       renderKeluarTable();
+      renderPOTable();
       flushOutbox();
       refreshSheetStatusBadge();
 
@@ -1298,6 +1641,42 @@
       const totalBiayaRp = biayaList.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
       const totalKeluarQty = keluarList.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
       const totalPendapatanRp = keluarList.reduce((s, r) => s + ((Number(r.jumlah) || 0) * (Number(r.harga) || 0)), 0);
+
+      const sisaGabah = (Number(stokCfg.stokAwalGabah) || 0) + totalGabahKg - (Number(stokCfg.gabahDigiling) || 0);
+      const masukBeras = (Number(stokCfg.stokAwalBeras) || 0) + (Number(stokCfg.hasilGilingBeras) || 0);
+      const sisaBeras = masukBeras - totalKeluarQty;
+
+      const statusTotals = { LUNAS: 0, PENDING: 0, UTANG: 0 };
+      gabahList.forEach(r => {
+        const st = normalizeStatus(r.status);
+        statusTotals[st] += (Number(r.berat) || 0) * (Number(r.harga) || 0);
+      });
+      keluarList.forEach(r => {
+        const st = normalizeStatus(r.status);
+        statusTotals[st] += (Number(r.jumlah) || 0) * (Number(r.harga) || 0);
+      });
+      poList.forEach(r => {
+        const st = normalizeStatus(r.status);
+        statusTotals[st] += (Number(r.qty) || 0) * (Number(r.harga) || 0);
+      });
+
+      document.getElementById("stTotalGabahMasuk").textContent = fmtNum(totalGabahKg) + " Kg";
+      document.getElementById("stGabahDigiling").textContent = fmtNum(stokCfg.gabahDigiling) + " Kg";
+      document.getElementById("stSisaGabah").textContent = fmtNum(sisaGabah) + " Kg";
+      document.getElementById("stMasukBeras").textContent = fmtNum(masukBeras) + " Kg";
+      document.getElementById("stBerasKeluar").textContent = fmtNum(totalKeluarQty) + " Kg";
+      document.getElementById("stSisaBeras").textContent = fmtNum(sisaBeras) + " Kg";
+      document.getElementById("stValLunas").textContent = fmtRp(statusTotals.LUNAS);
+      document.getElementById("stValPending").textContent = fmtRp(statusTotals.PENDING);
+      document.getElementById("stValUtang").textContent = fmtRp(statusTotals.UTANG);
+      document.getElementById("stCountPO").textContent = poList.length + " PO";
+
+      document.getElementById("dashStokGabah").textContent = fmtNum(sisaGabah) + " Kg";
+      document.getElementById("dashStokBeras").textContent = fmtNum(sisaBeras) + " Kg";
+      document.getElementById("dashLunasPending").textContent =
+        `L: ${fmtRp(statusTotals.LUNAS)} • P: ${fmtRp(statusTotals.PENDING)}`;
+      document.getElementById("dashTotalUtang").textContent = fmtRp(statusTotals.UTANG);
+      document.getElementById("dashPoAktif").textContent = `${poList.length} PO tercatat`;
 
       const jatahGabah = modalCfg.modalMasuk * (modalCfg.persenGabah / 100);
       const simpananKas = modalCfg.modalMasuk * modalCfg.cadanganRate;
@@ -1363,6 +1742,7 @@
       document.getElementById("pNoNota").textContent = ": " + (document.getElementById("notaNo").value || "-");
       document.getElementById("pTanggal").textContent = ": " + fmtDate(document.getElementById("notaTanggal").value);
       document.getElementById("pPelanggan").textContent = ": " + (document.getElementById("notaPelanggan").value || "-");
+      document.getElementById("pStatus").textContent = ": " + normalizeStatus(document.getElementById("notaStatus").value);
       document.getElementById("pJenis").textContent = ": " + (document.getElementById("notaJenis").value || "-");
       const qty = parseFloat(document.getElementById("notaJumlah").value) || 0;
       const hr = parseFloat(document.getElementById("notaHarga").value) || 0;
@@ -1375,6 +1755,7 @@
       const qty = parseFloat(document.getElementById("notaJumlah").value) || 0;
       const hr = parseFloat(document.getElementById("notaHarga").value) || 0;
       if (!qty || !hr) return alert("Isi Jumlah (Kg) dan Harga Satuan dulu cuk.");
+      const st = normalizeStatus(document.getElementById("notaStatus").value);
       const entry = {
         id: Date.now(),
         tanggal: document.getElementById("notaTanggal").value || new Date().toISOString().split("T")[0],
@@ -1382,6 +1763,7 @@
         jenis: document.getElementById("notaJenis").value.trim() || "Beras",
         jumlah: qty,
         harga: hr,
+        status: st,
         keterangan: "Nota " + (document.getElementById("notaNo").value.trim() || "")
       };
       keluarList.push(entry);
@@ -1395,16 +1777,16 @@
       let headers = [], rows = [], filename = "export.csv";
       if (type === "gabah") {
         filename = "DATA_GABAH_MASUK.csv";
-        headers = ["Tanggal", "Supplier/Petani", "Jenis Gabah", "Berat Masuk (Kg)", "Harga Beli/Kg", "Total Pembelian Gabah", "Kadar Air (%)", "Keterangan"];
-        rows = gabahList.map(r => [fmtDate(r.tanggal), r.supplier, r.jenis, r.berat, r.harga, r.berat * r.harga, r.kadarAir, r.keterangan]);
+        headers = ["Tanggal", "Supplier/Petani", "Jenis Gabah", "Berat Masuk (Kg)", "Harga Beli/Kg", "Total Pembelian Gabah", "Kadar Air (%)", "Status", "Keterangan"];
+        rows = gabahList.map(r => [fmtDate(r.tanggal), r.supplier, r.jenis, r.berat, r.harga, r.berat * r.harga, r.kadarAir, normalizeStatus(r.status), r.keterangan]);
       } else if (type === "biaya") {
         filename = "BIAYA_OPERASIONAL.csv";
         headers = ["Tanggal", "Kategori Biaya", "Deskripsi", "Jumlah Biaya (Rp)", "Keterangan"];
         rows = biayaList.map(r => [fmtDate(r.tanggal), r.kategori, r.deskripsi, r.jumlah, r.keterangan]);
       } else if (type === "keluar") {
         filename = "DATA_BERAS_KELUAR.csv";
-        headers = ["Tanggal", "Nama Pelanggan", "Jenis Barang", "Jumlah (Kg/Sak)", "Harga Satuan (Rp)", "Total Omzet", "Keterangan"];
-        rows = keluarList.map(r => [fmtDate(r.tanggal), r.pelanggan, r.jenis, r.jumlah, r.harga, r.jumlah * r.harga, r.keterangan]);
+        headers = ["Tanggal", "Nama Pelanggan", "Jenis Barang", "Jumlah (Kg/Sak)", "Harga Satuan (Rp)", "Total Omzet", "Status", "Keterangan"];
+        rows = keluarList.map(r => [fmtDate(r.tanggal), r.pelanggan, r.jenis, r.jumlah, r.harga, r.jumlah * r.harga, normalizeStatus(r.status), r.keterangan]);
       }
       const csv = [headers.join(","), ...rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
