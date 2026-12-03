@@ -2154,12 +2154,59 @@
       buildCharts();
     }
 
+    let isPullingSheets = false;
+
+    async function pullFromGoogleSheets(silent = true) {
+      const url = typeof getSheetUrl === "function" ? getSheetUrl() : "";
+      if (!url || isPullingSheets) return;
+
+      isPullingSheets = true;
+      try {
+        const res = await fetch(url, { method: "GET" });
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        if (Array.isArray(data.gabah)) {
+          gabahList = data.gabah;
+          localStorage.setItem(KEYS.gabah, JSON.stringify(gabahList));
+        }
+        if (Array.isArray(data.biaya)) {
+          biayaList = data.biaya;
+          localStorage.setItem(KEYS.biaya, JSON.stringify(biayaList));
+        }
+        if (Array.isArray(data.keluar)) {
+          keluarList = data.keluar;
+          localStorage.setItem(KEYS.keluar, JSON.stringify(keluarList));
+        }
+        if (Array.isArray(data.po)) {
+          poList = data.po;
+          localStorage.setItem(KEYS.po, JSON.stringify(poList));
+        }
+        if (Array.isArray(data.tutupBuku)) {
+          closedBooks = data.tutupBuku;
+          localStorage.setItem(KEYS.closedBooks, JSON.stringify(closedBooks));
+        }
+
+        if (typeof renderGabahTable === "function") renderGabahTable();
+        if (typeof renderBiayaTable === "function") renderBiayaTable();
+        if (typeof renderKeluarTable === "function") renderKeluarTable();
+        if (typeof renderPOTable === "function") renderPOTable();
+        if (typeof renderSummaryAndReports === "function") renderSummaryAndReports();
+        if (typeof buildCharts === "function") buildCharts();
+      } catch (err) {
+        if (!silent) console.warn("Gagal tarik data dari Google Sheets:", err);
+      } finally {
+        isPullingSheets = false;
+      }
+    }
+
     const savedTheme = localStorage.getItem("beras_cc_theme") || "dark";
     document.documentElement.setAttribute("data-theme", savedTheme);
     document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️ Mode Terang" : "🌙 Mode Gelap";
     populateModalInputs();
     updateNotaPreview();
     syncAll();
+    pullFromGoogleSheets(true);
   </script>
 </body>
 </html>
