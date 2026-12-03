@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beras Management System — UD. Beras Jasmine Talun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --font-main: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #07130e;
+      --bg-gradient: radial-gradient(circle at 15% 0%, #0f2e22 0%, #07130e 55%);
+      --bg-sidebar: rgba(10, 26, 19, 0.95);
+      --bg-card: rgba(14, 34, 25, 0.86);
+      --bg-card-hover: rgba(20, 46, 35, 0.96);
+      --bg-subtle: rgba(255, 255, 255, 0.04);
+      --bg-input: rgba(7, 19, 14, 0.82);
+      --border: rgba(52, 211, 153, 0.15);
+      --text-primary: #f0fdf4;
+      --text-secondary: #94b4a4;
+      --text-muted: #648575;
+      --accent-emerald: #10b981;
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --chart-grid: rgba(255, 255, 255, 0.06);
+      --chart-tick: #8fb3a2;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f2f6f4;
+      --bg-gradient: radial-gradient(circle at 85% 0%, #e1efe7 0%, #f2f6f4 60%);
+      --bg-sidebar: #0b291d;
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-card-hover: #ffffff;
+      --bg-subtle: #f7faf8;
+      --bg-input: #ffffff;
+      --border: rgba(15, 61, 42, 0.12);
+      --text-primary: #0f241b;
+      --text-secondary: #486356;
+      --text-muted: #768f83;
+      --accent-emerald: #059669;
+      --shadow-card: 0 10px 28px -6px rgba(11, 41, 29, 0.08);
+      --chart-grid: rgba(15, 36, 27, 0.07);
+      --chart-tick: #587266;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-main); }
+
+    body {
+      background: var(--bg-app);
+      background-image: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      width: 264px;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid rgba(52, 211, 153, 0.15);
+      color: #ecfdf5;
+      padding: 20px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 120;
+      transition: transform 0.25s ease;
+    }
+
+    .brand-card {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(234, 179, 8, 0.08));
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .brand-emblem {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+    }
+
+    .brand-name { font-size: 14.5px; font-weight: 800; color: #fff; }
+    .brand-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.7px; color: #fde047; text-transform: uppercase; }
+    .brand-motto { font-size: 10.5px; color: #a7f3d0; opacity: 0.85; margin-top: 2px; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .nav-btn {
+      width: 100%; border: 1px solid transparent; background: transparent;
+      color: #d1fae5; padding: 10px 13px; border-radius: var(--radius-md);
+      text-align: left; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; transition: var(--transition);
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.25), rgba(16, 185, 129, 0.08));
+      border-color: rgba(52, 211, 153, 0.35); color: #fff; box-shadow: inset 3px 0 0 #34d399;
+    }
+
+    .sidebar-bottom { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .btn-sync {
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-md);
+      border: 1px solid rgba(52, 211, 153, 0.4); background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+
+    .mobile-topbar {
+      display: none; position: sticky; top: 0; z-index: 100;
+      background: rgba(10, 26, 19, 0.95); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.18); padding: 12px 16px;
+      align-items: center; justify-content: space-between; color: #fff;
+    }
+    .hamburger-btn {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff; border-radius: 10px; padding: 8px 11px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 10, 6, 0.65); z-index: 110; }
+
+    .main-content {
+      flex: 1; margin-left: 264px; padding: 20px 24px;
+      width: calc(100% - 264px); max-width: 1680px;
+    }
+
+    .topbar {
+      background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 15px 20px; box-shadow: var(--shadow-card);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .title-group h1 { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
+    .title-group p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .clock-chip {
+      background: var(--bg-subtle); border: 1px solid var(--border); padding: 8px 12px;
+      border-radius: var(--radius-md); font-size: 12px; font-weight: 700; color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-theme {
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-primary);
+      padding: 8px 12px; border-radius: var(--radius-md); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-nota {
+      background: linear-gradient(135deg, #eab308, #ca8a04); color: #0b1912; border: none;
+      padding: 9px 16px; border-radius: var(--radius-md); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 16px; box-shadow: var(--shadow-card); position: relative; overflow: hidden;
+    }
+    .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--card-accent, #10b981); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .kpi-label { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--text-secondary); }
+    .kpi-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--icon-bg, rgba(16,185,129,0.14)); }
+    .kpi-value { font-size: 19px; font-weight: 800; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+    .kpi-badge { display: inline-flex; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; }
+    .badge-up { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .badge-flat { background: rgba(148, 163, 184, 0.16); color: var(--text-secondary); }
+
+    .charts-grid { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 16px; margin-bottom: 18px; }
+    .chart-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl);
+      padding: 18px; box-shadow: var(--shadow-card);
+    }
+    .chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+    .chart-header h2 { font-size: 14.5px; font-weight: 700; }
+    .chart-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .unit-tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary); }
+    .chart-canvas-wrap { position: relative; height: 255px; width: 100%; }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .section-head h3 { font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; color: var(--text-secondary); }
+    .actions-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .action-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 14px; text-align: left; color: var(--text-primary); cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      box-shadow: var(--shadow-card); transition: var(--transition);
+    }
+    .action-card:hover { transform: translateY(-2px); border-color: var(--tile-color, #10b981); }
+    .action-top { display: flex; align-items: center; justify-content: space-between; }
+    .action-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--tile-bg, rgba(16,185,129,0.15)); }
+    .action-card strong { display: block; font-size: 12px; font-weight: 800; }
+    .action-card span { display: block; font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl);
+      padding: 20px; box-shadow: var(--shadow-card); margin-bottom: 18px;
+    }
+    .panel-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .toolbar-left h2 { font-size: 16px; font-weight: 800; }
+    .toolbar-left p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .search-input, .form-control {
+      background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary);
+      padding: 9px 12px; border-radius: 10px; font-size: 12.5px; outline: none;
+    }
+    .search-input:focus, .form-control:focus { border-color: var(--accent-emerald); }
+
+    .btn-add {
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
+      padding: 9px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-ghost {
+      background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-del {
+      background: rgba(244, 63, 94, 0.14); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.28);
+      padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 720px; }
+    thead th {
+      background: rgba(30, 64, 175, 0.78); color: #fff; font-weight: 700; text-align: left;
+      padding: 10px 12px; font-size: 11.5px; border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    tbody tr:hover { background: var(--bg-subtle); }
+    tfoot td { padding: 10px 12px; font-weight: 800; background: var(--bg-subtle); border-top: 2px solid var(--border); font-variant-numeric: tabular-nums; }
+    .num-right { text-align: right; }
+    .num-center { text-align: center; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(2, 10, 6, 0.74);
+      backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 540px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 20px; max-height: 92vh; overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .modal-head h3 { font-size: 16px; font-weight: 800; }
+    .modal-close { background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-primary); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+    .preview-box {
+      grid-column: 1 / -1; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 11px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .preview-box strong { font-size: 15px; color: #34d399; font-variant-numeric: tabular-nums; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .btn-save { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 9px 16px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+
+    .sub-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+    .kv-table { width: 100%; border-collapse: collapse; min-width: 0; }
+    .kv-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+    .kv-table td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .kv-total td { font-weight: 800; background: var(--bg-subtle); }
+
+    .nota-paper {
+      max-width: 480px; margin: 0 auto; background: #ffffff; color: #111827;
+      border-radius: 14px; padding: 22px; border: 1px solid #d1d5db;
+    }
+    .nota-header { text-align: center; border-bottom: 2px dashed #9ca3af; padding-bottom: 12px; margin-bottom: 14px; }
+    .nota-header h3 { font-size: 16px; font-weight: 800; color: #065f46; }
+    .nota-header p { font-size: 12px; color: #374151; margin-top: 2px; }
+    .nota-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; }
+    .nota-divider { border-top: 1px dashed #9ca3af; margin: 10px 0; }
+    .nota-total { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; padding: 8px 0; border-top: 2px solid #111827; border-bottom: 2px solid #111827; margin: 10px 0; }
+    .nota-footer { text-align: center; font-size: 12px; font-weight: 600; color: #374151; margin-top: 12px; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #notaPrintArea, #notaPrintArea * { visibility: visible; }
+      #notaPrintArea { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
+    }
+
+    @media (max-width: 1280px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .actions-grid { grid-template-columns: repeat(3, 1fr); }
+      .charts-grid, .sub-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .mobile-topbar { display: flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.show { display: block; }
+      .main-content { margin-left: 0; width: 100%; padding: 14px; }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid, .actions-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-value { font-size: 16px; }
+      .clock-chip { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:9px;">
+      <div style="width:30px;height:30px;border-radius:8px;background:#10b981;display:grid;place-items:center;font-weight:800;">BJ</div>
+      <div>
+        <div style="font-size:13px;font-weight:800;">UD. BERAS JASMINE</div>
+        <div style="font-size:10px;color:#a7f3d0;">Rice Business Control Center</div>
+      </div>
+    </div>
+    <button class="hamburger-btn" onclick="toggleDrawer()">☰ Menu</button>
+  </div>
+
+  <div class="backdrop" id="backdrop" onclick="toggleDrawer()"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="brand-card">
+        <div class="brand-emblem">🌾</div>
+        <div>
+          <div class="brand-name">BERAS JASMINE</div>
+          <div class="brand-tag">NGEUNAH • TALUN</div>
+          <div class="brand-motto">Kelola Hari Ini Untuk Masa Depan</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="dashboard" onclick="showDataView('dashboard', this)">📊 Dashboard</button>
+        <button class="nav-btn" data-view="modal" onclick="showDataView('modal', this)">💰 Pengelolaan Modal</button>
+        <button class="nav-btn" data-view="gabah" onclick="showDataView('gabah', this)">🌾 Data Gabah Masuk</button>
+        <button class="nav-btn" data-view="biaya" onclick="showDataView('biaya', this)">🧾 Biaya Operasional</button>
+        <button class="nav-btn" data-view="keluar" onclick="showDataView('keluar', this)">🍚 Data Beras Keluar</button>
+        <button class="nav-btn" data-view="labarugi" onclick="showDataView('labarugi', this)">📈 Laporan & Rekap Laba Rugi</button>
+        <button class="nav-btn" data-view="nota" onclick="showDataView('nota', this)">🧾 Nota Penjualan</button>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-sync" onclick="syncAll()">🔄 REFRESH & KIRIM ANTREAN</button>
+      <button class="nav-btn" onclick="openSheetSettingsModal()">🔗 URL Google Sheets</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="title-group">
+        <h1>
+          BERAS MANAGEMENT SYSTEM
+          <span class="live-pill" id="gsStatusPill"><span class="live-dot"></span> <span id="gsStatusText">GSHEETS SIAP</span></span>
+        </h1>
+        <p>Rice Business Control Center • UD. Beras Jasmine - Talun</p>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="clock-chip" id="liveClock">-- --- ---- • --:--:--</div>
+        <button class="btn-theme" id="themeBtn" onclick="toggleTheme()">☀️ Mode Terang</button>
+        <button class="btn-nota" onclick="showDataView('nota')">🧾 NOTA</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section class="view-section active" id="view-dashboard">
+      <div class="kpi-grid">
+        <div class="kpi-card" style="--card-accent:#10b981; --icon-bg:rgba(16,185,129,0.14);">
+          <div class="kpi-top"><span class="kpi-label">Modal Masuk</span><div class="kpi-icon">💰</div></div>
+          <div class="kpi-value" id="kpiModal">Rp 100.000.000</div>
+          <span class="kpi-badge badge-flat" id="kpiModalSub">Sisa kas: Rp 0</span>
+        </div>
+
+        <div class="kpi-card" style="--card-accent:#22c55e; --icon-bg:rgba(34,197,94,0.14);">
+          <div class="kpi-top"><span class="kpi-label">Gabah Masuk</span><div class="kpi-icon">🌾</div></div>
+          <div class="kpi-value" id="kpiGabahMasuk">0 Kg</div>
+          <span class="kpi-badge badge-up" id="kpiGabahSub">0 transaksi</span>
+        </div>
+
+        <div class="kpi-card" style="--card-accent:#eab308; --icon-bg:rgba(234,179,8,0.15);">
+          <div class="kpi-top"><span class="kpi-label">Nilai Gabah</span><div class="kpi-icon">🏷️</div></div>
+          <div class="kpi-value" id="kpiNilaiGabah">Rp 0</div>
+          <span class="kpi-badge badge-flat">Total pembelian gabah</span>
+        </div>
+
+        <div class="kpi-card" style="--card-accent:#38bdf8; --icon-bg:rgba(56,189,248,0.15);">
+          <div class="kpi-top"><span class="kpi-label">Beras Keluar</span><div class="kpi-icon">🍚</div></div>
+          <div class="kpi-value" id="kpiBerasKeluar">0 Kg/Sak</div>
+          <span class="kpi-badge badge-up" id="kpiOmzetSub">Omzet Rp 0</span>
+        </div>
+
+        <div class="kpi-card" style="--card-accent:#a855f7; --icon-bg:rgba(168,85,247,0.15);">
+          <div class="kpi-top"><span class="kpi-label">Laba Bersih</span><div class="kpi-icon">📈</div></div>
+          <div class="kpi-value" id="kpiLaba">Rp 0</div>
+          <span class="kpi-badge badge-flat" id="kpiMarginSub">Margin 0.0%</span>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div><h2>Gabah Masuk (Kg)</h2><div class="chart-sub">Akumulasi berat masuk per bulan</div></div>
+            <span class="unit-tag">Kg</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartGabah"></canvas></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div><h2>Pendapatan vs Biaya vs Laba</h2><div class="chart-sub">Performa rekap bulanan (Jan – Jun)</div></div>
+            <span class="unit-tag">IDR</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartKeuangan"></canvas></div>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>Aksi Cepat Operasional</h3></div>
+      <div class="actions-grid">
+        <button class="action-card" style="--tile-color:#10b981; --tile-bg:rgba(16,185,129,0.15);" onclick="openFormOnly('gabah')">
+          <div class="action-top"><div class="action-icon">➕</div><span>→</span></div>
+          <div><strong>INPUT GABAH</strong><span>Form tambah gabah masuk</span></div>
+        </button>
+        <button class="action-card" style="--tile-color:#eab308; --tile-bg:rgba(234,179,8,0.16);" onclick="openFormOnly('keluar')">
+          <div class="action-top"><div class="action-icon">🍚</div><span>→</span></div>
+          <div><strong>INPUT BERAS KELUAR</strong><span>Form tambah beras keluar</span></div>
+        </button>
+        <button class="action-card" style="--tile-color:#38bdf8; --tile-bg:rgba(56,189,248,0.15);" onclick="openFormOnly('biaya')">
+          <div class="action-top"><div class="action-icon">💵</div><span>→</span></div>
+          <div><strong>TAMBAH BIAYA</strong><span>Form tambah biaya operasional</span></div>
+        </button>
+        <button class="action-card" style="--tile-color:#a855f7; --tile-bg:rgba(168,85,247,0.15);" onclick="showDataView('modal')">
+          <div class="action-top"><div class="action-icon">💰</div><span>→</span></div>
+          <div><strong>PENGELOLAAN MODAL</strong><span>Data modal & cadangan kas</span></div>
+        </button>
+        <button class="action-card" style="--tile-color:#34d399; --tile-bg:rgba(52,211,153,0.15);" onclick="showDataView('labarugi')">
+          <div class="action-top"><div class="action-icon">📉</div><span>→</span></div>
+          <div><strong>LAPORAN LABA RUGI</strong><span>Data laporan & rekap</span></div>
+        </button>
+        <button class="action-card" style="--tile-color:#f97316; --tile-bg:rgba(249,115,22,0.15);" onclick="showDataView('gabah')">
+          <div class="action-top"><div class="action-icon">📂</div><span>→</span></div>
+          <div><strong>DATA GABAH</strong><span>Data tabel gabah masuk</span></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PENGELOLAAN MODAL -->
+    <section class="view-section" id="view-modal">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>PENGELOLAAN MODAL</h2>
+            <p>Data alokasi modal masuk, belanja gabah maksimal, cadangan kas, dan proyeksi bulanan</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+            <button class="btn-ghost" onclick="resetModalConfig()">Reset Default</button>
+          </div>
+        </div>
+
+        <div class="sub-grid-2">
+          <div>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>I. MODAL MASUK BULAN INI (Rp)</label>
+                <input type="number" id="cfgModalMasuk" class="form-control" oninput="saveModalConfig()" />
+              </div>
+              <div class="form-group">
+                <label>II.A BELANJA GABAH MAKSIMAL (%)</label>
+                <input type="number" step="1" id="cfgPersenGabah" class="form-control" oninput="saveModalConfig()" />
+              </div>
+              <div class="form-group">
+                <label>II.B SIMPANAN CADANGAN KAS (0.1 = 10%)</label>
+                <input type="number" step="0.01" id="cfgCadanganRate" class="form-control" oninput="saveModalConfig()" />
+              </div>
+              <div class="form-group">
+                <label>IV. GAJI KARYAWAN TETAP (1 ORANG)</label>
+                <input type="number" id="cfgEstGaji" class="form-control" oninput="saveModalConfig()" />
+              </div>
+              <div class="form-group">
+                <label>IV. OPERASIONAL UMUM (AIR, KOPI, IZIN, DLL)</label>
+                <input type="number" id="cfgEstUmum" class="form-control" oninput="saveModalConfig()" />
+              </div>
+              <div class="form-group full">
+                <label>IV. SOLAR MESIN GILING (ESTIMASI)</label>
+                <input type="number" id="cfgEstSolar" class="form-control" oninput="saveModalConfig()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="kv-table">
+              <tbody>
+                <tr><td>I. MODAL MASUK BULAN INI</td><td id="outModalMasuk">Rp 0</td></tr>
+                <tr><td>III. JATAH MAKSIMAL BELANJA GABAH</td><td id="outJatahGabah">0</td></tr>
+                <tr><td>III. SIMPANAN CADANGAN KAS</td><td id="outSimpananKas">0</td></tr>
+                <tr><td>IV. Gaji Karyawan Tetap (1 orang)</td><td id="outEstGaji">0</td></tr>
+                <tr><td>IV. Operasional Umum (Air, Kopi, Izin, dll)</td><td id="outEstUmum">0</td></tr>
+                <tr><td>IV. Solar Mesin Giling (Estimasi)</td><td id="outEstSolar">0</td></tr>
+                <tr class="kv-total"><td>TOTAL PROYEKSI PENGELUARAN (IV)</td><td id="outTotalProyeksi">0</td></tr>
+                <tr class="kv-total"><td>SISA CADANGAN KAS AMAN</td><td id="outSisaCadangan">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DATA GABAH MASUK -->
+    <section class="view-section" id="view-gabah">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>DATA GABAH MASUK</h2>
+            <p>Data transaksi pembelian gabah masuk (otomatis kirim ke Google Sheets)</p>
+          </div>
+          <div class="toolbar-right">
+            <input type="text" class="search-input" id="searchGabah" placeholder="Cari supplier / jenis / ket..." oninput="renderGabahTable()" />
+            <button class="btn-add" onclick="openFormOnly('gabah')">+ Form Input Gabah</button>
+            <button class="btn-ghost" onclick="exportCSV('gabah')">Export CSV</button>
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Supplier/Petani</th>
+                <th>Jenis Gabah</th>
+                <th class="num-right">Berat Masuk (Kg)</th>
+                <th class="num-right">Harga Beli/Kg</th>
+                <th class="num-right">Total Pembelian Gabah</th>
+                <th class="num-center">Kadar Air (%)</th>
+                <th>Keterangan</th>
+                <th class="num-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="gabahTableBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Total</td>
+                <td class="num-right" id="footGabahBerat">0</td>
+                <td></td>
+                <td class="num-right" id="footGabahTotal">Rp0</td>
+                <td colspan="3"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: BIAYA OPERASIONAL -->
+    <section class="view-section" id="view-biaya">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>BIAYA OPERASIONAL</h2>
+            <p>Data pengeluaran operasional harian & bulanan (otomatis kirim ke Google Sheets)</p>
+          </div>
+          <div class="toolbar-right">
+            <input type="text" class="search-input" id="searchBiaya" placeholder="Cari kategori / deskripsi..." oninput="renderBiayaTable()" />
+            <button class="btn-add" onclick="openFormOnly('biaya')">+ Form Tambah Biaya</button>
+            <button class="btn-ghost" onclick="exportCSV('biaya')">Export CSV</button>
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Kategori Biaya</th>
+                <th>Deskripsi</th>
+                <th class="num-right">Jumlah Biaya (Rp)</th>
+                <th>Keterangan</th>
+                <th class="num-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="biayaTableBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Total</td>
+                <td class="num-right" id="footBiayaTotal">0</td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: DATA BERAS KELUAR -->
+    <section class="view-section" id="view-keluar">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>DATA BERAS KELUAR</h2>
+            <p>Data penjualan beras & produk sampingan (otomatis kirim ke Google Sheets)</p>
+          </div>
+          <div class="toolbar-right">
+            <input type="text" class="search-input" id="searchKeluar" placeholder="Cari pelanggan / jenis barang..." oninput="renderKeluarTable()" />
+            <button class="btn-add" onclick="openFormOnly('keluar')">+ Form Input Beras Keluar</button>
+            <button class="btn-ghost" onclick="exportCSV('keluar')">Export CSV</button>
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Nama Pelanggan</th>
+                <th>Jenis Barang (Beras Super/Beras Biasa/Dedak/Sekam)</th>
+                <th class="num-right">Jumlah (Kg/Sak)</th>
+                <th class="num-right">Harga Satuan (Rp)</th>
+                <th class="num-right">Total Omzet (Otomatis)</th>
+                <th>Keterangan</th>
+                <th class="num-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="keluarTableBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Total</td>
+                <td class="num-right" id="footKeluarQty">0</td>
+                <td></td>
+                <td class="num-right" id="footKeluarOmzet">0</td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: LAPORAN & REKAP LABA RUGI -->
+    <section class="view-section" id="view-labarugi">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>LAPORAN LABA RUGI</h2>
+            <p>Ringkasan pendapatan, HPP, biaya tetap/overhead, laba bersih, dan margin keuntungan</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table class="kv-table">
+            <tbody>
+              <tr><td><strong>I. PENDAPATAN</strong> — Penjualan Beras & Produk Sampingan</td><td id="lrPendapatan">0</td></tr>
+              <tr class="kv-total"><td>TOTAL PENDAPATAN (A)</td><td id="lrTotalPendapatan">0</td></tr>
+              <tr><td><strong>II. HARGA POKOK PENJUALAN (HPP)</strong> — Pembelian Gabah & HPP</td><td id="lrHppGabah">Rp 0</td></tr>
+              <tr class="kv-total"><td>TOTAL HPP (B)</td><td id="lrTotalHpp">0</td></tr>
+              <tr class="kv-total"><td>III. LABA KOTOR (A - B)</td><td id="lrLabaKotor">0</td></tr>
+              <tr><td>IV. BIAYA TETAP (OVERHEAD) — Total Biaya Operasional</td><td id="lrBiayaOperasional">0</td></tr>
+              <tr class="kv-total"><td>V. LABA BERSIH (C - D)</td><td id="lrLabaBersih">0</td></tr>
+              <tr><td>(F) MARGIN KEUNTUNGAN (%)</td><td id="lrMargin">0.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>REKAP LABA RUGI</h2>
+            <p>Posisi modal, pengeluaran, sisa kas, dan rekap bulanan</p>
+          </div>
+        </div>
+
+        <div class="sub-grid-2">
+          <div class="table-wrap">
+            <table class="kv-table">
+              <tbody>
+                <tr><td>Modal Awal / Jatah Belanja</td><td id="rkModalAwal">0</td></tr>
+                <tr><td>Total Pengeluaran (Gabah + Operasional)</td><td id="rkTotalPengeluaran">Rp 0</td></tr>
+                <tr><td>Sisa Modal / Sisa Kas</td><td id="rkSisaKas">Rp 0</td></tr>
+                <tr class="kv-total"><td>Laba Bersih Akhir</td><td id="rkLabaAkhir">Rp 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bulan</th>
+                  <th class="num-right">Gabah Masuk (Kg)</th>
+                  <th class="num-right">Pendapatan</th>
+                  <th class="num-right">Biaya</th>
+                  <th class="num-right">Laba</th>
+                </tr>
+              </thead>
+              <tbody id="rekapBulananBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: NOTA -->
+    <section class="view-section" id="view-nota">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>NOTA PENJUALAN</h2>
+            <p>Buat & cetak nota UD. Beras Jasmine - Talun</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-add" onclick="window.print()">🖨️ Cetak Nota</button>
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <div class="sub-grid-2">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>No. Nota</label>
+              <input type="text" id="notaNo" class="form-control" value="NT-090926-01" oninput="updateNotaPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Tanggal</label>
+              <input type="date" id="notaTanggal" class="form-control" value="2026-09-09" oninput="updateNotaPreview()" />
+            </div>
+            <div class="form-group full">
+              <label>Nama Pelanggan</label>
+              <input type="text" id="notaPelanggan" class="form-control" placeholder="Nama pelanggan..." oninput="updateNotaPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Jenis Beras</label>
+              <input type="text" id="notaJenis" class="form-control" placeholder="Contoh: Beras Sarinah / Super" oninput="updateNotaPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Jumlah (Kg)</label>
+              <input type="number" id="notaJumlah" class="form-control" placeholder="0" oninput="updateNotaPreview()" />
+            </div>
+            <div class="form-group full">
+              <label>Harga Satuan (Rp)</label>
+              <input type="number" id="notaHarga" class="form-control" placeholder="0" oninput="updateNotaPreview()" />
+            </div>
+            <div class="form-group full">
+              <button class="btn-add" onclick="simpanNotaKeKeluar()">+ Simpan ke Beras Keluar & Kirim ke Google Sheets</button>
+            </div>
+          </div>
+
+          <div class="nota-paper" id="notaPrintArea">
+            <div class="nota-header">
+              <h3>UD. BERAS JASMINE - TALUN</h3>
+              <p>Pusat Grosir & Eceran Beras Kualitas Super</p>
+              <p>085888777653</p>
+            </div>
+            <div class="nota-row"><span>No. Nota</span><span id="pNoNota">: NT-090926-01</span></div>
+            <div class="nota-row"><span>Tanggal</span><span id="pTanggal">: 09/09/2026</span></div>
+            <div class="nota-row"><span>Nama Pelanggan</span><span id="pPelanggan">: -</span></div>
+            <div class="nota-divider"></div>
+            <div class="nota-row"><span>Jenis Beras</span><span id="pJenis">: -</span></div>
+            <div class="nota-row"><span>Jumlah (Kg)</span><span id="pJumlah">: 0</span></div>
+            <div class="nota-row"><span>Harga Satuan</span><span id="pHarga">: Rp 0</span></div>
+            <div class="nota-total"><span>TOTAL BAYAR</span><span id="pTotal">: Rp 0</span></div>
+            <div class="nota-footer">Terima Kasih Atas Kunjungan Anda!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL FORM INPUT -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="formModalTitle">Form Input</h3>
+        <button class="modal-close" onclick="closeFormOnly()">✕</button>
+      </div>
+      <form id="inputOnlyForm" onsubmit="submitFormOnly(event)">
+        <div class="form-grid" id="inputOnlyFields"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" onclick="closeFormOnly()">Batal</button>
+          <button type="submit" class="btn-save">Simpan & Kirim ke Sheets</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL URL GOOGLE SHEETS -->
+  <div class="modal-backdrop" id="gsModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Pengaturan URL Google Apps Script</h3>
+        <button class="modal-close" onclick="closeSheetSettingsModal()">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Web App URL (dari Google Apps Script)</label>
+          <input type="url" id="inpGsUrl" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="form-group full">
+          <p style="font-size:11.5px;color:var(--text-secondary);line-height:1.45;">
+            Antrean tertunda saat ini: <strong id="outboxCountLabel">0</strong> transaksi. Klik Simpan untuk menyeken URL & mengirim antrean.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" onclick="closeSheetSettingsModal()">Tutup</button>
+        <button type="button" class="btn-save" onclick="saveSheetUrlAndFlush()">Simpan & Kirim Antrean</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // BISA LANGSUNG ISI DI SINI ATAU LEWAT MENU "URL Google Sheets"
+    const DEFAULT_APPS_SCRIPT_URL = "";
+
+    const KEYS = {
+      modal: "beras_cc_modal_v1",
+      gabah: "beras_cc_gabah_v1",
+      biaya: "beras_cc_biaya_v1",
+      keluar: "beras_cc_keluar_v1",
+      gsUrl: "beras_cc_gs_url_v1",
+      outbox: "beras_cc_gs_outbox_v1"
+    };
+
+    const DEFAULT_MODAL = {
+      modalMasuk: 100000000,
+      persenGabah: 90,
+      cadanganRate: 0.1,
+      estGaji: 2000000,
+      estUmum: 1000000,
+      estSolar: 3000000
+    };
+
+    const SEED_GABAH = [
+      { id: 1, tanggal: "2026-09-07", supplier: "talun", jenis: "sarinah", berat: 1000, harga: 8000, kadarAir: 15, keterangan: "panen" },
+      { id: 2, tanggal: "2026-09-08", supplier: "SAWAH TALUN", jenis: "SARINAH", berat: 1000, harga: 8000, kadarAir: 15, keterangan: "25 KARUNG" },
+      { id: 3, tanggal: "2026-10-08", supplier: "WA ENDANG", jenis: "SARINAH", berat: 2000, harga: 7500, kadarAir: 15, keterangan: "50 KARUNG" },
+      { id: 4, tanggal: "2026-10-07", supplier: "petani talun", jenis: "sarinah", berat: 1000, harga: 7500, kadarAir: 60, keterangan: "lunas" }
+    ];
+
+    const SEED_BIAYA = [
+      { id: 101, tanggal: "2026-09-07", kategori: "listrik", deskripsi: "bulanan", jumlah: 100000, keterangan: "september" },
+      { id: 102, tanggal: "2026-09-08", kategori: "Gaji", deskripsi: "jaja", jumlah: 1500000, keterangan: "september" },
+      { id: 103, tanggal: "2026-09-08", kategori: "Solar", deskripsi: "minggu ke 2", jumlah: 500000, keterangan: "september" },
+      { id: 104, tanggal: "2026-09-08", kategori: "Ojek", deskripsi: "3 orang", jumlah: 100000, keterangan: "angkut gabah panen" },
+      { id: 105, tanggal: "2026-09-08", kategori: "Gaji", deskripsi: "1 bulan", jumlah: 2000000, keterangan: "september" }
+    ];
+
+    const SEED_KELUAR = [
+      { id: 201, tanggal: "2023-10-02", pelanggan: "Toko Berkah - Pasar", jenis: "Beras Super (Premium)", jumlah: 2000, harga: 11500, keterangan: "Dijual eceran/karung 25kg" },
+      { id: 202, tanggal: "2023-10-03", pelanggan: "Grosir Jaya - Kota", jenis: "Beras Biasa (Medium)", jumlah: 1500, harga: 10200, keterangan: "Partai besar" },
+      { id: 203, tanggal: "2023-10-04", pelanggan: "Bapak Tani (Peternak)", jenis: "Dedak Halus", jumlah: 5000, harga: 3500, keterangan: "Ambil langsung" },
+      { id: 204, tanggal: "2023-10-04", pelanggan: "Pabrik Bata (Bakar)", jenis: "Sekam Padi", jumlah: 1000, harga: 5000, keterangan: "Per karung besar" },
+      { id: 205, tanggal: "2026-10-07", pelanggan: "cibodas", jenis: "beras sarinah", jumlah: 1000, harga: 14000, keterangan: "lunas" }
+    ];
+
+    const SEED_REKAP_BULANAN = [
+      { bulan: "Jan", gabah: 7500, pendapatan: 45000000, biaya: 30000000, laba: 15000000 },
+      { bulan: "Feb", gabah: 9200, pendapatan: 50000000, biaya: 32000000, laba: 18000000 },
+      { bulan: "Mar", gabah: 8000, pendapatan: 48000000, biaya: 29000000, laba: 19000000 },
+      { bulan: "Apr", gabah: 11500, pendapatan: 65000000, biaya: 40000000, laba: 25000000 },
+      { bulan: "Mei", gabah: 10200, pendapatan: 60000000, biaya: 38000000, laba: 22000000 },
+      { bulan: "Jun", gabah: 12500, pendapatan: 72500000, biaya: 43800000, laba: 28700000 }
+    ];
+
+    function loadArray(key, seed) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) {
+          localStorage.setItem(key, JSON.stringify(seed));
+          return [...seed];
+        }
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [...seed];
+      } catch {
+        return [...seed];
+      }
+    }
+
+    function loadModalConfig() {
+      try {
+        const raw = localStorage.getItem(KEYS.modal);
+        if (!raw) {
+          localStorage.setItem(KEYS.modal, JSON.stringify(DEFAULT_MODAL));
+          return { ...DEFAULT_MODAL };
+        }
+        return { ...DEFAULT_MODAL, ...JSON.parse(raw) };
+      } catch {
+        return { ...DEFAULT_MODAL };
+      }
+    }
+
+    function getSheetUrl() {
+      return (localStorage.getItem(KEYS.gsUrl) || DEFAULT_APPS_SCRIPT_URL || "").trim();
+    }
+
+    function getOutbox() {
+      try {
+        return JSON.parse(localStorage.getItem(KEYS.outbox) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function setOutbox(arr) {
+      localStorage.setItem(KEYS.outbox, JSON.stringify(arr));
+      refreshSheetStatusBadge();
+    }
+
+    function refreshSheetStatusBadge() {
+      const url = getSheetUrl();
+      const q = getOutbox().length;
+      const el = document.getElementById("gsStatusText");
+      if (!url) {
+        el.textContent = q > 0 ? `URL KOSONG (${q} ANTREAN)` : "BELUM SET URL SHEETS";
+      } else {
+        el.textContent = q > 0 ? `ANTREAN ${q} DATA` : "GSHEETS TERHUBUNG";
+      }
+    }
+
+    async function pushToGoogleSheets(type, data) {
+      const url = getSheetUrl();
+      const item = { queueId: Date.now() + "_" + Math.random().toString(36).slice(2, 6), type, data };
+
+      if (!url) {
+        const q = getOutbox();
+        q.push(item);
+        setOutbox(q);
+        return false;
+      }
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type, data })
+        });
+        refreshSheetStatusBadge();
+        return true;
+      } catch {
+        const q = getOutbox();
+        q.push(item);
+        setOutbox(q);
+        return false;
+      }
+    }
+
+    async function flushOutbox() {
+      const url = getSheetUrl();
+      const q = getOutbox();
+      if (!url || q.length === 0) {
+        refreshSheetStatusBadge();
+        return;
+      }
+
+      const remaining = [];
+      for (const item of q) {
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ type: item.type, data: item.data })
+          });
+        } catch {
+          remaining.push(item);
+        }
+      }
+      setOutbox(remaining);
+    }
+
+    function openSheetSettingsModal() {
+      document.getElementById("inpGsUrl").value = getSheetUrl();
+      document.getElementById("outboxCountLabel").textContent = String(getOutbox().length);
+      document.getElementById("gsModal").classList.add("open");
+    }
+
+    function closeSheetSettingsModal() {
+      document.getElementById("gsModal").classList.remove("open");
+    }
+
+    async function saveSheetUrlAndFlush() {
+      const val = document.getElementById("inpGsUrl").value.trim();
+      localStorage.setItem(KEYS.gsUrl, val);
+      refreshSheetStatusBadge();
+      await flushOutbox();
+      closeSheetSettingsModal();
+    }
+
+    let modalCfg = loadModalConfig();
+    let gabahList = loadArray(KEYS.gabah, SEED_GABAH);
+    let biayaList = loadArray(KEYS.biaya, SEED_BIAYA);
+    let keluarList = loadArray(KEYS.keluar, SEED_KELUAR);
+    let activeFormKind = null;
+
+    function fmtNum(n) { return Number(n || 0).toLocaleString("id-ID"); }
+    function fmtRp(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
+    function fmtPlainRp(n) { return "Rp" + Number(n || 0).toLocaleString("id-ID"); }
+    function fmtDate(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent =
+        `${now.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })} • ${now.toLocaleTimeString("id-ID")}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function toggleDrawer() {
+      document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("backdrop").classList.toggle("show");
+    }
+
+    function showDataView(viewName, btnEl = null) {
+      document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const matchedBtn = btnEl || document.querySelector(`.nav-btn[data-view="${viewName}"]`);
+      if (matchedBtn) matchedBtn.classList.add("active");
+
+      if (window.innerWidth <= 860) {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("backdrop").classList.remove("show");
+      }
+      if (viewName === "dashboard") buildCharts();
+      if (viewName === "nota") updateNotaPreview();
+    }
+
+    function openFormOnly(kind) {
+      activeFormKind = kind;
+      const box = document.getElementById("inputOnlyFields");
+      const title = document.getElementById("formModalTitle");
+      const today = new Date().toISOString().split("T")[0];
+
+      if (kind === "gabah") {
+        title.textContent = "Form Input Gabah Masuk";
+        box.innerHTML = `
+          <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
+          <div class="form-group"><label>Supplier/Petani</label><input type="text" id="mSupplier" class="form-control" placeholder="SAWAH TALUN" required /></div>
+          <div class="form-group"><label>Jenis Gabah</label><input type="text" id="mJenis" class="form-control" placeholder="SARINAH" required /></div>
+          <div class="form-group"><label>Kadar Air (%)</label><input type="number" step="0.1" id="mKadar" class="form-control" placeholder="15" required /></div>
+          <div class="form-group"><label>Berat Masuk (Kg)</label><input type="number" step="0.01" id="mBerat" class="form-control" placeholder="1000" oninput="calcModalPreview()" required /></div>
+          <div class="form-group"><label>Harga Beli/Kg (Rp)</label><input type="number" id="mHarga" class="form-control" placeholder="8000" oninput="calcModalPreview()" required /></div>
+          <div class="form-group full"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="25 KARUNG / lunas / panen" /></div>
+          <div class="preview-box"><span>Total Pembelian Gabah</span><strong id="mPreview">Rp 0</strong></div>
+        `;
+      } else if (kind === "keluar") {
+        title.textContent = "Form Input Beras Keluar";
+        box.innerHTML = `
+          <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
+          <div class="form-group"><label>Nama Pelanggan</label><input type="text" id="mPelanggan" class="form-control" placeholder="Nama pelanggan / toko" required /></div>
+          <div class="form-group full"><label>Jenis Barang (Beras Super/Beras Biasa/Dedak/Sekam)</label><input type="text" id="mJenis" class="form-control" placeholder="Beras Super (Premium)" required /></div>
+          <div class="form-group"><label>Jumlah (Kg/Sak)</label><input type="number" step="0.01" id="mJumlah" class="form-control" placeholder="1000" oninput="calcModalPreview()" required /></div>
+          <div class="form-group"><label>Harga Satuan (Rp)</label><input type="number" id="mHarga" class="form-control" placeholder="12000" oninput="calcModalPreview()" required /></div>
+          <div class="form-group full"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="lunas / partai besar / dll" /></div>
+          <div class="preview-box"><span>Total Omzet (Otomatis)</span><strong id="mPreview">Rp 0</strong></div>
+        `;
+      } else if (kind === "biaya") {
+        title.textContent = "Form Tambah Biaya Operasional";
+        box.innerHTML = `
+          <div class="form-group"><label>Tanggal</label><input type="date" id="mTanggal" class="form-control" value="${today}" required /></div>
+          <div class="form-group"><label>Kategori Biaya</label><input type="text" id="mKategori" class="form-control" placeholder="Listrik / Gaji / Solar / Ojek" required /></div>
+          <div class="form-group"><label>Deskripsi</label><input type="text" id="mDeskripsi" class="form-control" placeholder="Deskripsi pengeluaran" required /></div>
+          <div class="form-group"><label>Jumlah Biaya (Rp)</label><input type="number" id="mJumlah" class="form-control" placeholder="100000" required /></div>
+          <div class="form-group full"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="Catatan bulan / keterangan" /></div>
+        `;
+      }
+      document.getElementById("formModal").classList.add("open");
+    }
+
+    function calcModalPreview() {
+      const qty = parseFloat(document.getElementById("mBerat")?.value ?? document.getElementById("mJumlah")?.value) || 0;
+      const price = parseFloat(document.getElementById("mHarga")?.value) || 0;
+      const el = document.getElementById("mPreview");
+      if (el) el.textContent = fmtRp(qty * price);
+    }
+
+    function closeFormOnly() {
+      document.getElementById("formModal").classList.remove("open");
+      activeFormKind = null;
+    }
+
+    async function submitFormOnly(e) {
+      e.preventDefault();
+      if (activeFormKind === "gabah") {
+        const entry = {
+          id: Date.now(),
+          tanggal: document.getElementById("mTanggal").value,
+          supplier: document.getElementById("mSupplier").value.trim(),
+          jenis: document.getElementById("mJenis").value.trim(),
+          berat: parseFloat(document.getElementById("mBerat").value) || 0,
+          harga: parseFloat(document.getElementById("mHarga").value) || 0,
+          kadarAir: parseFloat(document.getElementById("mKadar").value) || 0,
+          keterangan: document.getElementById("mKet").value.trim()
+        };
+        gabahList.push(entry);
+        localStorage.setItem(KEYS.gabah, JSON.stringify(gabahList));
+        await pushToGoogleSheets("gabah", entry);
+      } else if (activeFormKind === "keluar") {
+        const entry = {
+          id: Date.now(),
+          tanggal: document.getElementById("mTanggal").value,
+          pelanggan: document.getElementById("mPelanggan").value.trim(),
+          jenis: document.getElementById("mJenis").value.trim(),
+          jumlah: parseFloat(document.getElementById("mJumlah").value) || 0,
+          harga: parseFloat(document.getElementById("mHarga").value) || 0,
+          keterangan: document.getElementById("mKet").value.trim()
+        };
+        keluarList.push(entry);
+        localStorage.setItem(KEYS.keluar, JSON.stringify(keluarList));
+        await pushToGoogleSheets("keluar", entry);
+      } else if (activeFormKind === "biaya") {
+        const entry = {
+          id: Date.now(),
+          tanggal: document.getElementById("mTanggal").value,
+          kategori: document.getElementById("mKategori").value.trim(),
+          deskripsi: document.getElementById("mDeskripsi").value.trim(),
+          jumlah: parseFloat(document.getElementById("mJumlah").value) || 0,
+          keterangan: document.getElementById("mKet").value.trim()
+        };
+        biayaList.push(entry);
+        localStorage.setItem(KEYS.biaya, JSON.stringify(biayaList));
+        await pushToGoogleSheets("biaya", entry);
+      }
+      closeFormOnly();
+      syncAll();
+    }
+
+    function deleteItem(type, id) {
+      if (type === "gabah") {
+        gabahList = gabahList.filter(x => x.id !== id);
+        localStorage.setItem(KEYS.gabah, JSON.stringify(gabahList));
+      } else if (type === "biaya") {
+        biayaList = biayaList.filter(x => x.id !== id);
+        localStorage.setItem(KEYS.biaya, JSON.stringify(biayaList));
+      } else if (type === "keluar") {
+        keluarList = keluarList.filter(x => x.id !== id);
+        localStorage.setItem(KEYS.keluar, JSON.stringify(keluarList));
+      }
+      syncAll();
+    }
+
+    function populateModalInputs() {
+      document.getElementById("cfgModalMasuk").value = modalCfg.modalMasuk;
+      document.getElementById("cfgPersenGabah").value = modalCfg.persenGabah;
+      document.getElementById("cfgCadanganRate").value = modalCfg.cadanganRate;
+      document.getElementById("cfgEstGaji").value = modalCfg.estGaji;
+      document.getElementById("cfgEstUmum").value = modalCfg.estUmum;
+      document.getElementById("cfgEstSolar").value = modalCfg.estSolar;
+    }
+
+    function saveModalConfig() {
+      modalCfg = {
+        modalMasuk: parseFloat(document.getElementById("cfgModalMasuk").value) || 0,
+        persenGabah: parseFloat(document.getElementById("cfgPersenGabah").value) || 0,
+        cadanganRate: parseFloat(document.getElementById("cfgCadanganRate").value) || 0,
+        estGaji: parseFloat(document.getElementById("cfgEstGaji").value) || 0,
+        estUmum: parseFloat(document.getElementById("cfgEstUmum").value) || 0,
+        estSolar: parseFloat(document.getElementById("cfgEstSolar").value) || 0
+      };
+      localStorage.setItem(KEYS.modal, JSON.stringify(modalCfg));
+      syncAll();
+    }
+
+    function resetModalConfig() {
+      modalCfg = { ...DEFAULT_MODAL };
+      localStorage.setItem(KEYS.modal, JSON.stringify(modalCfg));
+      populateModalInputs();
+      syncAll();
+    }
+
+    function renderGabahTable() {
+      const q = (document.getElementById("searchGabah").value || "").toLowerCase().trim();
+      const rows = gabahList.filter(r =>
+        fmtDate(r.tanggal).toLowerCase().includes(q) ||
+        (r.supplier || "").toLowerCase().includes(q) ||
+        (r.jenis || "").toLowerCase().includes(q) ||
+        (r.keterangan || "").toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById("gabahTableBody");
+      tbody.innerHTML = "";
+      let sumBerat = 0, sumTotal = 0;
+      rows.forEach(r => {
+        const tot = (Number(r.berat) || 0) * (Number(r.harga) || 0);
+        sumBerat += Number(r.berat) || 0;
+        sumTotal += tot;
+        tbody.innerHTML += `
+          <tr>
+            <td>${fmtDate(r.tanggal)}</td>
+            <td>${r.supplier}</td>
+            <td>${r.jenis}</td>
+            <td class="num-right">${fmtNum(r.berat)}</td>
+            <td class="num-right">${fmtPlainRp(r.harga)}</td>
+            <td class="num-right"><strong>${fmtPlainRp(tot)}</strong></td>
+            <td class="num-center">${r.kadarAir}</td>
+            <td>${r.keterangan || "-"}</td>
+            <td class="num-center"><button class="btn-del" onclick="deleteItem('gabah', ${r.id})">Hapus</button></td>
+          </tr>`;
+      });
+      document.getElementById("footGabahBerat").textContent = fmtNum(sumBerat);
+      document.getElementById("footGabahTotal").textContent = fmtPlainRp(sumTotal);
+    }
+
+    function renderBiayaTable() {
+      const q = (document.getElementById("searchBiaya").value || "").toLowerCase().trim();
+      const rows = biayaList.filter(r =>
+        fmtDate(r.tanggal).toLowerCase().includes(q) ||
+        (r.kategori || "").toLowerCase().includes(q) ||
+        (r.deskripsi || "").toLowerCase().includes(q) ||
+        (r.keterangan || "").toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById("biayaTableBody");
+      tbody.innerHTML = "";
+      let sumBiaya = 0;
+      rows.forEach(r => {
+        sumBiaya += Number(r.jumlah) || 0;
+        tbody.innerHTML += `
+          <tr>
+            <td>${fmtDate(r.tanggal)}</td>
+            <td>${r.kategori}</td>
+            <td>${r.deskripsi}</td>
+            <td class="num-right"><strong>${fmtNum(r.jumlah)}</strong></td>
+            <td>${r.keterangan || "-"}</td>
+            <td class="num-center"><button class="btn-del" onclick="deleteItem('biaya', ${r.id})">Hapus</button></td>
+          </tr>`;
+      });
+      document.getElementById("footBiayaTotal").textContent = fmtNum(sumBiaya);
+    }
+
+    function renderKeluarTable() {
+      const q = (document.getElementById("searchKeluar").value || "").toLowerCase().trim();
+      const rows = keluarList.filter(r =>
+        fmtDate(r.tanggal).toLowerCase().includes(q) ||
+        (r.pelanggan || "").toLowerCase().includes(q) ||
+        (r.jenis || "").toLowerCase().includes(q) ||
+        (r.keterangan || "").toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById("keluarTableBody");
+      tbody.innerHTML = "";
+      let sumQty = 0, sumOmzet = 0;
+      rows.forEach(r => {
+        const omzet = (Number(r.jumlah) || 0) * (Number(r.harga) || 0);
+        sumQty += Number(r.jumlah) || 0;
+        sumOmzet += omzet;
+        tbody.innerHTML += `
+          <tr>
+            <td>${fmtDate(r.tanggal)}</td>
+            <td>${r.pelanggan}</td>
+            <td>${r.jenis}</td>
+            <td class="num-right">${fmtNum(r.jumlah)}</td>
+            <td class="num-right">${fmtNum(r.harga)}</td>
+            <td class="num-right"><strong>${fmtNum(omzet)}</strong></td>
+            <td>${r.keterangan || "-"}</td>
+            <td class="num-center"><button class="btn-del" onclick="deleteItem('keluar', ${r.id})">Hapus</button></td>
+          </tr>`;
+      });
+      document.getElementById("footKeluarQty").textContent = fmtNum(sumQty);
+      document.getElementById("footKeluarOmzet").textContent = fmtNum(sumOmzet);
+    }
+
+    function syncAll() {
+      renderGabahTable();
+      renderBiayaTable();
+      renderKeluarTable();
+      flushOutbox();
+      refreshSheetStatusBadge();
+
+      const totalGabahKg = gabahList.reduce((s, r) => s + (Number(r.berat) || 0), 0);
+      const totalGabahRp = gabahList.reduce((s, r) => s + ((Number(r.berat) || 0) * (Number(r.harga) || 0)), 0);
+      const totalBiayaRp = biayaList.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
+      const totalKeluarQty = keluarList.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
+      const totalPendapatanRp = keluarList.reduce((s, r) => s + ((Number(r.jumlah) || 0) * (Number(r.harga) || 0)), 0);
+
+      const jatahGabah = modalCfg.modalMasuk * (modalCfg.persenGabah / 100);
+      const simpananKas = modalCfg.modalMasuk * modalCfg.cadanganRate;
+      const totalProyeksi = modalCfg.estGaji + modalCfg.estUmum + modalCfg.estSolar;
+      const sisaCadangan = simpananKas - totalProyeksi;
+
+      document.getElementById("outModalMasuk").textContent = fmtRp(modalCfg.modalMasuk);
+      document.getElementById("outJatahGabah").textContent = fmtNum(jatahGabah);
+      document.getElementById("outSimpananKas").textContent = fmtNum(simpananKas);
+      document.getElementById("outEstGaji").textContent = fmtNum(modalCfg.estGaji);
+      document.getElementById("outEstUmum").textContent = fmtNum(modalCfg.estUmum);
+      document.getElementById("outEstSolar").textContent = fmtNum(modalCfg.estSolar);
+      document.getElementById("outTotalProyeksi").textContent = fmtNum(totalProyeksi);
+      document.getElementById("outSisaCadangan").textContent = fmtNum(sisaCadangan);
+
+      const labaKotor = totalPendapatanRp - totalGabahRp;
+      const labaBersih = labaKotor - totalBiayaRp;
+      const marginPct = totalPendapatanRp > 0 ? ((labaBersih / totalPendapatanRp) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("lrPendapatan").textContent = fmtNum(totalPendapatanRp);
+      document.getElementById("lrTotalPendapatan").textContent = fmtNum(totalPendapatanRp);
+      document.getElementById("lrHppGabah").textContent = fmtPlainRp(totalGabahRp);
+      document.getElementById("lrTotalHpp").textContent = fmtNum(totalGabahRp);
+      document.getElementById("lrLabaKotor").textContent = fmtNum(labaKotor);
+      document.getElementById("lrBiayaOperasional").textContent = fmtNum(totalBiayaRp);
+      document.getElementById("lrLabaBersih").textContent = fmtNum(labaBersih);
+      document.getElementById("lrMargin").textContent = marginPct + "%";
+
+      const totalPengeluaran = totalGabahRp + totalBiayaRp;
+      const sisaKas = jatahGabah - totalPengeluaran;
+      document.getElementById("rkModalAwal").textContent = fmtNum(jatahGabah);
+      document.getElementById("rkTotalPengeluaran").textContent = fmtPlainRp(totalPengeluaran);
+      document.getElementById("rkSisaKas").textContent = fmtPlainRp(sisaKas);
+      document.getElementById("rkLabaAkhir").textContent = fmtPlainRp(labaBersih);
+
+      const rekapBody = document.getElementById("rekapBulananBody");
+      rekapBody.innerHTML = "";
+      SEED_REKAP_BULANAN.forEach(m => {
+        rekapBody.innerHTML += `
+          <tr>
+            <td>${m.bulan}</td>
+            <td class="num-right">${fmtNum(m.gabah)}</td>
+            <td class="num-right">${fmtNum(m.pendapatan)}</td>
+            <td class="num-right">${fmtNum(m.biaya)}</td>
+            <td class="num-right">${fmtNum(m.laba)}</td>
+          </tr>`;
+      });
+
+      document.getElementById("kpiModal").textContent = fmtRp(modalCfg.modalMasuk);
+      document.getElementById("kpiModalSub").textContent = "Sisa kas: " + fmtRp(sisaKas);
+      document.getElementById("kpiGabahMasuk").textContent = fmtNum(totalGabahKg) + " Kg";
+      document.getElementById("kpiGabahSub").textContent = gabahList.length + " transaksi";
+      document.getElementById("kpiNilaiGabah").textContent = fmtRp(totalGabahRp);
+      document.getElementById("kpiBerasKeluar").textContent = fmtNum(totalKeluarQty) + " Kg/Sak";
+      document.getElementById("kpiOmzetSub").textContent = "Omzet " + fmtRp(totalPendapatanRp);
+      document.getElementById("kpiLaba").textContent = fmtRp(labaBersih);
+      document.getElementById("kpiMarginSub").textContent = "Margin " + marginPct + "%";
+
+      buildCharts();
+    }
+
+    function updateNotaPreview() {
+      document.getElementById("pNoNota").textContent = ": " + (document.getElementById("notaNo").value || "-");
+      document.getElementById("pTanggal").textContent = ": " + fmtDate(document.getElementById("notaTanggal").value);
+      document.getElementById("pPelanggan").textContent = ": " + (document.getElementById("notaPelanggan").value || "-");
+      document.getElementById("pJenis").textContent = ": " + (document.getElementById("notaJenis").value || "-");
+      const qty = parseFloat(document.getElementById("notaJumlah").value) || 0;
+      const hr = parseFloat(document.getElementById("notaHarga").value) || 0;
+      document.getElementById("pJumlah").textContent = ": " + fmtNum(qty);
+      document.getElementById("pHarga").textContent = ": " + fmtRp(hr);
+      document.getElementById("pTotal").textContent = ": " + fmtRp(qty * hr);
+    }
+
+    async function simpanNotaKeKeluar() {
+      const qty = parseFloat(document.getElementById("notaJumlah").value) || 0;
+      const hr = parseFloat(document.getElementById("notaHarga").value) || 0;
+      if (!qty || !hr) return alert("Isi Jumlah (Kg) dan Harga Satuan dulu cuk.");
+      const entry = {
+        id: Date.now(),
+        tanggal: document.getElementById("notaTanggal").value || new Date().toISOString().split("T")[0],
+        pelanggan: document.getElementById("notaPelanggan").value.trim() || "Pelanggan Umum",
+        jenis: document.getElementById("notaJenis").value.trim() || "Beras",
+        jumlah: qty,
+        harga: hr,
+        keterangan: "Nota " + (document.getElementById("notaNo").value.trim() || "")
+      };
+      keluarList.push(entry);
+      localStorage.setItem(KEYS.keluar, JSON.stringify(keluarList));
+      await pushToGoogleSheets("keluar", entry);
+      syncAll();
+      alert("Transaksi nota masuk ke Data Beras Keluar & dikirim ke Google Sheets!");
+    }
+
+    function exportCSV(type) {
+      let headers = [], rows = [], filename = "export.csv";
+      if (type === "gabah") {
+        filename = "DATA_GABAH_MASUK.csv";
+        headers = ["Tanggal", "Supplier/Petani", "Jenis Gabah", "Berat Masuk (Kg)", "Harga Beli/Kg", "Total Pembelian Gabah", "Kadar Air (%)", "Keterangan"];
+        rows = gabahList.map(r => [fmtDate(r.tanggal), r.supplier, r.jenis, r.berat, r.harga, r.berat * r.harga, r.kadarAir, r.keterangan]);
+      } else if (type === "biaya") {
+        filename = "BIAYA_OPERASIONAL.csv";
+        headers = ["Tanggal", "Kategori Biaya", "Deskripsi", "Jumlah Biaya (Rp)", "Keterangan"];
+        rows = biayaList.map(r => [fmtDate(r.tanggal), r.kategori, r.deskripsi, r.jumlah, r.keterangan]);
+      } else if (type === "keluar") {
+        filename = "DATA_BERAS_KELUAR.csv";
+        headers = ["Tanggal", "Nama Pelanggan", "Jenis Barang", "Jumlah (Kg/Sak)", "Harga Satuan (Rp)", "Total Omzet", "Keterangan"];
+        rows = keluarList.map(r => [fmtDate(r.tanggal), r.pelanggan, r.jenis, r.jumlah, r.harga, r.jumlah * r.harga, r.keterangan]);
+      }
+      const csv = [headers.join(","), ...rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    let chartGabah, chartKeuangan;
+    function buildCharts() {
+      const c1 = document.getElementById("chartGabah");
+      const c2 = document.getElementById("chartKeuangan");
+      if (!c1 || !c2) return;
+
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const gridColor = isDark ? "rgba(255,255,255,0.06)" : "rgba(15,36,27,0.07)";
+      const tickColor = isDark ? "#8fb3a2" : "#587266";
+
+      if (chartGabah) chartGabah.destroy();
+      if (chartKeuangan) chartKeuangan.destroy();
+
+      const months = Array(12).fill(0);
+      gabahList.forEach(r => {
+        if (!r.tanggal) return;
+        const idx = parseInt(r.tanggal.split("-")[1], 10) - 1;
+        if (idx >= 0 && idx < 12) months[idx] += Number(r.berat) || 0;
+      });
+
+      const ctx1 = c1.getContext("2d");
+      const gradGreen = ctx1.createLinearGradient(0, 0, 0, 255);
+      gradGreen.addColorStop(0, "#10b981");
+      gradGreen.addColorStop(1, "rgba(16, 185, 129, 0.22)");
+
+      chartGabah = new Chart(ctx1, {
+        type: "bar",
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+          datasets: [{ label: "Gabah Masuk (Kg)", data: months, backgroundColor: gradGreen, borderColor: "#34d399", borderWidth: 1.5, borderRadius: 7 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11, weight: "600" } } },
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } }
+          }
+        }
+      });
+
+      const ctx2 = c2.getContext("2d");
+      chartKeuangan = new Chart(ctx2, {
+        type: "bar",
+        data: {
+          labels: SEED_REKAP_BULANAN.map(x => x.bulan),
+          datasets: [
+            { label: "Pendapatan", data: SEED_REKAP_BULANAN.map(x => x.pendapatan), backgroundColor: "#38bdf8", borderRadius: 5 },
+            { label: "Biaya", data: SEED_REKAP_BULANAN.map(x => x.biaya), backgroundColor: "#f97316", borderRadius: 5 },
+            { label: "Laba", data: SEED_REKAP_BULANAN.map(x => x.laba), backgroundColor: "#eab308", borderRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { color: tickColor, usePointStyle: true, pointStyle: "circle", font: { size: 11, weight: "600" } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor, font: { weight: "600" } } },
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => "Rp " + (v / 1000000) + " Jt" } }
+          }
+        }
+      });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("beras_cc_theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️ Mode Terang" : "🌙 Mode Gelap";
+      buildCharts();
+    }
+
+    const savedTheme = localStorage.getItem("beras_cc_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️ Mode Terang" : "🌙 Mode Gelap";
+    populateModalInputs();
+    updateNotaPreview();
+    syncAll();
+  </script>
+</body>
+</html>
