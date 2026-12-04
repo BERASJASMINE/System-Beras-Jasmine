@@ -350,6 +350,12 @@
       #notaPrintArea { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
     }
 
+@media print {
+      body.print-slip * { visibility: hidden; }
+      body.print-slip #slipPrintArea, body.print-slip #slipPrintArea * { visibility: visible; }
+      body.print-slip #slipPrintArea { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
+    }
+
     @media (max-width: 1280px) {
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .stock-grid-4, .price-grid-3 { grid-template-columns: repeat(2, 1fr); }
@@ -411,6 +417,8 @@
         <button class="nav-btn" data-view="stoktrx" onclick="showDataView('stoktrx', this)">🏷️ Target & Tutup Buku</button>
         <button class="nav-btn" data-view="labarugi" onclick="showDataView('labarugi', this)">📈 Laporan & Rekap Laba Rugi</button>
         <button class="nav-btn" data-view="nota" onclick="showDataView('nota', this)">🧾 Nota Penjualan</button>
+        <button class="nav-btn" data-view="slipgaji" onclick="showDataView('slipgaji', this)">💵 Slip Gaji Karyawan</button>
+        <button class="nav-btn" data-view="absensi" onclick="showDataView('absensi', this)">🕒 Absensi Karyawan</button>
       </nav>
     </div>
 
@@ -1243,6 +1251,287 @@
             <div class="nota-total"><span>TOTAL BAYAR</span><span id="pTotal">: Rp 0</span></div>
             <div class="nota-footer">Terima Kasih Atas Kunjungan Anda!</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW SLIP GAJI KARYAWAN -->
+    <section class="view-section" id="view-slipgaji">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>SLIP GAJI KARYAWAN (HARIAN 8 JAM & LEMBUR)</h2>
+            <p>Pilih karyawan & periode • otomatis tarik hari kerja & lembur dari absensi • bisa edit sebelum cetak</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-ghost" onclick="toggleFormKaryawanBaru()">+ Karyawan Baru</button>
+            <button class="btn-add" onclick="cetakSlipGaji()">🖨️ Cetak Slip Gaji</button>
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <!-- FORM TAMBAH KARYAWAN BARU (OPSIONAL / BUKA-TUTUP) -->
+        <div id="panelKaryawanBaru" style="display:none;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px;background:rgba(255,255,255,0.02);">
+          <div style="font-weight:700;margin-bottom:10px;">Tambah Karyawan Baru</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nama Karyawan Baru</label>
+              <input type="text" id="karBaruNama" class="form-control" placeholder="Contoh: Budi Santoso" />
+            </div>
+            <div class="form-group">
+              <label>Jabatan / Bagian</label>
+              <input type="text" id="karBaruJabatan" class="form-control" placeholder="Operator Giling / Angkut / Admin" />
+            </div>
+            <div class="form-group">
+              <label>Upah Harian / 8 Jam (Rp)</label>
+              <input type="number" id="karBaruUpah" class="form-control" value="100000" />
+            </div>
+            <div class="form-group">
+              <label>Tarif Lembur / Jam (Rp)</label>
+              <input type="number" id="karBaruLembur" class="form-control" value="15000" />
+            </div>
+            <div class="form-group full" style="display:flex;gap:8px;">
+              <button type="button" class="btn-add" onclick="simpanKaryawanBaru()">Simpan Karyawan</button>
+              <button type="button" class="btn-ghost" onclick="toggleFormKaryawanBaru()">Batal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-grid-2">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Pilih Karyawan</label>
+              <select id="slipPilihKaryawan" class="form-control" onchange="onSlipKaryawanOrPeriodeChange()">
+                <option value="">-- Pilih Karyawan atau Ketik Manual --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Periode / Bulan</label>
+              <select id="slipPeriode" class="form-control" onchange="onSlipKaryawanOrPeriodeChange(); renderRekapSlipTable();">
+                <option value="OKTOBER">OKTOBER</option>
+                <option value="NOVEMBER">NOVEMBER</option>
+                <option value="DESEMBER">DESEMBER</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>No. Slip</label>
+              <input type="text" id="slipNo" class="form-control" value="SG-01" oninput="updateSlipPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Tanggal Gajian</label>
+              <input type="date" id="slipTanggal" class="form-control" oninput="updateSlipPreview()" />
+            </div>
+
+            <div class="form-group">
+              <label>Nama Karyawan</label>
+              <input type="text" id="slipNama" class="form-control" placeholder="Nama karyawan..." oninput="updateSlipPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Jabatan / Bagian</label>
+              <input type="text" id="slipJabatan" class="form-control" placeholder="Operator Giling / Angkut / Admin" oninput="updateSlipPreview()" />
+            </div>
+
+            <div class="form-group">
+              <label>Jumlah Hari Kerja (Otomatis dari Absen • @8j)</label>
+              <div style="display:flex;gap:6px;">
+                <input type="number" step="0.5" id="slipHariKerja" class="form-control" style="flex:1;" value="0" oninput="hitungGajiHarianOtomatis()" />
+                <button type="button" class="btn-ghost" onclick="tarikDataAbsensiKeSlip()">↻ Tarik Absen</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Upah Harian / 8 Jam (Rp)</label>
+              <input type="number" id="slipUpahHarian" class="form-control" value="100000" oninput="hitungGajiHarianOtomatis()" />
+            </div>
+
+            <div class="form-group">
+              <label>Total Upah Harian / Pokok (Rp)</label>
+              <input type="number" id="slipPokok" class="form-control" value="0" oninput="updateSlipPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Uang Makan & Transport (Rp)</label>
+              <input type="number" id="slipMakan" class="form-control" value="0" oninput="updateSlipPreview()" />
+            </div>
+
+            <div class="form-group">
+              <label>Jam Lembur (Otomatis dari Absen &gt; 8j)</label>
+              <input type="number" step="0.5" id="slipJamLembur" class="form-control" value="0" oninput="hitungLemburOtomatis()" />
+            </div>
+            <div class="form-group">
+              <label>Tarif Lembur / Jam (Rp)</label>
+              <input type="number" id="slipTarifLembur" class="form-control" value="15000" oninput="hitungLemburOtomatis()" />
+            </div>
+
+            <div class="form-group">
+              <label>Total Lembur / Bonus (Rp)</label>
+              <input type="number" id="slipBonus" class="form-control" value="0" oninput="updateSlipPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Potongan / Kasbon (Rp)</label>
+              <input type="number" id="slipPotongan" class="form-control" value="0" oninput="updateSlipPreview()" />
+            </div>
+
+            <div class="form-group full">
+              <label>Catatan / Tambahan Lain Sebelum Cetak</label>
+              <input type="text" id="slipCatatan" class="form-control" placeholder="Contoh: Bonus giling + uang makan tambahan" oninput="updateSlipPreview()" />
+            </div>
+            <div class="form-group full">
+              <button class="btn-add" onclick="simpanSlipKeBiaya()">+ Simpan Slip & Masukkan Gaji Bersih ke Biaya Operasional</button>
+            </div>
+          </div>
+
+          <div class="nota-paper" id="slipPrintArea">
+            <div class="nota-header">
+              <h3>SLIP GAJI KARYAWAN</h3>
+              <p>UD. BERAS JASMINE - TALUN</p>
+              <p>085888777653</p>
+            </div>
+            <div class="nota-row"><span>No. Slip</span><span id="sNo">: SG-01</span></div>
+            <div class="nota-row"><span>Periode</span><span id="sPeriode">: OKTOBER</span></div>
+            <div class="nota-row"><span>Tanggal</span><span id="sTanggal">: -</span></div>
+            <div class="nota-row"><span>Nama</span><span id="sNama">: -</span></div>
+            <div class="nota-row"><span>Jabatan</span><span id="sJabatan">: -</span></div>
+            <div class="nota-divider"></div>
+            <div class="nota-row" style="font-size:12px;color:#374151;"><span>Harian (8 Jam/Hari)</span><span id="sRincianHarian">0 hari (0 jam) × Rp 100.000</span></div>
+            <div class="nota-row"><span>Upah Harian / Pokok</span><span id="sPokok">Rp 0</span></div>
+            <div class="nota-row"><span>Uang Makan & Transport</span><span id="sMakan">Rp 0</span></div>
+            <div class="nota-row" style="font-size:12px;color:#374151;"><span>Lemburan Per Jam</span><span id="sRincianLembur">0 jam × Rp 15.000</span></div>
+            <div class="nota-row"><span>Total Lembur / Bonus</span><span id="sBonus">Rp 0</span></div>
+            <div class="nota-row"><span>Potongan / Kasbon</span><span id="sPotongan">-Rp 0</span></div>
+            <div class="nota-total"><span>GAJI BERSIH</span><span id="sBersih">Rp 0</span></div>
+            <div class="nota-row" style="font-size:12px;color:#374151;"><span>Catatan</span><span id="sCatatan">-</span></div>
+            <div style="display:flex;justify-content:space-between;margin-top:26px;font-size:12px;text-align:center;">
+              <div style="width:45%;">
+                <div>Penerima,</div>
+                <div style="margin-top:34px;border-top:1px solid #6b7280;padding-top:3px;" id="sTtdNama">Karyawan</div>
+              </div>
+              <div style="width:45%;">
+                <div>Mengetahui,</div>
+                <div style="margin-top:34px;border-top:1px solid #6b7280;padding-top:3px;">UD. Beras Jasmine</div>
+              </div>
+            </div>
+            <div class="nota-footer">Terima kasih atas kerja kerasnya!</div>
+          </div>
+        </div>
+
+        <!-- TABEL REKAP SLIP GAJI PER PERIODE -->
+        <div style="margin-top:22px;">
+          <div style="font-weight:700;margin-bottom:8px;">Rekap Slip Gaji Periode Terpilih</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No. Slip</th>
+                  <th>Periode</th>
+                  <th>Tanggal</th>
+                  <th>Nama Karyawan</th>
+                  <th>Jabatan</th>
+                  <th class="num-right">Hari Kerja</th>
+                  <th class="num-right">Lembur (Jam)</th>
+                  <th class="num-right">Gaji Bersih</th>
+                  <th>Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="rekapSlipTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VIEW ABSENSI KARYAWAN -->
+    <section class="view-section" id="view-absensi">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>ABSENSI KARYAWAN (CHECK-IN & CHECK-OUT)</h2>
+            <p>Kerja standar 8 jam/hari • jam di atas 8 jam otomatis terhitung lembur • tersimpan ke sheet ABSENSI</p>
+          </div>
+          <div class="toolbar-right">
+            <input type="text" class="search-input" id="searchAbsensi" placeholder="Cari nama / jabatan / status..." oninput="renderAbsensiTable()" />
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <form id="absensiForm" onsubmit="submitAbsensiForm(event)" style="margin-bottom:18px;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Tanggal (Siklus Tgl 1–28)</label>
+              <input type="date" id="absTanggal" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>Nama Karyawan</label>
+              <input type="text" id="absNama" class="form-control" placeholder="Nama karyawan..." required />
+            </div>
+            <div class="form-group">
+              <label>Jabatan / Bagian</label>
+              <input type="text" id="absJabatan" class="form-control" placeholder="Operator Giling / Angkut / Admin" />
+            </div>
+            <div class="form-group">
+              <label>Status Kehadiran</label>
+              <select id="absStatus" class="form-control">
+                <option value="HADIR">HADIR</option>
+                <option value="TERLAMBAT">TERLAMBAT</option>
+                <option value="IZIN">IZIN</option>
+                <option value="SAKIT">SAKIT</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Jam Check-In (Masuk)</label>
+              <div style="display:flex;gap:6px;">
+                <input type="time" id="absJamMasuk" class="form-control" style="flex:1;" oninput="hitungDurasiAbsensi()" />
+                <button type="button" class="btn-add" onclick="setJamSekarang('absJamMasuk')">Check-In</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Jam Check-Out (Pulang)</label>
+              <div style="display:flex;gap:6px;">
+                <input type="time" id="absJamPulang" class="form-control" style="flex:1;" oninput="hitungDurasiAbsensi()" />
+                <button type="button" class="btn-closebook" onclick="setJamSekarang('absJamPulang')">Check-Out</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Total Jam Kerja (Otomatis)</label>
+              <input type="number" step="0.1" id="absTotalJam" class="form-control" value="0" readonly />
+            </div>
+            <div class="form-group">
+              <label>Jam Lembur &gt; 8 Jam (Otomatis)</label>
+              <input type="number" step="0.1" id="absJamLembur" class="form-control" value="0" readonly />
+            </div>
+
+            <div class="form-group full">
+              <label>Catatan</label>
+              <input type="text" id="absCatatan" class="form-control" placeholder="Catatan masuk/pulang/lembur..." />
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" class="btn-add">+ Simpan Absensi & Kirim ke Google Sheets</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Nama Karyawan</th>
+                <th>Jabatan</th>
+                <th class="num-center">Check-In</th>
+                <th class="num-center">Check-Out</th>
+                <th class="num-right">Total Jam</th>
+                <th class="num-right">Lembur (&gt;8j)</th>
+                <th class="num-center">Status</th>
+                <th>Catatan</th>
+                <th class="num-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="absensiTableBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -2653,6 +2942,10 @@
           rendemenList = data.rendemen;
           localStorage.setItem(KEYS.rendemen, JSON.stringify(rendemenList));
         }
+        if (Array.isArray(data.absensi)) {
+          absensiList = data.absensi;
+          localStorage.setItem(KEYS.absensi, JSON.stringify(absensiList));
+        }
 
         syncAll();
       } catch (err) {
@@ -2660,6 +2953,535 @@
       } finally {
         isPullingSheets = false;
       }
+    }
+ 
+    function hitungGajiHarianOtomatis() {
+      const hari = parseFloat(document.getElementById("slipHariKerja")?.value) || 0;
+      const upahHarian = parseFloat(document.getElementById("slipUpahHarian")?.value) || 0;
+      const totalPokok = Math.round(hari * upahHarian);
+      const pokokEl = document.getElementById("slipPokok");
+      if (pokokEl) pokokEl.value = totalPokok;
+      updateSlipPreview();
+    }
+
+    function hitungLemburOtomatis() {
+      const jam = parseFloat(document.getElementById("slipJamLembur")?.value) || 0;
+      const tarif = parseFloat(document.getElementById("slipTarifLembur")?.value) || 0;
+      const totalLembur = Math.round(jam * tarif);
+      const bonusEl = document.getElementById("slipBonus");
+      if (bonusEl) bonusEl.value = totalLembur;
+      updateSlipPreview();
+    }
+
+    function hitungSlipBersih() {
+      const pokok = parseFloat(document.getElementById("slipPokok")?.value) || 0;
+      const makan = parseFloat(document.getElementById("slipMakan")?.value) || 0;
+      const bonus = parseFloat(document.getElementById("slipBonus")?.value) || 0;
+      const potongan = parseFloat(document.getElementById("slipPotongan")?.value) || 0;
+      return Math.max(0, pokok + makan + bonus - potongan);
+    }
+
+    function updateSlipPreview() {
+      const tglEl = document.getElementById("slipTanggal");
+      if (!tglEl) return;
+      if (!tglEl.value) tglEl.value = getDefaultDateForActivePeriod();
+
+      const nama = document.getElementById("slipNama").value.trim() || "-";
+      const jabatan = document.getElementById("slipJabatan").value.trim() || "-";
+      const hariKerja = parseFloat(document.getElementById("slipHariKerja")?.value) || 0;
+      const upahHarian = parseFloat(document.getElementById("slipUpahHarian")?.value) || 0;
+      const totalJamKerja = hariKerja * 8;
+      const jamLembur = parseFloat(document.getElementById("slipJamLembur")?.value) || 0;
+      const tarifLembur = parseFloat(document.getElementById("slipTarifLembur")?.value) || 0;
+      const pokok = parseFloat(document.getElementById("slipPokok").value) || 0;
+      const makan = parseFloat(document.getElementById("slipMakan").value) || 0;
+      const bonus = parseFloat(document.getElementById("slipBonus").value) || 0;
+      const potongan = parseFloat(document.getElementById("slipPotongan").value) || 0;
+      const catatan = document.getElementById("slipCatatan").value.trim() || "-";
+      const bersih = hitungSlipBersih();
+
+      document.getElementById("sNo").textContent = ": " + (document.getElementById("slipNo").value.trim() || "-");
+      document.getElementById("sTanggal").textContent = ": " + fmtDate(tglEl.value);
+      document.getElementById("sNama").textContent = ": " + nama;
+      document.getElementById("sJabatan").textContent = ": " + jabatan;
+      document.getElementById("sRincianHarian").textContent = `${hariKerja} hari (${totalJamKerja} jam) × ${fmtRp(upahHarian)}`;
+      document.getElementById("sPokok").textContent = fmtRp(pokok);
+      document.getElementById("sMakan").textContent = fmtRp(makan);
+      document.getElementById("sRincianLembur").textContent = `${jamLembur} jam × ${fmtRp(tarifLembur)}`;
+      document.getElementById("sBonus").textContent = fmtRp(bonus);
+      document.getElementById("sPotongan").textContent = "-" + fmtRp(potongan);
+      document.getElementById("sBersih").textContent = fmtRp(bersih);
+      document.getElementById("sCatatan").textContent = catatan;
+      document.getElementById("sTtdNama").textContent = nama !== "-" ? nama : "Karyawan";
+    }
+
+    function cetakSlipGaji() {
+      document.body.classList.add("print-slip");
+      window.print();
+      setTimeout(() => document.body.classList.remove("print-slip"), 500);
+    }
+
+    async function simpanSlipKeBiaya() {
+      const nama = document.getElementById("slipNama").value.trim();
+      const bersih = hitungSlipBersih();
+      if (!nama) return alert("Isi nama karyawan dulu cuk.");
+      if (!bersih) return alert("Gaji bersih masih Rp 0, isi nominal gajinya dulu cuk.");
+
+      const tglVal = document.getElementById("slipTanggal").value || getDefaultDateForActivePeriod();
+      warnIfAfter28(tglVal);
+
+      const jabatan = document.getElementById("slipJabatan").value.trim();
+      const noSlip = document.getElementById("slipNo").value.trim();
+      const hariKerja = parseFloat(document.getElementById("slipHariKerja")?.value) || 0;
+      const jamLembur = parseFloat(document.getElementById("slipJamLembur")?.value) || 0;
+      const catatan = document.getElementById("slipCatatan").value.trim();
+
+      const ringkasan = `${hariKerja} hr (8j)${jamLembur > 0 ? ` + lembur ${jamLembur}j` : ""}`;
+      const entry = {
+        id: Date.now(),
+        tanggal: tglVal,
+        kategori: "Gaji Karyawan",
+        deskripsi: jabatan ? `Gaji ${nama} (${jabatan})` : `Gaji ${nama}`,
+        jumlah: bersih,
+        keterangan: [noSlip ? `Slip ${noSlip}` : "", ringkasan, catatan].filter(Boolean).join(" • ")
+      };
+
+      biayaList.push(entry);
+      localStorage.setItem(KEYS.biaya, JSON.stringify(biayaList));
+      await pushToGoogleSheets("biaya", entry);
+      syncAll();
+      alert(`Slip gaji ${nama} (${fmtRp(bersih)}) sudah masuk ke Biaya Operasional & dikirim ke Google Sheets!`);
+    }
+
+    KEYS.karyawan = "beras_cc_karyawan_v1";
+    KEYS.slipRiwayat = "beras_cc_slip_riwayat_v1";
+
+    let karyawanList = loadArray(KEYS.karyawan, []);
+    let slipRiwayatList = loadArray(KEYS.slipRiwayat, []);
+
+    const NAMA_BULAN_INDO = [
+      "JANUARI", "FEBRUARI", "MARET", "APRIL", "MEI", "JUNI",
+      "JULI", "AGUSTUS", "SEPTEMBER", "OKTOBER", "NOVEMBER", "DESEMBER"
+    ];
+
+    function getPeriodeLabelFromIsoDate(isoDate) {
+      if (!isoDate) return "OKTOBER";
+      const parts = String(isoDate).split("-");
+      if (parts.length >= 2) {
+        const bulanIdx = parseInt(parts[1], 10) - 1;
+        if (bulanIdx >= 0 && bulanIdx < 12) return NAMA_BULAN_INDO[bulanIdx];
+      }
+      return "OKTOBER";
+    }
+
+    function syncKaryawanDariAbsensi() {
+      const mapKar = new Map();
+      karyawanList.forEach(k => {
+        if (k && k.nama) {
+          mapKar.set(k.nama.trim().toLowerCase(), { ...k });
+        }
+      });
+
+      (absensiList || []).forEach(a => {
+        const nama = String(a.nama || "").trim();
+        if (!nama) return;
+        const key = nama.toLowerCase();
+        if (!mapKar.has(key)) {
+          mapKar.set(key, {
+            nama,
+            jabatan: a.jabatan || "",
+            upahHarian: 100000,
+            tarifLembur: 15000
+          });
+        } else if (!mapKar.get(key).jabatan && a.jabatan) {
+          mapKar.get(key).jabatan = a.jabatan;
+        }
+      });
+
+      karyawanList = Array.from(mapKar.values());
+      localStorage.setItem(KEYS.karyawan, JSON.stringify(karyawanList));
+    }
+
+    function populateSlipDropdowns() {
+      syncKaryawanDariAbsensi();
+
+      const selKar = document.getElementById("slipPilihKaryawan");
+      if (selKar) {
+        const currentVal = selKar.value;
+        selKar.innerHTML = `<option value="">-- Pilih Karyawan atau Ketik Manual --</option>` +
+          karyawanList.map(k => `<option value="${k.nama.replace(/"/g, "&quot;")}">${k.nama}${k.jabatan ? ` (${k.jabatan})` : ""}</option>`).join("");
+        if (currentVal && Array.from(selKar.options).some(o => o.value === currentVal)) {
+          selKar.value = currentVal;
+        }
+      }
+
+      const selPeriode = document.getElementById("slipPeriode");
+      if (selPeriode) {
+        const setPeriode = new Set(NAMA_BULAN_INDO);
+        (absensiList || []).forEach(a => setPeriode.add(getPeriodeLabelFromIsoDate(a.tanggal)));
+        (slipRiwayatList || []).forEach(s => { if (s.periode) setPeriode.add(String(s.periode).toUpperCase()); });
+
+        const currentPer = selPeriode.value || getPeriodeLabelFromIsoDate(getDefaultDateForActivePeriod());
+        selPeriode.innerHTML = Array.from(setPeriode)
+          .map(p => `<option value="${p}">${p}</option>`)
+          .join("");
+        selPeriode.value = Array.from(setPeriode).includes(currentPer) ? currentPer : "OKTOBER";
+      }
+    }
+
+    function toggleFormKaryawanBaru() {
+      const panel = document.getElementById("panelKaryawanBaru");
+      if (!panel) return;
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    }
+
+    function simpanKaryawanBaru() {
+      const nama = document.getElementById("karBaruNama")?.value.trim();
+      if (!nama) return alert("Isi nama karyawan baru dulu cuk.");
+
+      const jabatan = document.getElementById("karBaruJabatan")?.value.trim() || "";
+      const upahHarian = parseFloat(document.getElementById("karBaruUpah")?.value) || 100000;
+      const tarifLembur = parseFloat(document.getElementById("karBaruLembur")?.value) || 15000;
+
+      const idx = karyawanList.findIndex(k => k.nama.toLowerCase() === nama.toLowerCase());
+      const dataKar = { nama, jabatan, upahHarian, tarifLembur };
+      if (idx >= 0) karyawanList[idx] = dataKar;
+      else karyawanList.push(dataKar);
+
+      localStorage.setItem(KEYS.karyawan, JSON.stringify(karyawanList));
+      populateSlipDropdowns();
+
+      const selKar = document.getElementById("slipPilihKaryawan");
+      if (selKar) selKar.value = nama;
+
+      document.getElementById("karBaruNama").value = "";
+      document.getElementById("karBaruJabatan").value = "";
+      document.getElementById("panelKaryawanBaru").style.display = "none";
+
+      onSlipKaryawanOrPeriodeChange();
+      alert(`Karyawan ${nama} tersimpan!`);
+    }
+
+    function tarikDataAbsensiKeSlip() {
+      const nama = (document.getElementById("slipNama")?.value || document.getElementById("slipPilihKaryawan")?.value || "").trim();
+      const periode = (document.getElementById("slipPeriode")?.value || "OKTOBER").toUpperCase();
+      if (!nama) return;
+
+      const karInfo = karyawanList.find(k => k.nama.toLowerCase() === nama.toLowerCase());
+      if (karInfo) {
+        if (karInfo.jabatan && !document.getElementById("slipJabatan").value.trim()) {
+          document.getElementById("slipJabatan").value = karInfo.jabatan;
+        }
+        if (karInfo.upahHarian) document.getElementById("slipUpahHarian").value = karInfo.upahHarian;
+        if (karInfo.tarifLembur) document.getElementById("slipTarifLembur").value = karInfo.tarifLembur;
+      }
+
+      const cocok = (absensiList || []).filter(a =>
+        String(a.nama || "").trim().toLowerCase() === nama.toLowerCase() &&
+        getPeriodeLabelFromIsoDate(a.tanggal) === periode
+      );
+
+      let totalJamKerja = 0;
+      let totalJamLembur = 0;
+      let jumlahHariHadir = 0;
+
+      cocok.forEach(a => {
+        const st = String(a.status || "HADIR").toUpperCase();
+        if (st === "HADIR" || st === "TERLAMBAT") {
+          jumlahHariHadir += 1;
+        }
+        totalJamKerja += Number(a.totalJam) || 0;
+        totalJamLembur += Number(a.jamLembur) || 0;
+      });
+
+      const hariKerjaOtomatis = totalJamKerja > 0
+        ? Math.round((totalJamKerja / 8) * 2) / 2
+        : jumlahHariHadir;
+
+      document.getElementById("slipHariKerja").value = hariKerjaOtomatis;
+      document.getElementById("slipJamLembur").value = Math.round(totalJamLembur * 10) / 10;
+
+      hitungGajiHarianOtomatis();
+      hitungLemburOtomatis();
+    }
+
+    function onSlipKaryawanOrPeriodeChange() {
+      const dipilih = document.getElementById("slipPilihKaryawan")?.value || "";
+      if (dipilih) {
+        document.getElementById("slipNama").value = dipilih;
+        const karInfo = karyawanList.find(k => k.nama.toLowerCase() === dipilih.toLowerCase());
+        if (karInfo && karInfo.jabatan) {
+          document.getElementById("slipJabatan").value = karInfo.jabatan;
+        }
+      }
+      tarikDataAbsensiKeSlip();
+      updateSlipPreview();
+    }
+
+    function hitungGajiHarianOtomatis() {
+      const hari = parseFloat(document.getElementById("slipHariKerja")?.value) || 0;
+      const upahHarian = parseFloat(document.getElementById("slipUpahHarian")?.value) || 0;
+      const totalPokok = Math.round(hari * upahHarian);
+      const pokokEl = document.getElementById("slipPokok");
+      if (pokokEl) pokokEl.value = totalPokok;
+      updateSlipPreview();
+    }
+
+    function hitungLemburOtomatis() {
+      const jam = parseFloat(document.getElementById("slipJamLembur")?.value) || 0;
+      const tarif = parseFloat(document.getElementById("slipTarifLembur")?.value) || 0;
+      const totalLembur = Math.round(jam * tarif);
+      const bonusEl = document.getElementById("slipBonus");
+      if (bonusEl) bonusEl.value = totalLembur;
+      updateSlipPreview();
+    }
+
+    function hitungSlipBersih() {
+      const pokok = parseFloat(document.getElementById("slipPokok")?.value) || 0;
+      const makan = parseFloat(document.getElementById("slipMakan")?.value) || 0;
+      const bonus = parseFloat(document.getElementById("slipBonus")?.value) || 0;
+      const potongan = parseFloat(document.getElementById("slipPotongan")?.value) || 0;
+      return Math.max(0, pokok + makan + bonus - potongan);
+    }
+
+    function updateSlipPreview() {
+      const tglEl = document.getElementById("slipTanggal");
+      if (!tglEl) return;
+      if (!tglEl.value) tglEl.value = getDefaultDateForActivePeriod();
+
+      const noSlip = document.getElementById("slipNo").value.trim() || "-";
+      const periode = document.getElementById("slipPeriode")?.value || "OKTOBER";
+      const nama = document.getElementById("slipNama").value.trim() || "-";
+      const jabatan = document.getElementById("slipJabatan").value.trim() || "-";
+      const hariKerja = parseFloat(document.getElementById("slipHariKerja")?.value) || 0;
+      const upahHarian = parseFloat(document.getElementById("slipUpahHarian")?.value) || 0;
+      const totalJamKerja = hariKerja * 8;
+      const jamLembur = parseFloat(document.getElementById("slipJamLembur")?.value) || 0;
+      const tarifLembur = parseFloat(document.getElementById("slipTarifLembur")?.value) || 0;
+      const pokok = parseFloat(document.getElementById("slipPokok").value) || 0;
+      const makan = parseFloat(document.getElementById("slipMakan").value) || 0;
+      const bonus = parseFloat(document.getElementById("slipBonus").value) || 0;
+      const potongan = parseFloat(document.getElementById("slipPotongan").value) || 0;
+      const catatan = document.getElementById("slipCatatan").value.trim() || "-";
+      const bersih = hitungSlipBersih();
+
+      document.getElementById("sNo").textContent = ": " + noSlip;
+      document.getElementById("sPeriode").textContent = ": " + periode;
+      document.getElementById("sTanggal").textContent = ": " + fmtDate(tglEl.value);
+      document.getElementById("sNama").textContent = ": " + nama;
+      document.getElementById("sJabatan").textContent = ": " + jabatan;
+      document.getElementById("sRincianHarian").textContent = `${hariKerja} hari (${totalJamKerja} jam) × ${fmtRp(upahHarian)}`;
+      document.getElementById("sPokok").textContent = fmtRp(pokok);
+      document.getElementById("sMakan").textContent = fmtRp(makan);
+      document.getElementById("sRincianLembur").textContent = `${jamLembur} jam × ${fmtRp(tarifLembur)}`;
+      document.getElementById("sBonus").textContent = fmtRp(bonus);
+      document.getElementById("sPotongan").textContent = "-" + fmtRp(potongan);
+      document.getElementById("sBersih").textContent = fmtRp(bersih);
+      document.getElementById("sCatatan").textContent = catatan;
+      document.getElementById("sTtdNama").textContent = nama !== "-" ? nama : "Karyawan";
+    }
+
+    function renderRekapSlipTable() {
+      const tbody = document.getElementById("rekapSlipTableBody");
+      if (!tbody) return;
+      const periodeAktif = (document.getElementById("slipPeriode")?.value || "OKTOBER").toUpperCase();
+      const rows = (slipRiwayatList || []).filter(s => String(s.periode || "").toUpperCase() === periodeAktif);
+
+      tbody.innerHTML = rows.length
+        ? rows.map(r => `
+            <tr>
+              <td>${r.noSlip || "-"}</td>
+              <td><span class="status-badge st-lunas">${r.periode}</span></td>
+              <td>${fmtDate(r.tanggal)}</td>
+              <td><strong>${r.nama}</strong></td>
+              <td>${r.jabatan || "-"}</td>
+              <td class="num-right">${Number(r.hariKerja || 0)} hr</td>
+              <td class="num-right">${Number(r.jamLembur || 0)} jam</td>
+              <td class="num-right"><strong>${fmtRp(r.bersih || 0)}</strong></td>
+              <td>${r.catatan || "-"}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="9" style="text-align:center;color:var(--text-muted);">Belum ada slip gaji tersimpan untuk periode ${periodeAktif}.</td></tr>`;
+    }
+
+    function cetakSlipGaji() {
+      document.body.classList.add("print-slip");
+      window.print();
+      setTimeout(() => document.body.classList.remove("print-slip"), 500);
+    }
+
+    async function simpanSlipKeBiaya() {
+      const nama = document.getElementById("slipNama").value.trim();
+      const bersih = hitungSlipBersih();
+      if (!nama) return alert("Pilih atau isi nama karyawan dulu cuk.");
+      if (!bersih) return alert("Gaji bersih masih Rp 0, isi nominal gajinya dulu cuk.");
+
+      const tglVal = document.getElementById("slipTanggal").value || getDefaultDateForActivePeriod();
+      warnIfAfter28(tglVal);
+
+      const periode = document.getElementById("slipPeriode")?.value || "OKTOBER";
+      const jabatan = document.getElementById("slipJabatan").value.trim();
+      const noSlip = document.getElementById("slipNo").value.trim();
+      const hariKerja = parseFloat(document.getElementById("slipHariKerja")?.value) || 0;
+      const jamLembur = parseFloat(document.getElementById("slipJamLembur")?.value) || 0;
+      const catatan = document.getElementById("slipCatatan").value.trim();
+
+      const slipRecord = {
+        id: Date.now(),
+        noSlip,
+        periode,
+        tanggal: tglVal,
+        nama,
+        jabatan,
+        hariKerja,
+        jamLembur,
+        bersih,
+        catatan
+      };
+      slipRiwayatList.push(slipRecord);
+      localStorage.setItem(KEYS.slipRiwayat, JSON.stringify(slipRiwayatList));
+
+      const ringkasan = `Periode ${periode} • ${hariKerja} hr (8j)${jamLembur > 0 ? ` + lembur ${jamLembur}j` : ""}`;
+      const entry = {
+        id: Date.now() + 1,
+        tanggal: tglVal,
+        kategori: "Gaji Karyawan",
+        deskripsi: jabatan ? `Gaji ${nama} (${jabatan})` : `Gaji ${nama}`,
+        jumlah: bersih,
+        keterangan: [noSlip ? `Slip ${noSlip}` : "", ringkasan, catatan].filter(Boolean).join(" • ")
+      };
+
+      biayaList.push(entry);
+      localStorage.setItem(KEYS.biaya, JSON.stringify(biayaList));
+      await pushToGoogleSheets("biaya", entry);
+
+      populateSlipDropdowns();
+      renderRekapSlipTable();
+      syncAll();
+      alert(`Slip gaji ${nama} (${periode} • ${fmtRp(bersih)}) tersimpan & masuk ke Biaya Operasional + Google Sheets!`);
+    }
+
+    KEYS.absensi = "beras_cc_absensi_v1";
+    let absensiList = loadArray(KEYS.absensi, []);
+
+    function setJamSekarang(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      el.value = `${hh}:${mm}`;
+      hitungDurasiAbsensi();
+    }
+
+    function hitungDurasiAbsensi() {
+      const masuk = document.getElementById("absJamMasuk")?.value || "";
+      const pulang = document.getElementById("absJamPulang")?.value || "";
+      const totalEl = document.getElementById("absTotalJam");
+      const lemburEl = document.getElementById("absJamLembur");
+      if (!totalEl || !lemburEl) return;
+
+      if (!masuk || !pulang) {
+        totalEl.value = "0";
+        lemburEl.value = "0";
+        return;
+      }
+
+      const [h1, m1] = masuk.split(":").map(Number);
+      const [h2, m2] = pulang.split(":").map(Number);
+      let menitMasuk = h1 * 60 + m1;
+      let menitPulang = h2 * 60 + m2;
+      if (menitPulang < menitMasuk) menitPulang += 24 * 60;
+
+      const jamKerja = Math.max(0, (menitPulang - menitMasuk) / 60);
+      const jamLembur = Math.max(0, jamKerja - 8);
+
+      totalEl.value = jamKerja.toFixed(1);
+      lemburEl.value = jamLembur.toFixed(1);
+    }
+
+    async function submitAbsensiForm(e) {
+      e.preventDefault();
+      const tglVal = document.getElementById("absTanggal").value || getDefaultDateForActivePeriod();
+      warnIfAfter28(tglVal);
+
+      const nama = document.getElementById("absNama").value.trim();
+      if (!nama) return alert("Isi nama karyawan dulu cuk.");
+
+      const entry = {
+        id: Date.now(),
+        tanggal: tglVal,
+        nama,
+        jabatan: document.getElementById("absJabatan").value.trim(),
+        jamMasuk: document.getElementById("absJamMasuk").value || "",
+        jamPulang: document.getElementById("absJamPulang").value || "",
+        totalJam: parseFloat(document.getElementById("absTotalJam").value) || 0,
+        jamLembur: parseFloat(document.getElementById("absJamLembur").value) || 0,
+        status: document.getElementById("absStatus").value || "HADIR",
+        catatan: document.getElementById("absCatatan").value.trim()
+      };
+
+      absensiList.push(entry);
+      localStorage.setItem(KEYS.absensi, JSON.stringify(absensiList));
+      await pushToGoogleSheets("absensi", entry);
+
+      document.getElementById("absJamMasuk").value = "";
+      document.getElementById("absJamPulang").value = "";
+      document.getElementById("absTotalJam").value = "0";
+      document.getElementById("absJamLembur").value = "0";
+      document.getElementById("absCatatan").value = "";
+
+      populateSlipDropdowns();
+      renderAbsensiTable();
+      alert(`Absensi ${nama} tersimpan & dikirim ke Google Sheets!`);
+    }
+
+    function isiCheckOutDariBaris(id) {
+      const item = absensiList.find(x => x.id === id);
+      if (!item) return;
+      showDataView("absensi");
+      document.getElementById("absTanggal").value = item.tanggal;
+      document.getElementById("absNama").value = item.nama;
+      document.getElementById("absJabatan").value = item.jabatan;
+      document.getElementById("absJamMasuk").value = item.jamMasuk;
+      document.getElementById("absStatus").value = item.status || "HADIR";
+      document.getElementById("absCatatan").value = item.catatan || "";
+      setJamSekarang("absJamPulang");
+    }
+
+    function hapusAbsensiItem(id) {
+      absensiList = absensiList.filter(x => x.id !== id);
+      localStorage.setItem(KEYS.absensi, JSON.stringify(absensiList));
+      populateSlipDropdowns();
+      renderAbsensiTable();
+    }
+
+    function renderAbsensiTable() {
+      const tbody = document.getElementById("absensiTableBody");
+      if (!tbody) return;
+      const q = (document.getElementById("searchAbsensi")?.value || "").toLowerCase().trim();
+      const rows = getCycleRows(absensiList).filter(r =>
+        fmtDate(r.tanggal).toLowerCase().includes(q) ||
+        (r.nama || "").toLowerCase().includes(q) ||
+        (r.jabatan || "").toLowerCase().includes(q) ||
+        (r.status || "").toLowerCase().includes(q) ||
+        (r.catatan || "").toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = rows.length
+        ? rows.map(r => `
+            <tr>
+              <td>${fmtDate(r.tanggal)}</td>
+              <td><strong>${r.nama}</strong></td>
+              <td>${r.jabatan || "-"}</td>
+              <td class="num-center">${r.jamMasuk || "-"}</td>
+              <td class="num-center">${r.jamPulang || `<button type="button" class="btn-ghost" onclick="isiCheckOutDariBaris(${r.id})">Check-Out</button>`}</td>
+              <td class="num-right"><strong>${Number(r.totalJam || 0).toFixed(1)} jam</strong></td>
+              <td class="num-right" style="color:#fbbf24;"><strong>${Number(r.jamLembur || 0).toFixed(1)} jam</strong></td>
+              <td class="num-center"><span class="status-badge st-lunas">${r.status || "HADIR"}</span></td>
+              <td>${r.catatan || "-"}</td>
+              <td class="num-center"><button type="button" class="btn-del" onclick="hapusAbsensiItem(${r.id})">Hapus</button></td>
+            </tr>`).join("")
+        : '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);">Belum ada data absensi pada periode ini.</td></tr>';
     }
 
     const savedTheme = localStorage.getItem("beras_cc_theme") || "dark";
@@ -2669,6 +3491,13 @@
     populateBatchDropdown();
     calcRendemenPreview();
     updateNotaPreview();
+    populateSlipDropdowns();
+    renderRekapSlipTable();
+    updateSlipPreview();
+    if (document.getElementById("absTanggal") && !document.getElementById("absTanggal").value) {
+      document.getElementById("absTanggal").value = getDefaultDateForActivePeriod();
+    }
+    renderAbsensiTable();
     syncAll();
     pullFromGoogleSheets(true);
   </script>
