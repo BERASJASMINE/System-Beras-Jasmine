@@ -88,7 +88,7 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand-emblem {
@@ -102,12 +102,12 @@
     .brand-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.7px; color: #fde047; text-transform: uppercase; }
     .brand-motto { font-size: 10.5px; color: #a7f3d0; opacity: 0.85; margin-top: 2px; }
 
-    .nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
     .nav-btn {
       width: 100%; border: 1px solid transparent; background: transparent;
-      color: #d1fae5; padding: 9px 13px; border-radius: var(--radius-md);
-      text-align: left; font-size: 13px; font-weight: 600; cursor: pointer;
-      display: flex; align-items: center; gap: 10px; transition: var(--transition);
+      color: #d1fae5; padding: 8px 12px; border-radius: var(--radius-md);
+      text-align: left; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 9px; transition: var(--transition);
     }
     .nav-btn:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
     .nav-btn.active {
@@ -196,6 +196,9 @@
     .view-section.active { display: block; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px; }
+    .stock-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .price-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; margin-bottom: 18px; }
+
     .kpi-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 16px; box-shadow: var(--shadow-card); position: relative; overflow: hidden;
@@ -207,6 +210,7 @@
     .kpi-value { font-size: 19px; font-weight: 800; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
     .kpi-badge { display: inline-flex; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; }
     .badge-up { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
     .badge-flat { background: rgba(148, 163, 184, 0.16); color: var(--text-secondary); }
 
     .charts-grid { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 16px; margin-bottom: 18px; }
@@ -281,9 +285,9 @@
       display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px;
       font-weight: 800; cursor: pointer; border: 1px solid transparent;
     }
-    .st-lunas { background: rgba(16, 185, 129, 0.16); color: #10b981; border-color: rgba(16, 185, 129, 0.35); }
+    .st-lunas, .st-done { background: rgba(16, 185, 129, 0.16); color: #10b981; border-color: rgba(16, 185, 129, 0.35); }
     .st-pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
-    .st-utang { background: rgba(244, 63, 94, 0.16); color: #fb7185; border-color: rgba(244, 63, 94, 0.35); }
+    .st-utang, .st-delay { background: rgba(244, 63, 94, 0.16); color: #fb7185; border-color: rgba(244, 63, 94, 0.35); }
 
     .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 720px; }
@@ -348,6 +352,7 @@
 
     @media (max-width: 1280px) {
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .stock-grid-4, .price-grid-3 { grid-template-columns: repeat(2, 1fr); }
       .actions-grid { grid-template-columns: repeat(3, 1fr); }
       .summary-strip { grid-template-columns: repeat(2, 1fr); }
       .charts-grid, .sub-grid-2 { grid-template-columns: 1fr; }
@@ -361,7 +366,7 @@
       .main-content { margin-left: 0; width: 100%; padding: 14px; }
     }
     @media (max-width: 540px) {
-      .kpi-grid, .actions-grid, .summary-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-grid, .stock-grid-4, .price-grid-3, .actions-grid, .summary-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .kpi-value { font-size: 16px; }
       .clock-chip { display: none; }
       .form-grid { grid-template-columns: 1fr; }
@@ -396,19 +401,21 @@
 
       <nav class="nav-list">
         <button class="nav-btn active" data-view="dashboard" onclick="showDataView('dashboard', this)">📊 Dashboard</button>
+        <button class="nav-btn" data-view="livestok" onclick="showDataView('livestok', this)">📦 Live Stok (4 Item)</button>
+        <button class="nav-btn" data-view="rendemen" onclick="showDataView('rendemen', this)">⚖️ Aktual Kualitas & Rendemen</button>
         <button class="nav-btn" data-view="modal" onclick="showDataView('modal', this)">💰 Budget Modal Bulan Ini</button>
         <button class="nav-btn" data-view="gabah" onclick="showDataView('gabah', this)">🌾 Data Gabah Masuk</button>
         <button class="nav-btn" data-view="biaya" onclick="showDataView('biaya', this)">🧾 Biaya Operasional</button>
         <button class="nav-btn" data-view="keluar" onclick="showDataView('keluar', this)">🍚 Data Beras Keluar</button>
-        <button class="nav-btn" data-view="po" onclick="showDataView('po', this)">📦 Purchase Order (PO)</button>
-        <button class="nav-btn" data-view="stoktrx" onclick="showDataView('stoktrx', this)">🏷️ Stok, Target & Tutup Buku</button>
+        <button class="nav-btn" data-view="po" onclick="showDataView('po', this)">📋 Purchase Order (PO)</button>
+        <button class="nav-btn" data-view="stoktrx" onclick="showDataView('stoktrx', this)">🏷️ Target & Tutup Buku</button>
         <button class="nav-btn" data-view="labarugi" onclick="showDataView('labarugi', this)">📈 Laporan & Rekap Laba Rugi</button>
         <button class="nav-btn" data-view="nota" onclick="showDataView('nota', this)">🧾 Nota Penjualan</button>
       </nav>
     </div>
 
     <div class="sidebar-bottom">
-      <button class="btn-sync" onclick="syncAll()">🔄 REFRESH & KIRIM ANTREAN</button>
+      <button class="btn-sync" onclick="manualRefreshAndSync()">🔄 REFRESH & KIRIM ANTREAN</button>
       <button class="nav-btn" onclick="openSheetSettingsModal()">🔗 URL Google Sheets</button>
     </div>
   </aside>
@@ -466,7 +473,7 @@
         </div>
 
         <div class="kpi-card" style="--card-accent:#38bdf8; --icon-bg:rgba(56,189,248,0.15);">
-          <div class="kpi-top"><span class="kpi-label">Beras Keluar</span><div class="kpi-icon">🍚</div></div>
+          <div class="kpi-top"><span class="kpi-label">Barang Keluar</span><div class="kpi-icon">🍚</div></div>
           <div class="kpi-value" id="kpiBerasKeluar">0 Kg/Sak</div>
           <span class="kpi-badge badge-up" id="kpiOmzetSub">Omzet Rp 0</span>
         </div>
@@ -502,21 +509,21 @@
           <div class="action-top"><div class="action-icon">➕</div><span>→</span></div>
           <div><strong>INPUT GABAH</strong><span>Tambah gabah masuk bulan ini</span></div>
         </button>
+        <button class="action-card" style="--tile-color:#34d399; --tile-bg:rgba(52,211,153,0.15);" onclick="showDataView('rendemen')">
+          <div class="action-top"><div class="action-icon">⚖️</div><span>→</span></div>
+          <div><strong>RENDEMEN & HARGA</strong><span>Hitung hasil giling & tier harga</span></div>
+        </button>
         <button class="action-card" style="--tile-color:#eab308; --tile-bg:rgba(234,179,8,0.16);" onclick="openFormOnly('keluar')">
           <div class="action-top"><div class="action-icon">🍚</div><span>→</span></div>
-          <div><strong>INPUT BERAS KELUAR</strong><span>Tambah penjualan beras bulan ini</span></div>
+          <div><strong>INPUT KELUAR</strong><span>Jual beras, dedak, atau sekam</span></div>
         </button>
-        <button class="action-card" style="--tile-color:#38bdf8; --tile-bg:rgba(56,189,248,0.15);" onclick="openFormOnly('biaya')">
-          <div class="action-top"><div class="action-icon">💵</div><span>→</span></div>
-          <div><strong>TAMBAH BIAYA</strong><span>Tambah biaya operasional</span></div>
+        <button class="action-card" style="--tile-color:#38bdf8; --tile-bg:rgba(56,189,248,0.15);" onclick="showDataView('livestok')">
+          <div class="action-top"><div class="action-icon">📦</div><span>→</span></div>
+          <div><strong>LIVE STOK</strong><span>Gabah, beras, dedak & sekam</span></div>
         </button>
         <button class="action-card" style="--tile-color:#f59e0b; --tile-bg:rgba(245,158,11,0.15);" onclick="openFormOnly('po')">
-          <div class="action-top"><div class="action-icon">📦</div><span>→</span></div>
-          <div><strong>BUAT PO BARU</strong><span>Purchase Order supplier</span></div>
-        </button>
-        <button class="action-card" style="--tile-color:#34d399; --tile-bg:rgba(52,211,153,0.15);" onclick="showDataView('stoktrx')">
-          <div class="action-top"><div class="action-icon">🏷️</div><span>→</span></div>
-          <div><strong>TARGET & STOK</strong><span>Cek giling & jual sebelum tgl 28</span></div>
+          <div class="action-top"><div class="action-icon">📋</div><span>→</span></div>
+          <div><strong>BUAT PO BARU</strong><span>PENDING / DELAY / DONE</span></div>
         </button>
         <button class="action-card" style="--tile-color:#f97316; --tile-bg:rgba(249,115,22,0.15);" onclick="openCloseBookModal()">
           <div class="action-top"><div class="action-icon">🔒</div><span>→</span></div>
@@ -524,27 +531,216 @@
         </button>
       </div>
 
-      <div class="section-head"><h3>Target Habis Tgl 28 & Status Pembayaran Bulan Ini</h3></div>
+      <div class="section-head"><h3>Live Stok Ringkas & Status Pembayaran Bulan Ini</h3></div>
       <div class="summary-strip">
         <div class="mini-box">
-          <span>SISA GABAH BELUM GILING</span>
+          <span>STOK GABAH GUDANG</span>
           <strong id="dashStokGabah">0 Kg</strong>
-          <small id="dashStokGabahSub">Target 0 Kg sebelum tgl 28</small>
+          <small id="dashStokGabahSub">Masuk − Digiling</small>
         </div>
         <div class="mini-box">
-          <span>SISA BERAS BELUM JUAL</span>
+          <span>STOK BERAS SIAP JUAL</span>
           <strong id="dashStokBeras">0 Kg</strong>
-          <small id="dashStokBerasSub">Target 0 Kg sebelum tgl 28</small>
+          <small id="dashStokBerasSub">Hasil giling − Terjual</small>
         </div>
         <div class="mini-box">
-          <span>LUNAS & PENDING BULAN INI</span>
-          <strong id="dashLunasPending">L: Rp 0 • P: Rp 0</strong>
-          <small>Gabah + Keluar + PO periode ini</small>
+          <span>DEDAK & SEKAM TERSEDIA</span>
+          <strong id="dashDedakSekam">D: 0 Kg • S: 0 Kg</strong>
+          <small>Hasil giling − Terjual</small>
         </div>
         <div class="mini-box">
-          <span>UTANG / TEMPO BULAN INI</span>
+          <span>UTANG / TEMPO & PO</span>
           <strong id="dashTotalUtang" style="color:#fb7185;">Rp 0</strong>
           <small id="dashPoAktif">0 PO periode ini</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW NEW A: LIVE STOK (GABAH, BERAS, DEDAK, SEKAM) -->
+    <section class="view-section" id="view-livestok">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>LIVE STOK GUDANG — <span id="lblStokPeriod"></span></h2>
+            <p>Otomatis bertambah dari input Gabah Masuk & Hasil Giling (Aktual Kualitas), dan otomatis berkurang dari penjualan/pengeluaran.</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-add" onclick="openFormOnly('gabah')">+ Input Gabah</button>
+            <button class="btn-add" onclick="showDataView('rendemen')">+ Input Hasil Giling</button>
+            <button class="btn-add" onclick="openFormOnly('keluar')">- Input Penjualan Keluar</button>
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <div class="stock-grid-4">
+          <div class="kpi-card" style="--card-accent:#22c55e; --icon-bg:rgba(34,197,94,0.15);">
+            <div class="kpi-top"><span class="kpi-label">Stok Gabah</span><div class="kpi-icon">🌾</div></div>
+            <div class="kpi-value" id="lsGabahQty">0 Kg</div>
+            <span class="kpi-badge badge-up" id="lsGabahDetail">+0 Masuk • -0 Giling</span>
+          </div>
+
+          <div class="kpi-card" style="--card-accent:#10b981; --icon-bg:rgba(16,185,129,0.15);">
+            <div class="kpi-top"><span class="kpi-label">Stok Beras</span><div class="kpi-icon">🍚</div></div>
+            <div class="kpi-value" id="lsBerasQty">0 Kg</div>
+            <span class="kpi-badge badge-up" id="lsBerasDetail">+0 Giling • -0 Keluar</span>
+          </div>
+
+          <div class="kpi-card" style="--card-accent:#eab308; --icon-bg:rgba(234,179,8,0.15);">
+            <div class="kpi-top"><span class="kpi-label">Stok Dedak</span><div class="kpi-icon">🥣</div></div>
+            <div class="kpi-value" id="lsDedakQty">0 Kg</div>
+            <span class="kpi-badge badge-flat" id="lsDedakDetail">+0 Giling • -0 Keluar</span>
+          </div>
+
+          <div class="kpi-card" style="--card-accent:#38bdf8; --icon-bg:rgba(56,189,248,0.15);">
+            <div class="kpi-top"><span class="kpi-label">Stok Sekam</span><div class="kpi-icon">🍂</div></div>
+            <div class="kpi-value" id="lsSekamQty">0 Kg</div>
+            <span class="kpi-badge badge-flat" id="lsSekamDetail">+0 Giling • -0 Keluar</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item Stok</th>
+                <th class="num-right">Saldo Awal / Lalu</th>
+                <th class="num-right">Masuk / Hasil Giling</th>
+                <th class="num-right">Keluar / Terjual</th>
+                <th class="num-right">Stok Akhir (Kg)</th>
+                <th>Catatan Pergerakan</th>
+              </tr>
+            </thead>
+            <tbody id="liveStokTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW NEW B: AKTUAL KUALITAS & RENDEMEN -->
+    <section class="view-section" id="view-rendemen">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>AKTUAL KUALITAS & RENDEMEN GILING — <span id="lblRendemenPeriod"></span></h2>
+            <p>Standar acuan penggilingan: <strong>600 Kg (60%)</strong> batas bawah/jelek • <strong>650 Kg (65%)</strong> standar bagus per 1.000 Kg gabah.</p>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn-ghost" onclick="showDataView('livestok')">Lihat Live Stok</button>
+            <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <div class="sub-grid-2">
+          <div>
+            <form id="rendemenForm" onsubmit="submitRendemenForm(event)">
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>Pilih Batch Gabah Masuk (Otomatis Isi Gabah & Modal)</label>
+                  <select id="rdBatchSelect" class="form-control" onchange="onSelectGabahBatch()">
+                    <option value="">-- Input Manual / Pilih Batch Gabah --</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Tanggal Giling</label>
+                  <input type="date" id="rdTanggal" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Jenis Gabah</label>
+                  <input type="text" id="rdJenisGabah" class="form-control" placeholder="Contoh: SARINAH / CIHERANG" required />
+                </div>
+                <div class="form-group">
+                  <label>Gabah Digiling (Kg)</label>
+                  <input type="number" step="0.01" id="rdGabahKg" class="form-control" placeholder="1000" oninput="calcRendemenPreview()" required />
+                </div>
+                <div class="form-group">
+                  <label>Modal Beli Gabah + Biaya Giling (Rp)</label>
+                  <input type="number" id="rdModalBatch" class="form-control" placeholder="8000000" oninput="calcRendemenPreview()" required />
+                </div>
+                <div class="form-group">
+                  <label>Aktual Beras Jadi (Kg)</label>
+                  <input type="number" step="0.01" id="rdBerasKg" class="form-control" placeholder="630" oninput="calcRendemenPreview()" required />
+                </div>
+                <div class="form-group">
+                  <label>Hasil Dedak (Kg)</label>
+                  <input type="number" step="0.01" id="rdDedakKg" class="form-control" placeholder="0" oninput="calcRendemenPreview()" />
+                </div>
+                <div class="form-group">
+                  <label>Hasil Sekam (Kg)</label>
+                  <input type="number" step="0.01" id="rdSekamKg" class="form-control" placeholder="0" oninput="calcRendemenPreview()" />
+                </div>
+                <div class="form-group">
+                  <label>Keterangan Batch</label>
+                  <input type="text" id="rdKet" class="form-control" placeholder="KA 14% / giling pagi" />
+                </div>
+                <div class="form-group">
+                  <label>Margin Harga Sedang (%)</label>
+                  <input type="number" step="0.5" id="rdMarginSedang" class="form-control" value="7" oninput="calcRendemenPreview()" />
+                </div>
+                <div class="form-group">
+                  <label>Margin Harga Untung (%)</label>
+                  <input type="number" step="0.5" id="rdMarginUntung" class="form-control" value="15" oninput="calcRendemenPreview()" />
+                </div>
+                <div class="form-group full">
+                  <button type="submit" class="btn-add">+ Simpan Hasil Giling (Update Stok & Kirim ke Sheets)</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <div class="panel" style="margin-bottom:12px; padding:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--text-secondary);">RENDEMEN AKTUAL BATCH INI</div>
+                  <div id="rdPctDisplay" style="font-size:26px;font-weight:800;color:#34d399;margin-top:2px;">0.0% (0 Kg Beras / 1.000 Kg)</div>
+                </div>
+                <span id="rdKualitasBadge" class="cycle-tag warn">MENUNGGU INPUT</span>
+              </div>
+              <p id="rdBenchmarkNote" style="font-size:11.5px;color:var(--text-secondary);margin-top:8px;">
+                Acuan 1.000 Kg gabah: ≤600 Kg (60%) batas bawah/kurang optimal • 601–649 Kg cukup/menengah • ≥650 Kg (65%) standar bagus.
+              </p>
+            </div>
+
+            <div class="price-grid-3" style="margin-top:0; margin-bottom:0;">
+              <div class="mini-box" style="border-color:rgba(148,163,184,0.35);">
+                <span>HARGA BALIK MODAL (BEP)</span>
+                <strong id="rdHargaBep">Rp 0 / Kg</strong>
+                <small id="rdOmzetBep">Total: Rp 0</small>
+              </div>
+              <div class="mini-box" style="border-color:rgba(245,158,11,0.4);">
+                <span>HARGA SEDANG (MARGIN TIPIS)</span>
+                <strong id="rdHargaSedang" style="color:#fbbf24;">Rp 0 / Kg</strong>
+                <small id="rdLabaSedang">Est. Laba: Rp 0</small>
+              </div>
+              <div class="mini-box" style="border-color:rgba(16,185,129,0.45);">
+                <span>HARGA UNTUNG (TARGET)</span>
+                <strong id="rdHargaUntung" style="color:#34d399;">Rp 0 / Kg</strong>
+                <small id="rdLabaUntung">Est. Laba: Rp 0</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head"><h3>Riwayat Aktual Kualitas & Rendemen Bulan Ini</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Batch / Gabah</th>
+                <th class="num-right">Gabah (Kg)</th>
+                <th class="num-right">Beras Jadi</th>
+                <th class="num-right">Dedak</th>
+                <th class="num-right">Sekam</th>
+                <th class="num-center">Rendemen</th>
+                <th class="num-right">Balik Modal</th>
+                <th class="num-right">Harga Sedang</th>
+                <th class="num-right">Harga Untung</th>
+                <th class="num-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rendemenTableBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -709,7 +905,7 @@
         <div class="panel-toolbar">
           <div class="toolbar-left">
             <h2>DATA BERAS KELUAR (<span id="lblKeluarPeriod"></span>)</h2>
-            <p>Penjualan beras & produk sampingan pada periode aktif (siklus tanggal 1 – 28)</p>
+            <p>Penjualan beras, dedak, & sekam pada periode aktif (siklus tanggal 1 – 28)</p>
           </div>
           <div class="toolbar-right">
             <select class="search-input" id="filterStatusKeluar" onchange="renderKeluarTable()">
@@ -719,7 +915,7 @@
               <option value="UTANG">UTANG</option>
             </select>
             <input type="text" class="search-input" id="searchKeluar" placeholder="Cari pelanggan / jenis barang..." oninput="renderKeluarTable()" />
-            <button class="btn-add" onclick="openFormOnly('keluar')">+ Form Input Beras Keluar</button>
+            <button class="btn-add" onclick="openFormOnly('keluar')">+ Form Input Keluar</button>
             <button class="btn-ghost" onclick="exportCSV('keluar')">Export CSV</button>
             <button class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
           </div>
@@ -760,14 +956,14 @@
         <div class="panel-toolbar">
           <div class="toolbar-left">
             <h2>PURCHASE ORDER (PO) (<span id="lblPoPeriod"></span>)</h2>
-            <p>Pesanan pembelian & status pembayaran (LUNAS / PENDING / UTANG)</p>
+            <p>Status PO: <strong>PENDING</strong>, <strong>DELAY</strong>, dan <strong>DONE</strong> (tidak otomatis masuk ke Beras Keluar)</p>
           </div>
           <div class="toolbar-right">
             <select class="search-input" id="filterStatusPO" onchange="renderPOTable()">
               <option value="">Semua Status</option>
-              <option value="LUNAS">LUNAS</option>
               <option value="PENDING">PENDING</option>
-              <option value="UTANG">UTANG</option>
+              <option value="DELAY">DELAY</option>
+              <option value="DONE">DONE</option>
             </select>
             <input type="text" class="search-input" id="searchPO" placeholder="Cari no. PO / pihak / barang..." oninput="renderPOTable()" />
             <button class="btn-add" onclick="openFormOnly('po')">+ Tambah PO</button>
@@ -827,7 +1023,7 @@
                 <input type="number" id="cfgStokAwalGabah" class="form-control" oninput="saveStokConfig()" />
               </div>
               <div class="form-group">
-                <label>Gabah Sudah Digiling Bulan Ini (Kg)</label>
+                <label>Gabah Digiling Manual Tambahan (Kg)</label>
                 <input type="number" id="cfgGabahDigiling" class="form-control" oninput="saveStokConfig()" />
               </div>
               <div class="form-group">
@@ -835,7 +1031,7 @@
                 <input type="number" id="cfgStokAwalBeras" class="form-control" oninput="saveStokConfig()" />
               </div>
               <div class="form-group">
-                <label>Hasil Giling Jadi Beras Bulan Ini (Kg)</label>
+                <label>Hasil Giling Beras Manual Tambahan (Kg)</label>
                 <input type="number" id="cfgHasilGilingBeras" class="form-control" oninput="saveStokConfig()" />
               </div>
               <div class="form-group full">
@@ -849,7 +1045,7 @@
             <table class="kv-table">
               <tbody>
                 <tr><td>Sisa Gabah Bulan Lalu + Gabah Masuk Bulan Ini</td><td id="stTotalGabahMasuk">0 Kg</td></tr>
-                <tr><td>Gabah Sudah Digiling Bulan Ini</td><td id="stGabahDigiling">0 Kg</td></tr>
+                <tr><td>Total Gabah Digiling (Rendemen + Manual)</td><td id="stGabahDigiling">0 Kg</td></tr>
                 <tr class="kv-total"><td>SISA GABAH BELUM TERGILING (TARGET 0 KG)</td><td id="stSisaGabah">0 Kg</td></tr>
                 <tr><td>Sisa Beras Bulan Lalu + Hasil Giling Bulan Ini</td><td id="stMasukBeras">0 Kg</td></tr>
                 <tr><td>Beras Terjual / Keluar Bulan Ini</td><td id="stBerasKeluar">0 Kg</td></tr>
@@ -863,7 +1059,7 @@
           <div class="mini-box">
             <span>TOTAL LUNAS BULAN INI</span>
             <strong id="stValLunas" style="color:#10b981;">Rp 0</strong>
-            <small>Gabah + Keluar + PO</small>
+            <small>Gabah + Keluar</small>
           </div>
           <div class="mini-box">
             <span>TOTAL PENDING BULAN INI</span>
@@ -1010,8 +1206,12 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Jenis Beras</label>
-              <input type="text" id="notaJenis" class="form-control" placeholder="Contoh: Beras Sarinah / Super" oninput="updateNotaPreview()" />
+              <label>Jenis Barang</label>
+              <select id="notaJenis" class="form-control" onchange="updateNotaPreview()">
+                <option value="BERAS">BERAS</option>
+                <option value="DEDAK">DEDAK</option>
+                <option value="SEKAM">SEKAM</option>
+              </select>
             </div>
             <div class="form-group">
               <label>Jumlah (Kg)</label>
@@ -1037,7 +1237,7 @@
             <div class="nota-row"><span>Nama Pelanggan</span><span id="pPelanggan">: -</span></div>
             <div class="nota-row"><span>Status</span><span id="pStatus">: LUNAS</span></div>
             <div class="nota-divider"></div>
-            <div class="nota-row"><span>Jenis Beras</span><span id="pJenis">: -</span></div>
+            <div class="nota-row"><span>Jenis Barang</span><span id="pJenis">: BERAS</span></div>
             <div class="nota-row"><span>Jumlah (Kg)</span><span id="pJumlah">: 0</span></div>
             <div class="nota-row"><span>Harga Satuan</span><span id="pHarga">: Rp 0</span></div>
             <div class="nota-total"><span>TOTAL BAYAR</span><span id="pTotal">: Rp 0</span></div>
@@ -1143,11 +1343,13 @@
       biaya: "beras_cc_biaya_v1",
       keluar: "beras_cc_keluar_v1",
       po: "beras_cc_po_v1",
+      rendemen: "beras_cc_rendemen_v1",
       gsUrl: "beras_cc_gs_url_v1",
       outbox: "beras_cc_gs_outbox_v1"
     };
 
     const STATUS_ORDER = ["LUNAS", "PENDING", "UTANG"];
+    const PO_STATUS_ORDER = ["PENDING", "DELAY", "DONE"];
 
     const DEFAULT_MODAL = {
       modalMasuk: 100000000,
@@ -1190,10 +1392,6 @@
       return day >= 1 && day <= 28;
     }
 
-    function isDateInMonthAnyDay(isoDate, ym) {
-      return Boolean(isoDate && isoDate.startsWith(ym + "-"));
-    }
-
     function warnIfAfter28(isoDate) {
       if (!isoDate) return;
       const day = parseInt(isoDate.split("-")[2], 10);
@@ -1207,10 +1405,28 @@
       return STATUS_ORDER.includes(up) ? up : "LUNAS";
     }
 
+    function normalizePoStatus(st) {
+      const up = String(st || "PENDING").toUpperCase();
+      if (up === "LUNAS") return "DONE";
+      return PO_STATUS_ORDER.includes(up) ? up : "PENDING";
+    }
+
     function statusBadgeHtml(type, id, st) {
+      if (type === "po") {
+        const norm = normalizePoStatus(st);
+        const cls = norm === "DONE" ? "st-done" : (norm === "PENDING" ? "st-pending" : "st-delay");
+        return `<span class="status-badge ${cls}" title="Klik untuk ubah status PO" onclick="cycleStatus('po', ${id})">${norm}</span>`;
+      }
       const norm = normalizeStatus(st);
       const cls = norm === "LUNAS" ? "st-lunas" : (norm === "PENDING" ? "st-pending" : "st-utang");
       return `<span class="status-badge ${cls}" title="Klik untuk ubah status" onclick="cycleStatus('${type}', ${id})">${norm}</span>`;
+    }
+
+    function classifyKeluarCategory(jenisStr) {
+      const s = String(jenisStr || "").toUpperCase();
+      if (s.includes("DEDAK")) return "DEDAK";
+      if (s.includes("SEKAM")) return "SEKAM";
+      return "BERAS";
     }
 
     function loadArray(key, fallback = []) {
@@ -1244,6 +1460,7 @@
     let biayaList = loadArray(KEYS.biaya, []);
     let keluarList = loadArray(KEYS.keluar, []);
     let poList = loadArray(KEYS.po, []);
+    let rendemenList = loadArray(KEYS.rendemen, []);
     let activeFormKind = null;
 
     function getModalCfgFor(ym) {
@@ -1353,7 +1570,13 @@
       localStorage.setItem(KEYS.gsUrl, val);
       refreshSheetStatusBadge();
       await flushOutbox();
+      await pullFromGoogleSheets(false);
       closeSheetSettingsModal();
+    }
+
+    async function manualRefreshAndSync() {
+      await flushOutbox();
+      await pullFromGoogleSheets(false);
     }
 
     function fmtNum(n) { return Number(n || 0).toLocaleString("id-ID"); }
@@ -1383,6 +1606,7 @@
       activePeriod = ym;
       localStorage.setItem(KEYS.activePeriod, activePeriod);
       populateModalInputs();
+      populateBatchDropdown();
       syncAll();
     }
 
@@ -1400,6 +1624,13 @@
         document.getElementById("backdrop").classList.remove("show");
       }
       if (viewName === "dashboard") buildCharts();
+      if (viewName === "rendemen") {
+        if (!document.getElementById("rdTanggal").value) {
+          document.getElementById("rdTanggal").value = getDefaultDateForActivePeriod();
+        }
+        populateBatchDropdown();
+        calcRendemenPreview();
+      }
       if (viewName === "nota") updateNotaPreview();
     }
 
@@ -1433,15 +1664,21 @@
           <div class="preview-box"><span>Total Pembelian Gabah</span><strong id="mPreview">Rp 0</strong></div>
         `;
       } else if (kind === "keluar") {
-        title.textContent = "Form Input Beras Keluar (Siklus Tgl 1–28)";
+        title.textContent = "Form Input Keluar — Beras / Dedak / Sekam";
         box.innerHTML = `
           <div class="form-group"><label>Tanggal (Tgl 1–28)</label><input type="date" id="mTanggal" class="form-control" value="${defDate}" required /></div>
           <div class="form-group"><label>Status Pembayaran</label><select id="mStatus" class="form-control"><option value="LUNAS">LUNAS</option><option value="PENDING">PENDING</option><option value="UTANG">UTANG</option></select></div>
           <div class="form-group"><label>Nama Pelanggan</label><input type="text" id="mPelanggan" class="form-control" placeholder="Nama pelanggan / toko" required /></div>
-          <div class="form-group"><label>Jenis Barang</label><input type="text" id="mJenis" class="form-control" placeholder="Beras Super (Premium)" required /></div>
-          <div class="form-group"><label>Jumlah (Kg/Sak)</label><input type="number" step="0.01" id="mJumlah" class="form-control" placeholder="1000" oninput="calcModalPreview()" required /></div>
+          <div class="form-group"><label>Jenis Barang (Otomatis Potong Stok)</label>
+            <select id="mJenis" class="form-control">
+              <option value="BERAS">BERAS</option>
+              <option value="DEDAK">DEDAK</option>
+              <option value="SEKAM">SEKAM</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Jumlah (Kg)</label><input type="number" step="0.01" id="mJumlah" class="form-control" placeholder="500" oninput="calcModalPreview()" required /></div>
           <div class="form-group"><label>Harga Satuan (Rp)</label><input type="number" id="mHarga" class="form-control" placeholder="12000" oninput="calcModalPreview()" required /></div>
-          <div class="form-group full"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="partai besar / tempo / dll" /></div>
+          <div class="form-group full"><label>Keterangan</label><input type="text" id="mKet" class="form-control" placeholder="Beras Super / karung / dll" /></div>
           <div class="preview-box"><span>Total Omzet (Otomatis)</span><strong id="mPreview">Rp 0</strong></div>
         `;
       } else if (kind === "biaya") {
@@ -1462,7 +1699,13 @@
           <div class="form-group"><label>Barang</label><input type="text" id="mBarang" class="form-control" placeholder="Gabah / Beras / Karung" required /></div>
           <div class="form-group"><label>Qty (Kg)</label><input type="number" step="0.01" id="mQtyPo" class="form-control" placeholder="1000" oninput="calcModalPreview()" required /></div>
           <div class="form-group"><label>Harga/Kg (Rp)</label><input type="number" id="mHargaPo" class="form-control" placeholder="7500" oninput="calcModalPreview()" required /></div>
-          <div class="form-group full"><label>Status PO</label><select id="mStatus" class="form-control"><option value="PENDING">PENDING</option><option value="LUNAS">LUNAS</option><option value="UTANG">UTANG</option></select></div>
+          <div class="form-group full"><label>Status PO</label>
+            <select id="mStatus" class="form-control">
+              <option value="PENDING">PENDING</option>
+              <option value="DELAY">DELAY</option>
+              <option value="DONE">DONE</option>
+            </select>
+          </div>
           <div class="preview-box"><span>Total Nilai PO</span><strong id="mPreview">Rp 0</strong></div>
         `;
       }
@@ -1543,7 +1786,7 @@
           barang: document.getElementById("mBarang").value.trim(),
           qty: parseFloat(document.getElementById("mQtyPo").value) || 0,
           harga: parseFloat(document.getElementById("mHargaPo").value) || 0,
-          status: normalizeStatus(document.getElementById("mStatus")?.value)
+          status: normalizePoStatus(document.getElementById("mStatus")?.value)
         };
         poList.push(entry);
         localStorage.setItem(KEYS.po, JSON.stringify(poList));
@@ -1553,8 +1796,137 @@
       syncAll();
     }
 
+    function populateBatchDropdown() {
+      const sel = document.getElementById("rdBatchSelect");
+      if (!sel) return;
+      const batches = getCycleRows(gabahList);
+      sel.innerHTML = `<option value="">-- Input Manual / Pilih Batch Gabah --</option>`;
+      batches.forEach((b, idx) => {
+        const totalBeli = (Number(b.berat) || 0) * (Number(b.harga) || 0);
+        sel.innerHTML += `<option value="${idx}">${fmtDate(b.tanggal)} • ${b.supplier} • ${b.jenis} (${fmtNum(b.berat)} Kg / ${fmtRp(totalBeli)})</option>`;
+      });
+    }
+
+    function onSelectGabahBatch() {
+      const idxStr = document.getElementById("rdBatchSelect").value;
+      if (idxStr === "") return;
+      const batches = getCycleRows(gabahList);
+      const b = batches[Number(idxStr)];
+      if (!b) return;
+      document.getElementById("rdTanggal").value = b.tanggal || getDefaultDateForActivePeriod();
+      document.getElementById("rdJenisGabah").value = b.jenis || "";
+      document.getElementById("rdGabahKg").value = Number(b.berat) || 0;
+      document.getElementById("rdModalBatch").value = (Number(b.berat) || 0) * (Number(b.harga) || 0);
+      document.getElementById("rdKet").value = `Batch ${b.supplier}`;
+      calcRendemenPreview();
+    }
+
+    function calcRendemenPreview() {
+      const gabahKg = parseFloat(document.getElementById("rdGabahKg")?.value) || 0;
+      const modalBatch = parseFloat(document.getElementById("rdModalBatch")?.value) || 0;
+      const berasKg = parseFloat(document.getElementById("rdBerasKg")?.value) || 0;
+      const marginSedangPct = parseFloat(document.getElementById("rdMarginSedang")?.value) || 0;
+      const marginUntungPct = parseFloat(document.getElementById("rdMarginUntung")?.value) || 0;
+
+      const rendemenPct = gabahKg > 0 ? (berasKg / gabahKg) * 100 : 0;
+      const perTonBeras = gabahKg > 0 ? (berasKg / gabahKg) * 1000 : 0;
+
+      const bepPerKg = berasKg > 0 ? modalBatch / berasKg : 0;
+      const hargaSedang = bepPerKg * (1 + marginSedangPct / 100);
+      const hargaUntung = bepPerKg * (1 + marginUntungPct / 100);
+
+      const omzetBep = bepPerKg * berasKg;
+      const labaSedang = (hargaSedang - bepPerKg) * berasKg;
+      const labaUntung = (hargaUntung - bepPerKg) * berasKg;
+
+      const pctEl = document.getElementById("rdPctDisplay");
+      const badgeEl = document.getElementById("rdKualitasBadge");
+      if (pctEl) {
+        pctEl.textContent = `${rendemenPct.toFixed(1)}% (${fmtNum(Math.round(perTonBeras))} Kg / 1.000 Kg)`;
+      }
+      if (badgeEl) {
+        if (berasKg <= 0 || gabahKg <= 0) {
+          badgeEl.textContent = "MENUNGGU INPUT";
+          badgeEl.className = "cycle-tag warn";
+        } else if (perTonBeras >= 650) {
+          badgeEl.textContent = "STANDAR BAGUS (≥65%)";
+          badgeEl.className = "cycle-tag";
+        } else if (perTonBeras >= 600) {
+          badgeEl.textContent = "MENENGAH (600–649 Kg)";
+          badgeEl.className = "cycle-tag warn";
+        } else {
+          badgeEl.textContent = "RENDAH / JELEK (<600 Kg)";
+          badgeEl.className = "cycle-tag locked";
+        }
+      }
+
+      if (document.getElementById("rdHargaBep")) {
+        document.getElementById("rdHargaBep").textContent = `${fmtRp(Math.round(bepPerKg))} / Kg`;
+        document.getElementById("rdOmzetBep").textContent = `Total: ${fmtRp(Math.round(omzetBep))}`;
+        document.getElementById("rdHargaSedang").textContent = `${fmtRp(Math.round(hargaSedang))} / Kg`;
+        document.getElementById("rdLabaSedang").textContent = `Est. Laba: ${fmtRp(Math.round(labaSedang))}`;
+        document.getElementById("rdHargaUntung").textContent = `${fmtRp(Math.round(hargaUntung))} / Kg`;
+        document.getElementById("rdLabaUntung").textContent = `Est. Laba: ${fmtRp(Math.round(labaUntung))}`;
+      }
+
+      return {
+        gabahKg, modalBatch, berasKg,
+        rendemenPct: Number(rendemenPct.toFixed(2)),
+        bepHarga: Math.round(bepPerKg),
+        hargaSedang: Math.round(hargaSedang),
+        hargaUntung: Math.round(hargaUntung)
+      };
+    }
+
+    async function submitRendemenForm(e) {
+      e.preventDefault();
+      const tglVal = document.getElementById("rdTanggal").value;
+      warnIfAfter28(tglVal);
+
+      const calc = calcRendemenPreview();
+      const sel = document.getElementById("rdBatchSelect");
+      const batchLabel = sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : (document.getElementById("rdKet").value.trim() || "Batch Giling");
+
+      const entry = {
+        id: Date.now(),
+        tanggal: tglVal,
+        batchLabel,
+        jenisGabah: document.getElementById("rdJenisGabah").value.trim(),
+        gabahKg: calc.gabahKg,
+        modalBatch: calc.modalBatch,
+        berasKg: calc.berasKg,
+        dedakKg: parseFloat(document.getElementById("rdDedakKg").value) || 0,
+        sekamKg: parseFloat(document.getElementById("rdSekamKg").value) || 0,
+        rendemenPct: calc.rendemenPct,
+        bepHarga: calc.bepHarga,
+        hargaSedang: calc.hargaSedang,
+        hargaUntung: calc.hargaUntung,
+        keterangan: document.getElementById("rdKet").value.trim()
+      };
+
+      rendemenList.push(entry);
+      localStorage.setItem(KEYS.rendemen, JSON.stringify(rendemenList));
+      await pushToGoogleSheets("rendemen", entry);
+
+      document.getElementById("rdBerasKg").value = "";
+      document.getElementById("rdDedakKg").value = "";
+      document.getElementById("rdSekamKg").value = "";
+      calcRendemenPreview();
+      syncAll();
+    }
+
     function cycleStatus(type, id) {
-      const targetList = type === "gabah" ? gabahList : (type === "keluar" ? keluarList : poList);
+      if (type === "po") {
+        const item = poList.find(x => x.id === id);
+        if (!item) return;
+        const cur = normalizePoStatus(item.status);
+        item.status = PO_STATUS_ORDER[(PO_STATUS_ORDER.indexOf(cur) + 1) % PO_STATUS_ORDER.length];
+        localStorage.setItem(KEYS.po, JSON.stringify(poList));
+        syncAll();
+        return;
+      }
+
+      const targetList = type === "gabah" ? gabahList : keluarList;
       const item = targetList.find(x => x.id === id);
       if (!item) return;
       const cur = normalizeStatus(item.status);
@@ -1562,7 +1934,6 @@
 
       if (type === "gabah") localStorage.setItem(KEYS.gabah, JSON.stringify(gabahList));
       if (type === "keluar") localStorage.setItem(KEYS.keluar, JSON.stringify(keluarList));
-      if (type === "po") localStorage.setItem(KEYS.po, JSON.stringify(poList));
       syncAll();
     }
 
@@ -1579,6 +1950,9 @@
       } else if (type === "po") {
         poList = poList.filter(x => x.id !== id);
         localStorage.setItem(KEYS.po, JSON.stringify(poList));
+      } else if (type === "rendemen") {
+        rendemenList = rendemenList.filter(x => x.id !== id);
+        localStorage.setItem(KEYS.rendemen, JSON.stringify(rendemenList));
       }
       syncAll();
     }
@@ -1644,17 +2018,33 @@
       const pBiaya = biayaList.filter(r => isDateInCycle(r.tanggal, ym));
       const pKeluar = keluarList.filter(r => isDateInCycle(r.tanggal, ym));
       const pPo = poList.filter(r => isDateInCycle(r.tanggal, ym));
+      const pRendemen = rendemenList.filter(r => isDateInCycle(r.tanggal, ym));
 
       const gabahMasukKg = pGabah.reduce((s, r) => s + (Number(r.berat) || 0), 0);
       const gabahBeliRp = pGabah.reduce((s, r) => s + ((Number(r.berat) || 0) * (Number(r.harga) || 0)), 0);
       const biayaRp = pBiaya.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
+
       const keluarQty = pKeluar.reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
       const pendapatanRp = pKeluar.reduce((s, r) => s + ((Number(r.jumlah) || 0) * (Number(r.harga) || 0)), 0);
 
+      const keluarBerasKg = pKeluar.filter(r => classifyKeluarCategory(r.jenis) === "BERAS").reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
+      const keluarDedakKg = pKeluar.filter(r => classifyKeluarCategory(r.jenis) === "DEDAK").reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
+      const keluarSekamKg = pKeluar.filter(r => classifyKeluarCategory(r.jenis) === "SEKAM").reduce((s, r) => s + (Number(r.jumlah) || 0), 0);
+
+      const rendGabahKg = pRendemen.reduce((s, r) => s + (Number(r.gabahKg) || 0), 0);
+      const rendBerasKg = pRendemen.reduce((s, r) => s + (Number(r.berasKg) || 0), 0);
+      const rendDedakKg = pRendemen.reduce((s, r) => s + (Number(r.dedakKg) || 0), 0);
+      const rendSekamKg = pRendemen.reduce((s, r) => s + (Number(r.sekamKg) || 0), 0);
+
+      const totalGabahDigiling = (Number(sCfg.gabahDigiling) || 0) + rendGabahKg;
       const totalGabahTersedia = (Number(sCfg.stokAwalGabah) || 0) + gabahMasukKg;
-      const sisaGabah = Math.max(0, totalGabahTersedia - (Number(sCfg.gabahDigiling) || 0));
-      const totalBerasTersedia = (Number(sCfg.stokAwalBeras) || 0) + (Number(sCfg.hasilGilingBeras) || 0);
-      const sisaBeras = Math.max(0, totalBerasTersedia - keluarQty);
+      const stokGabahAkhir = Math.max(0, totalGabahTersedia - totalGabahDigiling);
+
+      const totalBerasMasuk = (Number(sCfg.stokAwalBeras) || 0) + (Number(sCfg.hasilGilingBeras) || 0) + rendBerasKg;
+      const stokBerasAkhir = Math.max(0, totalBerasMasuk - keluarBerasKg);
+
+      const stokDedakAkhir = Math.max(0, rendDedakKg - keluarDedakKg);
+      const stokSekamAkhir = Math.max(0, rendSekamKg - keluarSekamKg);
 
       const totalHpp = gabahBeliRp + (Number(sCfg.carryHppRp) || 0);
       const labaKotor = pendapatanRp - totalHpp;
@@ -1662,12 +2052,15 @@
       const marginPct = pendapatanRp > 0 ? ((labaBersih / pendapatanRp) * 100).toFixed(1) : "0.0";
 
       const avgHargaGabah = gabahMasukKg > 0 ? (gabahBeliRp / gabahMasukKg) : 0;
-      const estNilaiSisaStok = Math.round(sisaGabah * avgHargaGabah);
+      const estNilaiSisaStok = Math.round(stokGabahAkhir * avgHargaGabah);
 
       return {
-        mCfg, sCfg, pGabah, pBiaya, pKeluar, pPo,
+        mCfg, sCfg, pGabah, pBiaya, pKeluar, pPo, pRendemen,
         gabahMasukKg, gabahBeliRp, biayaRp, keluarQty, pendapatanRp,
-        totalGabahTersedia, sisaGabah, totalBerasTersedia, sisaBeras,
+        keluarBerasKg, keluarDedakKg, keluarSekamKg,
+        rendGabahKg, rendBerasKg, rendDedakKg, rendSekamKg,
+        totalGabahDigiling, totalGabahTersedia, stokGabahAkhir,
+        totalBerasMasuk, stokBerasAkhir, stokDedakAkhir, stokSekamAkhir,
         totalHpp, labaKotor, labaBersih, marginPct, estNilaiSisaStok
       };
     }
@@ -1680,8 +2073,8 @@
       document.getElementById("cbPeriodTitle").textContent = formatPeriodLabel(activePeriod);
       document.getElementById("cbLabaPreview").value = fmtRp(m.labaBersih);
       document.getElementById("cbNextBudget").value = nextCfg.modalMasuk || 100000000;
-      document.getElementById("cbCarryGabah").value = m.sisaGabah;
-      document.getElementById("cbCarryBeras").value = m.sisaBeras;
+      document.getElementById("cbCarryGabah").value = m.stokGabahAkhir;
+      document.getElementById("cbCarryBeras").value = m.stokBerasAkhir;
       document.getElementById("cbCarryHpp").value = m.estNilaiSisaStok;
       document.getElementById("closeBookModal").classList.add("open");
     }
@@ -1714,7 +2107,6 @@
       closedBooks.unshift(record);
       localStorage.setItem(KEYS.closedBooks, JSON.stringify(closedBooks));
 
-      // Set bulan berikutnya dengan budget modal baru & hanya bawa sisa stok fisik (tidak bawa sisa uang kas)
       modalByPeriod[nextYm] = { ...DEFAULT_MODAL, ...(modalByPeriod[nextYm] || {}), modalMasuk: nextBudget };
       stokByPeriod[nextYm] = {
         ...DEFAULT_STOK,
@@ -1733,6 +2125,7 @@
       localStorage.setItem(KEYS.activePeriod, activePeriod);
       document.getElementById("activePeriodInput").value = activePeriod;
       populateModalInputs();
+      populateBatchDropdown();
       syncAll();
       alert(`Tutup buku ${formatPeriodLabel(record.period)} selesai! Sekarang masuk periode baru ${formatPeriodLabel(nextYm)} dengan budget modal ${fmtRp(nextBudget)}.`);
     }
@@ -1827,7 +2220,7 @@
           <tr>
             <td>${fmtDate(r.tanggal)}</td>
             <td>${r.pelanggan}</td>
-            <td>${r.jenis}</td>
+            <td><strong>${r.jenis}</strong></td>
             <td class="num-right">${fmtNum(r.jumlah)}</td>
             <td class="num-right">${fmtNum(r.harga)}</td>
             <td class="num-right"><strong>${fmtNum(omzet)}</strong></td>
@@ -1844,7 +2237,7 @@
       const q = (document.getElementById("searchPO").value || "").toLowerCase().trim();
       const stFilter = document.getElementById("filterStatusPO").value;
       const rows = getCycleRows(poList).filter(r => {
-        const st = normalizeStatus(r.status);
+        const st = normalizePoStatus(r.status);
         if (stFilter && st !== stFilter) return false;
         return (
           fmtDate(r.tanggal).toLowerCase().includes(q) ||
@@ -1878,14 +2271,85 @@
       document.getElementById("footPoTotal").textContent = fmtRp(sumTotal);
     }
 
+    function renderRendemenAndLiveStok(m) {
+      // Update Live Stok cards & table
+      document.getElementById("lsGabahQty").textContent = `${fmtNum(m.stokGabahAkhir)} Kg`;
+      document.getElementById("lsGabahDetail").textContent = `+${fmtNum(m.gabahMasukKg)} Masuk • -${fmtNum(m.totalGabahDigiling)} Giling`;
+
+      document.getElementById("lsBerasQty").textContent = `${fmtNum(m.stokBerasAkhir)} Kg`;
+      document.getElementById("lsBerasDetail").textContent = `+${fmtNum(m.rendBerasKg + (Number(m.sCfg.hasilGilingBeras) || 0))} Giling • -${fmtNum(m.keluarBerasKg)} Keluar`;
+
+      document.getElementById("lsDedakQty").textContent = `${fmtNum(m.stokDedakAkhir)} Kg`;
+      document.getElementById("lsDedakDetail").textContent = `+${fmtNum(m.rendDedakKg)} Giling • -${fmtNum(m.keluarDedakKg)} Keluar`;
+
+      document.getElementById("lsSekamQty").textContent = `${fmtNum(m.stokSekamAkhir)} Kg`;
+      document.getElementById("lsSekamDetail").textContent = `+${fmtNum(m.rendSekamKg)} Giling • -${fmtNum(m.keluarSekamKg)} Keluar`;
+
+      const lsBody = document.getElementById("liveStokTableBody");
+      lsBody.innerHTML = `
+        <tr>
+          <td><strong>🌾 GABAH</strong></td>
+          <td class="num-right">${fmtNum(m.sCfg.stokAwalGabah)} Kg</td>
+          <td class="num-right">+${fmtNum(m.gabahMasukKg)} Kg</td>
+          <td class="num-right">-${fmtNum(m.totalGabahDigiling)} Kg</td>
+          <td class="num-right"><strong>${fmtNum(m.stokGabahAkhir)} Kg</strong></td>
+          <td>Masuk dari Gabah Masuk; berkurang saat digiling</td>
+        </tr>
+        <tr>
+          <td><strong>🍚 BERAS</strong></td>
+          <td class="num-right">${fmtNum(m.sCfg.stokAwalBeras)} Kg</td>
+          <td class="num-right">+${fmtNum(m.rendBerasKg + (Number(m.sCfg.hasilGilingBeras) || 0))} Kg</td>
+          <td class="num-right">-${fmtNum(m.keluarBerasKg)} Kg</td>
+          <td class="num-right"><strong>${fmtNum(m.stokBerasAkhir)} Kg</strong></td>
+          <td>Masuk dari Hasil Giling; berkurang dari penjualan BERAS</td>
+        </tr>
+        <tr>
+          <td><strong>🥣 DEDAK</strong></td>
+          <td class="num-right">0 Kg</td>
+          <td class="num-right">+${fmtNum(m.rendDedakKg)} Kg</td>
+          <td class="num-right">-${fmtNum(m.keluarDedakKg)} Kg</td>
+          <td class="num-right"><strong>${fmtNum(m.stokDedakAkhir)} Kg</strong></td>
+          <td>Masuk dari Aktual Kualitas; berkurang dari penjualan DEDAK</td>
+        </tr>
+        <tr>
+          <td><strong>🍂 SEKAM</strong></td>
+          <td class="num-right">0 Kg</td>
+          <td class="num-right">+${fmtNum(m.rendSekamKg)} Kg</td>
+          <td class="num-right">-${fmtNum(m.keluarSekamKg)} Kg</td>
+          <td class="num-right"><strong>${fmtNum(m.stokSekamAkhir)} Kg</strong></td>
+          <td>Masuk dari Aktual Kualitas; berkurang dari penjualan SEKAM</td>
+        </tr>
+      `;
+
+      // Update Rendemen table
+      const rdBody = document.getElementById("rendemenTableBody");
+      rdBody.innerHTML = m.pRendemen.length
+        ? m.pRendemen.map(r => `
+            <tr>
+              <td>${fmtDate(r.tanggal)}</td>
+              <td><strong>${r.batchLabel || "-"}</strong> <span style="color:var(--text-muted);font-size:11px;">(${r.jenisGabah || "-"})</span></td>
+              <td class="num-right">${fmtNum(r.gabahKg)}</td>
+              <td class="num-right"><strong>${fmtNum(r.berasKg)}</strong></td>
+              <td class="num-right">${fmtNum(r.dedakKg)}</td>
+              <td class="num-right">${fmtNum(r.sekamKg)}</td>
+              <td class="num-center"><strong>${Number(r.rendemenPct || 0).toFixed(1)}%</strong></td>
+              <td class="num-right">${fmtRp(r.bepHarga)}</td>
+              <td class="num-right" style="color:#fbbf24;"><strong>${fmtRp(r.hargaSedang)}</strong></td>
+              <td class="num-right" style="color:#34d399;"><strong>${fmtRp(r.hargaUntung)}</strong></td>
+              <td class="num-center"><button class="btn-del" onclick="deleteItem('rendemen', ${r.id})">Hapus</button></td>
+            </tr>`).join("")
+        : '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);">Belum ada data aktual giling & rendemen pada periode ini.</td></tr>';
+    }
+
     function syncAll() {
       document.getElementById("activePeriodInput").value = activePeriod;
       const pLabel = formatPeriodLabel(activePeriod);
-      ["lblModalPeriod", "lblGabahPeriod", "lblBiayaPeriod", "lblKeluarPeriod", "lblPoPeriod", "lblLrPeriod"].forEach(id => {
+      ["lblModalPeriod", "lblGabahPeriod", "lblBiayaPeriod", "lblKeluarPeriod", "lblPoPeriod", "lblLrPeriod", "lblStokPeriod", "lblRendemenPeriod"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = pLabel;
       });
 
+      populateBatchDropdown();
       renderGabahTable();
       renderBiayaTable();
       renderKeluarTable();
@@ -1896,43 +2360,44 @@
       const m = computeMetricsForPeriod(activePeriod);
       const closed = isPeriodClosed(activePeriod);
 
+      renderRendemenAndLiveStok(m);
+
       document.getElementById("cycleBannerText").innerHTML =
-        `Periode Aktif: <strong>01 – 28 ${pLabel}</strong> • Budget modal khusus bulan ini: <strong>${fmtRp(m.mCfg.modalMasuk)}</strong> (Sisa gabah lalu: ${fmtNum(m.sCfg.stokAwalGabah)} Kg, sisa beras lalu: ${fmtNum(m.sCfg.stokAwalBeras)} Kg).`;
+        `Periode Aktif: <strong>01 – 28 ${pLabel}</strong> • Budget modal khusus bulan ini: <strong>${fmtRp(m.mCfg.modalMasuk)}</strong> (Stok Gabah: ${fmtNum(m.stokGabahAkhir)} Kg, Stok Beras: ${fmtNum(m.stokBerasAkhir)} Kg).`;
 
       const pillBook = document.getElementById("pillStatusBuku");
       pillBook.textContent = closed ? "SUDAH TUTUP BUKU" : "SIKLUS AKTIF (TGL 1–28)";
       pillBook.className = "cycle-tag " + (closed ? "locked" : "");
 
       const pillGiling = document.getElementById("pillTargetGiling");
-      pillGiling.textContent = `Sisa Gabah: ${fmtNum(m.sisaGabah)} Kg`;
-      pillGiling.className = "cycle-tag " + (m.sisaGabah > 0 ? "warn" : "");
+      pillGiling.textContent = `Stok Gabah: ${fmtNum(m.stokGabahAkhir)} Kg`;
+      pillGiling.className = "cycle-tag " + (m.stokGabahAkhir > 0 ? "warn" : "");
 
       const pillJual = document.getElementById("pillTargetJual");
-      pillJual.textContent = `Sisa Beras: ${fmtNum(m.sisaBeras)} Kg`;
-      pillJual.className = "cycle-tag " + (m.sisaBeras > 0 ? "warn" : "");
+      pillJual.textContent = `Stok Beras: ${fmtNum(m.stokBerasAkhir)} Kg`;
+      pillJual.className = "cycle-tag " + (m.stokBerasAkhir > 0 ? "warn" : "");
 
       const statusTotals = { LUNAS: 0, PENDING: 0, UTANG: 0 };
       m.pGabah.forEach(r => { statusTotals[normalizeStatus(r.status)] += (Number(r.berat) || 0) * (Number(r.harga) || 0); });
       m.pKeluar.forEach(r => { statusTotals[normalizeStatus(r.status)] += (Number(r.jumlah) || 0) * (Number(r.harga) || 0); });
-      m.pPo.forEach(r => { statusTotals[normalizeStatus(r.status)] += (Number(r.qty) || 0) * (Number(r.harga) || 0); });
 
       document.getElementById("stTotalGabahMasuk").textContent = fmtNum(m.totalGabahTersedia) + " Kg";
-      document.getElementById("stGabahDigiling").textContent = fmtNum(m.sCfg.gabahDigiling) + " Kg";
-      document.getElementById("stSisaGabah").textContent = fmtNum(m.sisaGabah) + " Kg";
-      document.getElementById("stMasukBeras").textContent = fmtNum(m.totalBerasTersedia) + " Kg";
-      document.getElementById("stBerasKeluar").textContent = fmtNum(m.keluarQty) + " Kg";
-      document.getElementById("stSisaBeras").textContent = fmtNum(m.sisaBeras) + " Kg";
+      document.getElementById("stGabahDigiling").textContent = fmtNum(m.totalGabahDigiling) + " Kg";
+      document.getElementById("stSisaGabah").textContent = fmtNum(m.stokGabahAkhir) + " Kg";
+      document.getElementById("stMasukBeras").textContent = fmtNum(m.totalBerasMasuk) + " Kg";
+      document.getElementById("stBerasKeluar").textContent = fmtNum(m.keluarBerasKg) + " Kg";
+      document.getElementById("stSisaBeras").textContent = fmtNum(m.stokBerasAkhir) + " Kg";
       document.getElementById("stValLunas").textContent = fmtRp(statusTotals.LUNAS);
       document.getElementById("stValPending").textContent = fmtRp(statusTotals.PENDING);
       document.getElementById("stValUtang").textContent = fmtRp(statusTotals.UTANG);
       document.getElementById("stBookState").textContent = closed ? "TERKUNCI (TUTUP BUKU)" : "TERBUKA";
       document.getElementById("stBookNote").textContent = closed ? "Sudah dikunci pada tutup buku" : "Tutup buku setiap tgl 28";
 
-      document.getElementById("dashStokGabah").textContent = fmtNum(m.sisaGabah) + " Kg";
-      document.getElementById("dashStokGabahSub").textContent = m.sisaGabah === 0 ? "Target giling tuntas!" : "Target 0 Kg sebelum tgl 28";
-      document.getElementById("dashStokBeras").textContent = fmtNum(m.sisaBeras) + " Kg";
-      document.getElementById("dashStokBerasSub").textContent = m.sisaBeras === 0 ? "Target jual tuntas!" : "Target 0 Kg sebelum tgl 28";
-      document.getElementById("dashLunasPending").textContent = `L: ${fmtRp(statusTotals.LUNAS)} • P: ${fmtRp(statusTotals.PENDING)}`;
+      document.getElementById("dashStokGabah").textContent = fmtNum(m.stokGabahAkhir) + " Kg";
+      document.getElementById("dashStokGabahSub").textContent = `Masuk ${fmtNum(m.gabahMasukKg)} • Giling ${fmtNum(m.totalGabahDigiling)}`;
+      document.getElementById("dashStokBeras").textContent = fmtNum(m.stokBerasAkhir) + " Kg";
+      document.getElementById("dashStokBerasSub").textContent = `Giling ${fmtNum(m.rendBerasKg + (Number(m.sCfg.hasilGilingBeras) || 0))} • Keluar ${fmtNum(m.keluarBerasKg)}`;
+      document.getElementById("dashDedakSekam").textContent = `D: ${fmtNum(m.stokDedakAkhir)} Kg • S: ${fmtNum(m.stokSekamAkhir)} Kg`;
       document.getElementById("dashTotalUtang").textContent = fmtRp(statusTotals.UTANG);
       document.getElementById("dashPoAktif").textContent = `${m.pPo.length} PO periode ini`;
 
@@ -1965,7 +2430,6 @@
       document.getElementById("rkSisaKas").textContent = fmtPlainRp(sisaBudget);
       document.getElementById("rkLabaAkhir").textContent = fmtPlainRp(m.labaBersih);
 
-      // Tabel riwayat tutup buku
       const cbBody = document.getElementById("closedBooksBody");
       cbBody.innerHTML = closedBooks.length
         ? closedBooks.map(b => `
@@ -1981,7 +2445,6 @@
             </tr>`).join("")
         : '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);">Belum ada arsip tutup buku. Klik "Tutup Buku Tgl 28" di akhir siklus bulan.</td></tr>';
 
-      // Rekap 6 bulan terakhir berdasarkan data riil
       const rekapBody = document.getElementById("rekapBulananBody");
       rekapBody.innerHTML = "";
       const recentPeriods = getRecent6Periods(activePeriod);
@@ -2050,7 +2513,7 @@
         id: Date.now(),
         tanggal: tglVal,
         pelanggan: document.getElementById("notaPelanggan").value.trim() || "Pelanggan Umum",
-        jenis: document.getElementById("notaJenis").value.trim() || "Beras",
+        jenis: document.getElementById("notaJenis").value.trim() || "BERAS",
         jumlah: qty,
         harga: hr,
         status: st,
@@ -2186,13 +2649,12 @@
           closedBooks = data.tutupBuku;
           localStorage.setItem(KEYS.closedBooks, JSON.stringify(closedBooks));
         }
+        if (Array.isArray(data.rendemen)) {
+          rendemenList = data.rendemen;
+          localStorage.setItem(KEYS.rendemen, JSON.stringify(rendemenList));
+        }
 
-        if (typeof renderGabahTable === "function") renderGabahTable();
-        if (typeof renderBiayaTable === "function") renderBiayaTable();
-        if (typeof renderKeluarTable === "function") renderKeluarTable();
-        if (typeof renderPOTable === "function") renderPOTable();
-        if (typeof renderSummaryAndReports === "function") renderSummaryAndReports();
-        if (typeof buildCharts === "function") buildCharts();
+        syncAll();
       } catch (err) {
         if (!silent) console.warn("Gagal tarik data dari Google Sheets:", err);
       } finally {
@@ -2204,6 +2666,8 @@
     document.documentElement.setAttribute("data-theme", savedTheme);
     document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️ Mode Terang" : "🌙 Mode Gelap";
     populateModalInputs();
+    populateBatchDropdown();
+    calcRendemenPreview();
     updateNotaPreview();
     syncAll();
     pullFromGoogleSheets(true);
