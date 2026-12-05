@@ -441,6 +441,12 @@
         <button type="button" class="nav-btn" data-view="modal" onclick="showDataView('modal', this)">💼 Budget, Biaya &amp; PO</button>
         <button type="button" class="nav-btn" data-view="stoktrx" onclick="showDataView('stoktrx', this)">🎯 Target &amp; Tutup Buku</button>
         <button type="button" class="nav-btn" data-view="labarugi" onclick="showDataView('labarugi', this)">📊 Laporan &amp; Laba Rugi</button>
+        <button type="button" class="nav-btn" data-view="simulasi1ton" onclick="showDataView('simulasi1ton', this)">
+        <span>⚖️</span><span>Simulasi 1 Ton</span>
+        <button type="button" class="nav-btn" data-view="relasi" onclick="showDataView('relasi', this)">
+        <span>🤝</span><span>Customer &amp; Supplier</span>
+      </button>
+      </button>
       </nav>
     </div>
 
@@ -1969,6 +1975,287 @@
         </div>
       </div>
     </section>
+
+
+    <!-- VIEW SIMULASI 1 TON & STANDAR GABAH/BERAS -->
+    <section class="view-section" id="view-simulasi1ton">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>SIMULASI 1 TON &amp; RUMUS STANDAR</h2>
+            <p>Bandingkan hasil gabah masuk (atau acuan 1.000 kg) dengan standar GKG, beras, dedak, sekam &amp; solar.</p>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn-ghost" onclick="simpanCatatanSimulasiLokal()">📌 Simpan Catatan</button>
+            <button type="button" class="btn-ghost" onclick="muatUlangSumberGabahSimulasi()">🔄 Refresh Data Gabah</button>
+            <button type="button" class="btn-ghost" onclick="setModeAcuan1Ton()">⚖️ Patokan 1.000 Kg</button>
+            <button type="button" class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <!-- TARIK DARI GABAH MASUK & PARAMETER STANDAR -->
+        <div class="sub-grid-2" style="align-items:start;">
+          <div class="panel" style="margin-bottom:0;">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">1. Sumber Data &amp; Bobot Awal</h3>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>Tarik dari Gabah Masuk</label>
+                <select id="simGabahSelect" class="form-control" onchange="terapkanSumberGabahSimulasi()">
+                  <option value="">-- Manual / Simulasi Bebas --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Bobot Awal (Kg)</label>
+                <input type="number" id="simBobotAwal" class="form-control" value="1000" min="1" step="0.1" oninput="hitungSimulasi1Ton()" />
+              </div>
+              <div class="form-group">
+                <label>Jenis Input Awal</label>
+                <select id="simJenisAwal" class="form-control" onchange="hitungSimulasi1Ton()">
+                  <option value="GKP">GKP (Gabah Kering Panen)</option>
+                  <option value="GKG">GKG (Gabah Kering Giling)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(52,211,153,0.22);background:rgba(16,185,129,0.06);font-size:12px;line-height:1.5;">
+              <strong>Rumus Acuan:</strong><br/>
+              • <strong>GKG</strong> = Bobot GKP × (1 − % Susut Jemur)<br/>
+              • <strong>Beras</strong> = Bobot GKG × % Rendemen Giling<br/>
+              • <strong>Dedak &amp; Sekam</strong> = Bobot GKG × (% Dedak / % Sekam)<br/>
+              • <strong>Solar</strong> = (Bobot Proses ÷ 1.000) × Liter Solar / Ton
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">2. Angka Standar Acuan (Bisa Disesuaikan)</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Susut Jemur GKP→GKG (%)</label>
+                <input type="number" id="simSusutPct" class="form-control" value="12" min="0" max="60" step="0.1" oninput="hitungSimulasi1Ton()" />
+              </div>
+              <div class="form-group">
+                <label>Rendemen Giling GKG→Beras (%)</label>
+                <input type="number" id="simRendemenPct" class="form-control" value="63" min="1" max="95" step="0.1" oninput="hitungSimulasi1Ton()" />
+              </div>
+              <div class="form-group">
+                <label>Standar Dedak (% dari GKG)</label>
+                <input type="number" id="simDedakPct" class="form-control" value="10" min="0" max="40" step="0.1" oninput="hitungSimulasi1Ton()" />
+              </div>
+              <div class="form-group">
+                <label>Standar Sekam (% dari GKG)</label>
+                <input type="number" id="simSekamPct" class="form-control" value="20" min="0" max="50" step="0.1" oninput="hitungSimulasi1Ton()" />
+              </div>
+              <div class="form-group full">
+                <label>Patokan Solar per 1 Ton / 1.000 Kg (Liter)</label>
+                <input type="number" id="simSolarPerTon" class="form-control" value="7" min="0" step="0.1" oninput="hitungSimulasi1Ton()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HASIL SIMULASI STANDAR -->
+        <div class="panel" style="margin-top:14px;margin-bottom:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="font-size:14px;font-weight:800;">3. Estimasi Hasil Sesuai Standar</h3>
+            <span id="simBadgeInfo" style="padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(16,185,129,0.14);color:#059669;">
+              Acuan: 1.000,0 Kg
+            </span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;">
+            <div style="padding:12px;border-radius:10px;border:1px solid rgba(52,211,153,0.2);">
+              <div style="font-size:11px;opacity:0.75;font-weight:700;">ESTIMASI GKG</div>
+              <div id="simOutGkg" style="font-size:18px;font-weight:800;margin-top:4px;">880,0 Kg</div>
+            </div>
+            <div style="padding:12px;border-radius:10px;border:1px solid rgba(52,211,153,0.2);">
+              <div style="font-size:11px;opacity:0.75;font-weight:700;">ESTIMASI BERAS</div>
+              <div id="simOutBeras" style="font-size:18px;font-weight:800;margin-top:4px;color:#059669;">554,4 Kg</div>
+              <div id="simOutRendemenGabah" style="font-size:11px;opacity:0.75;margin-top:2px;">± 55,4% dari awal</div>
+            </div>
+            <div style="padding:12px;border-radius:10px;border:1px solid rgba(52,211,153,0.2);">
+              <div style="font-size:11px;opacity:0.75;font-weight:700;">ESTIMASI DEDAK</div>
+              <div id="simOutDedak" style="font-size:18px;font-weight:800;margin-top:4px;">88,0 Kg</div>
+            </div>
+            <div style="padding:12px;border-radius:10px;border:1px solid rgba(52,211,153,0.2);">
+              <div style="font-size:11px;opacity:0.75;font-weight:700;">ESTIMASI SEKAM</div>
+              <div id="simOutSekam" style="font-size:18px;font-weight:800;margin-top:4px;">176,0 Kg</div>
+            </div>
+            <div style="padding:12px;border-radius:10px;border:1px solid rgba(52,211,153,0.2);">
+              <div style="font-size:11px;opacity:0.75;font-weight:700;">PATOKAN SOLAR</div>
+              <div id="simOutSolar" style="font-size:18px;font-weight:800;margin-top:4px;">7,0 L</div>
+            </div>
+          </div>
+
+          <!-- CEK BANDINGKAN DENGAN HASIL AKTUAL / TIMBANGAN -->
+          <div style="margin-top:14px;padding-top:14px;border-top:1px dashed rgba(148,163,184,0.35);">
+            <h4 style="font-size:13px;font-weight:800;margin-bottom:8px;">4. Cek Hasil Timbangan Aktual (Bandingkan di Bawah/Di Atas Standar)</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Hasil Beras Aktual / Timbangan (Kg)</label>
+                <input type="number" id="simBerasAktual" class="form-control" placeholder="Opsional, misal: 510" min="0" step="0.1" oninput="hitungSimulasi1Ton()" />
+              </div>
+              <div class="form-group">
+                <label>Pemakaian Solar Aktual (Liter)</label>
+                <input type="number" id="simSolarAktual" class="form-control" placeholder="Opsional, misal: 8.5" min="0" step="0.1" oninput="hitungSimulasi1Ton()" />
+              </div>
+            </div>
+            <div id="simEvaluasiBox" style="margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(52,211,153,0.22);background:rgba(16,185,129,0.06);font-size:12.5px;line-height:1.5;">
+              Masukkan <strong>Hasil Beras Aktual</strong> atau <strong>Solar Aktual</strong> untuk melihat apakah hasilnya di bawah standar (indikasi kondisi gabah/mesin) atau sesuai target.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW CUSTOMER & SUPPLIER -->
+    <section class="view-section" id="view-relasi">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>DATA CUSTOMER &amp; SUPPLIER</h2>
+            <p>Pantau langganan &amp; supplier (terutama ≥ 1 ton / pesanan tetap), ranking volume Kg, kelancaran bayar/setor, status relasi, serta rencana THR / osron.</p>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn-ghost" onclick="resetFormRelasi()">🧹 Bersihkan Form</button>
+            <button type="button" class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <div class="sub-grid-2" style="align-items:start;">
+          <!-- FORM INPUT / EDIT -->
+          <div class="panel" style="margin-bottom:0;">
+            <h3 id="relasiFormTitle" style="font-size:14px;font-weight:800;margin-bottom:10px;">Tambah / Edit Data</h3>
+            <input type="hidden" id="relasiEditId" value="" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Tipe</label>
+                <select id="relasiTipe" class="form-control">
+                  <option value="Customer">Customer</option>
+                  <option value="Supplier">Supplier</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nama / Toko / Lapak</label>
+                <input type="text" id="relasiNama" class="form-control" placeholder="Contoh: Toko Berkah / Kang Asep" />
+              </div>
+              <div class="form-group">
+                <label>No. Telepon / WA</label>
+                <input type="text" id="relasiTelp" class="form-control" placeholder="Contoh: 0812xxxxxxxx" />
+              </div>
+              <div class="form-group">
+                <label>Kelancaran Bayar / Setor</label>
+                <select id="relasiBayar" class="form-control">
+                  <option value="Lancar">Lancar</option>
+                  <option value="Sering Telat">Sering Telat</option>
+                  <option value="Macet">Macet</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Total Bobot (Kg)</label>
+                <input type="number" id="relasiKg" class="form-control" value="1000" min="0" step="0.1" placeholder="Contoh: 1500" />
+              </div>
+              <div class="form-group">
+                <label>Jumlah Kali Beli / Setor</label>
+                <input type="number" id="relasiKali" class="form-control" value="1" min="0" step="1" placeholder="Contoh: 8" />
+              </div>
+              <div class="form-group">
+                <label>Keputusan Relasi</label>
+                <select id="relasiStatus" class="form-control">
+                  <option value="Pertahankan">Pertahankan</option>
+                  <option value="Pantau">Pantau</option>
+                  <option value="Evaluasi / Lepas">Evaluasi / Lepas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Catatan THR / Osron (Opsional)</label>
+                <input type="text" id="relasiThr" class="form-control" placeholder="Contoh: Osron 25 kg beras + parsel" />
+              </div>
+              <div class="form-group full">
+                <label>Alamat</label>
+                <input type="text" id="relasiAlamat" class="form-control" placeholder="Alamat lengkap / blok / desa" />
+              </div>
+              <div class="form-group full">
+                <label>Catatan Tambahan</label>
+                <input type="text" id="relasiCatatan" class="form-control" placeholder="Contoh: Pesanan tetap ≥ 1 ton, bayar cash/tepat waktu" />
+              </div>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="simpanDataRelasi()">💾 Simpan Data</button>
+              <button type="button" class="btn-ghost" onclick="resetFormRelasi()">Batal</button>
+            </div>
+          </div>
+
+          <!-- RINGKASAN CEPAT -->
+          <div class="panel" style="margin-bottom:0;">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Ringkasan Cepat</h3>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:10px;">
+              <div style="padding:12px;border-radius:10px;border:1px solid rgba(52,211,153,0.2);">
+                <div style="font-size:11px;opacity:0.75;font-weight:700;">TOTAL DATA</div>
+                <div id="relasiStatTotal" style="font-size:18px;font-weight:800;margin-top:4px;">0</div>
+              </div>
+              <div style="padding:12px;border-radius:10px;border:1px solid rgba(52,211,153,0.2);">
+                <div style="font-size:11px;opacity:0.75;font-weight:700;">DIPERTAHANKAN</div>
+                <div id="relasiStatPertahankan" style="font-size:18px;font-weight:800;margin-top:4px;color:#059669;">0</div>
+              </div>
+              <div style="padding:12px;border-radius:10px;border:1px solid rgba(52,211,153,0.2);">
+                <div style="font-size:11px;opacity:0.75;font-weight:700;">PEMBAYARAN LANCAR</div>
+                <div id="relasiStatLancar" style="font-size:18px;font-weight:800;margin-top:4px;">0</div>
+              </div>
+              <div style="padding:12px;border-radius:10px;border:1px solid rgba(52,211,153,0.2);">
+                <div style="font-size:11px;opacity:0.75;font-weight:700;">ADA CATATAN THR/OSRON</div>
+                <div id="relasiStatThr" style="font-size:18px;font-weight:800;margin-top:4px;">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABEL RANKING & DAFTAR DATA -->
+        <div class="panel" style="margin-top:14px;margin-bottom:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="font-size:14px;font-weight:800;">Ranking Customer &amp; Supplier (Berdasarkan Total Kg)</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="relasiFilterTipe" class="form-control" style="width:auto;" onchange="renderTabelRelasi()">
+                <option value="ALL">Semua Tipe</option>
+                <option value="Customer">Customer</option>
+                <option value="Supplier">Supplier</option>
+              </select>
+              <select id="relasiFilterStatus" class="form-control" style="width:auto;" onchange="renderTabelRelasi()">
+                <option value="ALL">Semua Status</option>
+                <option value="Pertahankan">Pertahankan</option>
+                <option value="Pantau">Pantau</option>
+                <option value="Evaluasi / Lepas">Evaluasi / Lepas</option>
+              </select>
+              <input type="text" id="relasiCari" class="form-control" style="width:200px;" placeholder="Cari nama / alamat / HP / THR..." oninput="renderTabelRelasi()" />
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="data-table" style="width:100%;font-size:12px;">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Tipe</th>
+                  <th>Nama</th>
+                  <th>Total Kg</th>
+                  <th>Kali</th>
+                  <th>Bayar / Setor</th>
+                  <th>Status</th>
+                  <th>Kontak &amp; Alamat</th>
+                  <th>THR / Osron &amp; Catatan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="relasiTableBody">
+                <tr>
+                  <td colspan="10" style="text-align:center;opacity:0.7;">Belum ada data customer atau supplier.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- MODAL FORM INPUT -->
@@ -2378,6 +2665,13 @@
       }
       if (viewName === "profil" && typeof terapkanProfilKeUI === "function") {
         terapkanProfilKeUI();
+      }
+      if (viewName === "simulasi1ton") {
+        if (typeof muatUlangSumberGabahSimulasi === "function") muatUlangSumberGabahSimulasi();
+        if (typeof hitungSimulasi1Ton === "function") hitungSimulasi1Ton();
+      }
+      if (viewName === "relasi" && typeof renderTabelRelasi === "function") {
+        renderTabelRelasi();
       }
     }
 
@@ -4487,7 +4781,441 @@
       localStorage.removeItem(getFotoProsesKey(no));
       terapkanFotoProses();
     }
+    function cariArrayGabahMasuk() {
+      const kandidat = [
+        window.dataGabah,
+        window.gabahMasuk,
+        window.daftarGabah,
+        window.db?.gabah,
+        window.db?.gabahMasuk,
+        window.state?.gabah,
+        window.state?.gabahMasuk
+      ];
+      for (let i = 0; i < kandidat.length; i++) {
+        if (Array.isArray(kandidat[i]) && kandidat[i].length > 0) {
+          return kandidat[i];
+        }
+      }
+      try {
+        const keys = Object.keys(localStorage);
+        for (let k = 0; k < keys.length; k++) {
+          if (/gabah/i.test(keys[k])) {
+            const parsed = JSON.parse(localStorage.getItem(keys[k]) || "null");
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            if (parsed && Array.isArray(parsed.gabah) && parsed.gabah.length > 0) return parsed.gabah;
+          }
+        }
+      } catch (e) {}
+      return [];
+    }
 
+    function ambilBeratDariItemGabah(item) {
+      if (!item || typeof item !== "object") return 0;
+      const angka = [
+        item.berat,
+        item.bobot,
+        item.kg,
+        item.beratKg,
+        item.bobotKg,
+        item.jumlahKg,
+        item.qty,
+        item.netto
+      ];
+      for (let i = 0; i < angka.length; i++) {
+        const val = parseFloat(angka[i]);
+        if (!isNaN(val) && val > 0) return val;
+      }
+      return 0;
+    }
+
+    function muatUlangSumberGabahSimulasi() {
+      const sel = document.getElementById("simGabahSelect");
+      if (!sel) return;
+      const list = typeof cariArrayGabahMasuk === "function" ? cariArrayGabahMasuk() : [];
+      const nilaiSebelumnya = sel.value;
+      sel.innerHTML = '<option value="">-- Manual / Simulasi Bebas --</option>';
+
+      list.forEach((item, idx) => {
+        const berat = typeof ambilBeratDariItemGabah === "function" ? ambilBeratDariItemGabah(item) : 0;
+        const nama = item.batch || item.kode || item.petani || item.nama || item.sumber || ("Gabah #" + (idx + 1));
+        const tgl = item.tanggal || item.tgl || "";
+        const label = [nama, tgl, berat ? berat + " Kg" : ""].filter(Boolean).join(" • ");
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = label;
+        opt.dataset.berat = String(berat || 0);
+        opt.dataset.jenis = /gkg/i.test(String(item.jenis || item.kategori || item.kondisi || "")) ? "GKG" : "GKP";
+        sel.appendChild(opt);
+      });
+
+      if (nilaiSebelumnya && sel.querySelector('option[value="' + nilaiSebelumnya + '"]')) {
+        sel.value = nilaiSebelumnya;
+      }
+    }
+
+    function terapkanSumberGabahSimulasi() {
+      const sel = document.getElementById("simGabahSelect");
+      const bobotInput = document.getElementById("simBobotAwal");
+      const jenisSelect = document.getElementById("simJenisAwal");
+      if (!sel || !bobotInput) return;
+
+      const opt = sel.options[sel.selectedIndex];
+      if (!opt || !opt.value) return;
+
+      const berat = parseFloat(opt.dataset.berat || "0");
+      if (!isNaN(berat) && berat > 0) {
+        bobotInput.value = berat;
+      }
+      if (jenisSelect && opt.dataset.jenis) {
+        jenisSelect.value = opt.dataset.jenis;
+      }
+      hitungSimulasi1Ton();
+    }
+
+    function setModeAcuan1Ton() {
+      const sel = document.getElementById("simGabahSelect");
+      const bobotInput = document.getElementById("simBobotAwal");
+      const jenisSelect = document.getElementById("simJenisAwal");
+      if (sel) sel.value = "";
+      if (jenisSelect) jenisSelect.value = "GKP";
+      if (bobotInput) bobotInput.value = "1000";
+      hitungSimulasi1Ton();
+    }
+
+    function fmtAngkaSim(val, desimal = 1) {
+      return Number(val || 0).toLocaleString("id-ID", {
+        minimumFractionDigits: desimal,
+        maximumFractionDigits: desimal
+      });
+    }
+
+    function hitungSimulasi1Ton() {
+      const bobotAwal = Math.max(0, parseFloat(document.getElementById("simBobotAwal")?.value || "0") || 0);
+      const jenisAwal = document.getElementById("simJenisAwal")?.value || "GKP";
+      const susutPct = Math.min(90, Math.max(0, parseFloat(document.getElementById("simSusutPct")?.value || "0") || 0));
+      const rendemenPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("simRendemenPct")?.value || "0") || 0));
+      const dedakPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("simDedakPct")?.value || "0") || 0));
+      const sekamPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("simSekamPct")?.value || "0") || 0));
+      const solarPerTon = Math.max(0, parseFloat(document.getElementById("simSolarPerTon")?.value || "0") || 0);
+
+      const gkgEst = jenisAwal === "GKP" ? bobotAwal * (1 - susutPct / 100) : bobotAwal;
+      const berasEst = gkgEst * (rendemenPct / 100);
+      const dedakEst = gkgEst * (dedakPct / 100);
+      const sekamEst = gkgEst * (sekamPct / 100);
+      const solarEst = (bobotAwal / 1000) * solarPerTon;
+      const pctDariAwal = bobotAwal > 0 ? (berasEst / bobotAwal) * 100 : 0;
+
+      if (document.getElementById("simBadgeInfo")) {
+        document.getElementById("simBadgeInfo").textContent = "Acuan: " + fmtAngkaSim(bobotAwal, 1) + " Kg (" + jenisAwal + ")";
+      }
+      if (document.getElementById("simOutGkg")) document.getElementById("simOutGkg").textContent = fmtAngkaSim(gkgEst, 1) + " Kg";
+      if (document.getElementById("simOutBeras")) document.getElementById("simOutBeras").textContent = fmtAngkaSim(berasEst, 1) + " Kg";
+      if (document.getElementById("simOutRendemenGabah")) {
+        document.getElementById("simOutRendemenGabah").textContent = "± " + fmtAngkaSim(pctDariAwal, 1) + "% dari bobot awal";
+      }
+      if (document.getElementById("simOutDedak")) document.getElementById("simOutDedak").textContent = fmtAngkaSim(dedakEst, 1) + " Kg";
+      if (document.getElementById("simOutSekam")) document.getElementById("simOutSekam").textContent = fmtAngkaSim(sekamEst, 1) + " Kg";
+      if (document.getElementById("simOutSolar")) document.getElementById("simOutSolar").textContent = fmtAngkaSim(solarEst, 1) + " L";
+
+      const evalBox = document.getElementById("simEvaluasiBox");
+      if (!evalBox) return;
+
+      const berasAktualRaw = document.getElementById("simBerasAktual")?.value;
+      const solarAktualRaw = document.getElementById("simSolarAktual")?.value;
+      const adaBerasAkt = berasAktualRaw !== "" && berasAktualRaw !== undefined && !isNaN(parseFloat(berasAktualRaw));
+      const adaSolarAkt = solarAktualRaw !== "" && solarAktualRaw !== undefined && !isNaN(parseFloat(solarAktualRaw));
+
+      if (!adaBerasAkt && !adaSolarAkt) {
+        evalBox.innerHTML = "Masukkan <strong>Hasil Beras Aktual</strong> atau <strong>Solar Aktual</strong> untuk melihat apakah hasilnya di bawah standar (indikasi kondisi gabah/mesin) atau sesuai target.";
+        return;
+      }
+
+      const catatan = [];
+      if (adaBerasAkt) {
+        const berasAkt = parseFloat(berasAktualRaw);
+        const selisihBeras = berasAkt - berasEst;
+        if (selisihBeras < 0) {
+          catatan.push("Beras aktual <strong>" + fmtAngkaSim(berasAkt, 1) + " Kg</strong> (kurang <strong>" + fmtAngkaSim(Math.abs(selisihBeras), 1) + " Kg</strong> dari standar) → kemungkinan kadar air gabah masih tinggi, banyak hampa/kotoran, atau setelan giling/sosoh perlu dicek.");
+        } else {
+          catatan.push("Beras aktual <strong>" + fmtAngkaSim(berasAkt, 1) + " Kg</strong> (lebih/sesuai standar <strong>+" + fmtAngkaSim(selisihBeras, 1) + " Kg</strong>) → rendemen dan kondisi gabah tergolong bagus.");
+        }
+      }
+
+      if (adaSolarAkt) {
+        const solarAkt = parseFloat(solarAktualRaw);
+        const selisihSolar = solarAkt - solarEst;
+        if (selisihSolar > 0) {
+          catatan.push("Solar aktual <strong>" + fmtAngkaSim(solarAkt, 1) + " L</strong> (lebih boros <strong>+" + fmtAngkaSim(selisihSolar, 1) + " L</strong> dari patokan) → cek beban mesin, kondisi gabah, atau durasi proses.");
+        } else {
+          catatan.push("Solar aktual <strong>" + fmtAngkaSim(solarAkt, 1) + " L</strong> (hemat/sesuai patokan <strong>" + fmtAngkaSim(selisihSolar, 1) + " L</strong>).");
+        }
+      }
+
+      evalBox.innerHTML = catatan.join("<br/>");
+    }
+
+    function simpanCatatanSimulasiLokal() {
+      try {
+        const payload = {
+          gabahIndex: document.getElementById("simGabahSelect")?.value || "",
+          bobotAwal: document.getElementById("simBobotAwal")?.value || "1000",
+          jenisAwal: document.getElementById("simJenisAwal")?.value || "GKP",
+          susutPct: document.getElementById("simSusutPct")?.value || "12",
+          rendemenPct: document.getElementById("simRendemenPct")?.value || "63",
+          dedakPct: document.getElementById("simDedakPct")?.value || "10",
+          sekamPct: document.getElementById("simSekamPct")?.value || "20",
+          solarPerTon: document.getElementById("simSolarPerTon")?.value || "7",
+          berasAktual: document.getElementById("simBerasAktual")?.value || "",
+          solarAktual: document.getElementById("simSolarAktual")?.value || ""
+        };
+        localStorage.setItem("beras_cc_sim1ton_draft", JSON.stringify(payload));
+        alert("Catatan simulasi tersimpan.");
+      } catch (e) {
+        alert("Gagal menyimpan catatan simulasi.");
+      }
+    }
+
+    function muatCatatanSimulasiLokal() {
+      try {
+        const raw = localStorage.getItem("beras_cc_sim1ton_draft");
+        if (!raw) return;
+        const d = JSON.parse(raw);
+
+        const sel = document.getElementById("simGabahSelect");
+        if (sel && d.gabahIndex && sel.querySelector('option[value="' + d.gabahIndex + '"]')) {
+          sel.value = d.gabahIndex;
+        }
+
+        const map = {
+          simBobotAwal: d.bobotAwal,
+          simJenisAwal: d.jenisAwal,
+          simSusutPct: d.susutPct,
+          simRendemenPct: d.rendemenPct,
+          simDedakPct: d.dedakPct,
+          simSekamPct: d.sekamPct,
+          simSolarPerTon: d.solarPerTon,
+          simBerasAktual: d.berasAktual,
+          simSolarAktual: d.solarAktual
+        };
+
+        Object.keys(map).forEach(id => {
+          const el = document.getElementById(id);
+          if (el && map[id] !== undefined) el.value = map[id];
+        });
+
+        hitungSimulasi1Ton();
+      } catch (e) {}
+    }
+    
+    const KEY_RELASI_US = "beras_cc_relasi_v1";
+
+    function ambilDataRelasi() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY_RELASI_US) || "[]");
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function simpanListRelasi(list) {
+      localStorage.setItem(KEY_RELASI_US, JSON.stringify(list));
+    }
+
+    function resetFormRelasi() {
+      if (document.getElementById("relasiEditId")) document.getElementById("relasiEditId").value = "";
+      if (document.getElementById("relasiFormTitle")) document.getElementById("relasiFormTitle").textContent = "Tambah / Edit Data";
+      if (document.getElementById("relasiTipe")) document.getElementById("relasiTipe").value = "Customer";
+      if (document.getElementById("relasiNama")) document.getElementById("relasiNama").value = "";
+      if (document.getElementById("relasiTelp")) document.getElementById("relasiTelp").value = "";
+      if (document.getElementById("relasiBayar")) document.getElementById("relasiBayar").value = "Lancar";
+      if (document.getElementById("relasiKg")) document.getElementById("relasiKg").value = "1000";
+      if (document.getElementById("relasiKali")) document.getElementById("relasiKali").value = "1";
+      if (document.getElementById("relasiStatus")) document.getElementById("relasiStatus").value = "Pertahankan";
+      if (document.getElementById("relasiThr")) document.getElementById("relasiThr").value = "";
+      if (document.getElementById("relasiAlamat")) document.getElementById("relasiAlamat").value = "";
+      if (document.getElementById("relasiCatatan")) document.getElementById("relasiCatatan").value = "";
+    }
+
+    function simpanDataRelasi() {
+      const nama = (document.getElementById("relasiNama")?.value || "").trim();
+      if (!nama) {
+        alert("Isi nama customer atau supplier terlebih dahulu.");
+        return;
+      }
+
+      const totalKg = Math.max(0, parseFloat(document.getElementById("relasiKg")?.value || "0") || 0);
+      const jumlahKali = Math.max(0, parseInt(document.getElementById("relasiKali")?.value || "0", 10) || 0);
+      const editId = document.getElementById("relasiEditId")?.value || "";
+
+      const item = {
+        id: editId || ("REL-" + Date.now()),
+        tipe: document.getElementById("relasiTipe")?.value || "Customer",
+        nama,
+        telp: (document.getElementById("relasiTelp")?.value || "").trim(),
+        alamat: (document.getElementById("relasiAlamat")?.value || "").trim(),
+        bayar: document.getElementById("relasiBayar")?.value || "Lancar",
+        totalKg,
+        jumlahKali,
+        status: document.getElementById("relasiStatus")?.value || "Pertahankan",
+        thr: (document.getElementById("relasiThr")?.value || "").trim(),
+        catatan: (document.getElementById("relasiCatatan")?.value || "").trim()
+      };
+
+      const list = ambilDataRelasi();
+      if (editId) {
+        const idx = list.findIndex(x => x.id === editId);
+        if (idx !== -1) list[idx] = item;
+        else list.unshift(item);
+      } else {
+        list.unshift(item);
+      }
+
+      simpanListRelasi(list);
+      resetFormRelasi();
+      renderTabelRelasi();
+    }
+
+    function tambahKgRelasi(id) {
+      const tambahanRaw = prompt("Tambah berapa Kg untuk data ini?", "1000");
+      if (tambahanRaw === null) return;
+      const tambahan = parseFloat(tambahanRaw);
+      if (isNaN(tambahan) || tambahan <= 0) {
+        alert("Masukkan angka Kg yang valid.");
+        return;
+      }
+
+      const list = ambilDataRelasi();
+      const idx = list.findIndex(x => x.id === id);
+      if (idx === -1) return;
+
+      list[idx].totalKg = (parseFloat(list[idx].totalKg) || 0) + tambahan;
+      list[idx].jumlahKali = (parseInt(list[idx].jumlahKali, 10) || 0) + 1;
+
+      simpanListRelasi(list);
+      renderTabelRelasi();
+    }
+
+    function editDataRelasi(id) {
+      const list = ambilDataRelasi();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      if (document.getElementById("relasiEditId")) document.getElementById("relasiEditId").value = item.id;
+      if (document.getElementById("relasiFormTitle")) document.getElementById("relasiFormTitle").textContent = "Edit Data: " + item.nama;
+      if (document.getElementById("relasiTipe")) document.getElementById("relasiTipe").value = item.tipe || "Customer";
+      if (document.getElementById("relasiNama")) document.getElementById("relasiNama").value = item.nama || "";
+      if (document.getElementById("relasiTelp")) document.getElementById("relasiTelp").value = item.telp || "";
+      if (document.getElementById("relasiAlamat")) document.getElementById("relasiAlamat").value = item.alamat || "";
+      if (document.getElementById("relasiBayar")) document.getElementById("relasiBayar").value = item.bayar || "Lancar";
+      if (document.getElementById("relasiKg")) document.getElementById("relasiKg").value = String(parseFloat(item.totalKg) || 0);
+      if (document.getElementById("relasiKali")) document.getElementById("relasiKali").value = String(parseInt(item.jumlahKali, 10) || 0);
+      if (document.getElementById("relasiStatus")) document.getElementById("relasiStatus").value = item.status || "Pertahankan";
+      if (document.getElementById("relasiThr")) document.getElementById("relasiThr").value = item.thr || "";
+      if (document.getElementById("relasiCatatan")) document.getElementById("relasiCatatan").value = item.catatan || "";
+    }
+
+    function hapusDataRelasi(id) {
+      if (!confirm("Hapus data ini?")) return;
+      const list = ambilDataRelasi().filter(x => x.id !== id);
+      simpanListRelasi(list);
+      renderTabelRelasi();
+    }
+
+    function escHtmlRelasi(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtKgRelasi(val) {
+      return Number(val || 0).toLocaleString("id-ID", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 1
+      });
+    }
+
+    function renderTabelRelasi() {
+      const list = ambilDataRelasi();
+
+      if (document.getElementById("relasiStatTotal")) document.getElementById("relasiStatTotal").textContent = String(list.length);
+      if (document.getElementById("relasiStatPertahankan")) {
+        document.getElementById("relasiStatPertahankan").textContent = String(list.filter(x => x.status === "Pertahankan").length);
+      }
+      if (document.getElementById("relasiStatLancar")) {
+        document.getElementById("relasiStatLancar").textContent = String(list.filter(x => x.bayar === "Lancar").length);
+      }
+      if (document.getElementById("relasiStatThr")) {
+        document.getElementById("relasiStatThr").textContent = String(list.filter(x => Boolean(x.thr)).length);
+      }
+
+      const tbody = document.getElementById("relasiTableBody");
+      if (!tbody) return;
+
+      const filterTipe = document.getElementById("relasiFilterTipe")?.value || "ALL";
+      const filterStatus = document.getElementById("relasiFilterStatus")?.value || "ALL";
+      const keyword = (document.getElementById("relasiCari")?.value || "").trim().toLowerCase();
+
+      const ranked = list
+        .slice()
+        .sort((a, b) => {
+          const kgDiff = (parseFloat(b.totalKg) || 0) - (parseFloat(a.totalKg) || 0);
+          if (kgDiff !== 0) return kgDiff;
+          return (parseInt(b.jumlahKali, 10) || 0) - (parseInt(a.jumlahKali, 10) || 0);
+        })
+        .map((item, index) => ({ ...item, rank: index + 1 }));
+
+      const filtered = ranked.filter(x => {
+        if (filterTipe !== "ALL" && x.tipe !== filterTipe) return false;
+        if (filterStatus !== "ALL" && x.status !== filterStatus) return false;
+        if (keyword) {
+          const hay = [x.nama, x.telp, x.alamat, x.thr, x.catatan, String(x.rank)].join(" ").toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;opacity:0.7;">Tidak ada data yang cocok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(x => {
+        const rankBadge = x.rank === 1 ? "🥇 #1" : x.rank === 2 ? "🥈 #2" : x.rank === 3 ? "🥉 #3" : "#" + x.rank;
+        const kontakAlamat = [
+          x.telp ? "📞 " + escHtmlRelasi(x.telp) : "",
+          x.alamat ? escHtmlRelasi(x.alamat) : ""
+        ].filter(Boolean).join(" • ") || "-";
+
+        const infoExtra = [
+          x.thr ? "<strong>THR/Osron:</strong> " + escHtmlRelasi(x.thr) : "",
+          x.catatan ? escHtmlRelasi(x.catatan) : ""
+        ].filter(Boolean).join(" • ") || "-";
+
+        return `
+          <tr>
+            <td><strong>${rankBadge}</strong></td>
+            <td>${escHtmlRelasi(x.tipe)}</td>
+            <td><strong>${escHtmlRelasi(x.nama)}</strong></td>
+            <td><strong>${fmtKgRelasi(x.totalKg)} Kg</strong></td>
+            <td>${parseInt(x.jumlahKali, 10) || 0}x</td>
+            <td>${escHtmlRelasi(x.bayar)}</td>
+            <td><strong>${escHtmlRelasi(x.status)}</strong></td>
+            <td>${kontakAlamat}</td>
+            <td>${infoExtra}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn-ghost" style="padding:3px 7px;font-size:11px;" onclick="tambahKgRelasi('${escHtmlRelasi(x.id)}')">+ Kg</button>
+              <button type="button" class="btn-ghost" style="padding:3px 7px;font-size:11px;" onclick="editDataRelasi('${escHtmlRelasi(x.id)}')">Edit</button>
+              <button type="button" class="btn-ghost" style="padding:3px 7px;font-size:11px;" onclick="hapusDataRelasi('${escHtmlRelasi(x.id)}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    renderTabelRelasi();
     (function gabungkanSubHalamanKeMenuUtama() {
       function pindahkanPanel(panelId, tujuanSectionId) {
         const panel = document.getElementById(panelId)?.querySelector(".panel");
@@ -4507,6 +5235,10 @@
       pindahkanPanel("view-biaya", "view-modal");
       pindahkanPanel("view-po", "view-modal");
     })();
+
+    muatUlangSumberGabahSimulasi();
+    muatCatatanSimulasiLokal();
+    hitungSimulasi1Ton();
 
     terapkanProfilCV();
 
