@@ -428,7 +428,7 @@
         </div>
       </div>
 
-      <button type="button" class="nav-btn" data-view="profil" onclick="showDataView('profil', this)" style="margin-bottom:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(52,211,153,0.18);">
+     <button type="button" class="nav-btn" data-view="profil" onclick="showDataView('profil', this)" style="margin-bottom:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(52,211,153,0.18);">
         <span>🏢</span><span>Profil Perusahaan</span><span style="margin-left:auto;opacity:0.7;">→</span>
       </button>
 
@@ -1674,74 +1674,298 @@
       </div>
     </section>
 
-    <!-- VIEW PROFIL PERUSAHAAN -->
+    <!-- VIEW PROFIL PERUSAHAAN (LENGKAP + ALUR PRODUKSI & REKENING) -->
     <section class="view-section" id="view-profil">
       <div class="panel">
         <div class="panel-toolbar">
           <div class="toolbar-left">
-            <h2>PROFIL PERUSAHAAN</h2>
-            <p>Identitas usaha UD. Beras Jasmine - Talun untuk sidebar, nota, dan slip gaji.</p>
+            <h2 id="cvTitleHeading">PROFIL PERUSAHAAN: UD. BERAS JASMINE TALUN</h2>
+            <p id="cvMotoSub">"Dihasilkan langsung dari petani dengan mesin modern"</p>
           </div>
           <div class="toolbar-right">
-            <button type="button" class="btn-ghost" onclick="resetProfilPerusahaan()">Reset Default</button>
+            <button type="button" class="btn-ghost" onclick="toggleEditProfilBox()">Edit Biodata</button>
+            <button type="button" class="btn-ghost" onclick="resetProfilCV()">Reset Default</button>
             <button type="button" class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
           </div>
         </div>
 
-        <div class="sub-grid-2">
-          <form id="profilForm" onsubmit="simpanProfilPerusahaan(event)">
+        <div class="sub-grid-2" style="align-items:stretch;">
+          <!-- KIRI: BIODATA PERUSAHAAN -->
+          <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:12px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;opacity:0.75;margin-bottom:10px;">
+                Biodata Usaha
+              </div>
+              <table class="kv-table">
+                <tbody>
+                  <tr>
+                    <td>Nama Sidebar</td>
+                    <td id="cvBrandName">BERAS JASMINE</td>
+                  </tr>
+                  <tr>
+                    <td>Tag / Wilayah</td>
+                    <td id="cvBrandTag">NGEUNAH • TALUN</td>
+                  </tr>
+                  <tr>
+                    <td>Nama Resmi</td>
+                    <td id="cvNamaUsaha">UD. BERAS JASMINE TALUN</td>
+                  </tr>
+                  <tr>
+                    <td>No. HP / WhatsApp</td>
+                    <td id="cvKontak">085888777653</td>
+                  </tr>
+                  <tr>
+                    <td>Moto Usaha</td>
+                    <td id="cvMoto">Dihasilkan langsung dari petani dengan mesin modern</td>
+                  </tr>
+                  <tr>
+                    <td>Siklus Buku</td>
+                    <td id="cvSiklus">Siklus Buku Tgl 1 – 28</td>
+                  </tr>
+                  <tr>
+                    <td>Alamat Usaha</td>
+                    <td id="cvAlamat">Talun</td>
+                  </tr>
+                  <tr>
+                    <td>Rekening Resmi</td>
+                    <td id="cvRekening">Belum diatur (klik Edit Biodata)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="margin-top:14px;padding:10px 12px;border-radius:10px;border:1px solid rgba(52,211,153,0.25);background:rgba(16,185,129,0.08);font-size:12.5px;font-weight:700;">
+              🌾 <span id="cvMotoBanner">Dihasilkan langsung dari petani dengan mesin modern</span>
+            </div>
+          </div>
+
+          <!-- KANAN: FOTO TEMPAT MESIN & SAWAH -->
+          <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:12px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;opacity:0.75;">
+                Unit Penggilingan &amp; Area Sawah
+              </span>
+              <div style="display:flex;gap:6px;">
+                <label class="btn-ghost" style="cursor:pointer;padding:6px 10px;font-size:11.5px;">
+                  📷 Upload Foto Asli
+                  <input type="file" id="cvFotoInput" accept="image/*" style="display:none;" onchange="uploadFotoProfilCV(event)" />
+                </label>
+                <button type="button" class="btn-ghost" style="padding:6px 10px;font-size:11.5px;" onclick="hapusFotoCustomCV()">Pakai Ilustrasi</button>
+              </div>
+            </div>
+
+            <div id="cvFotoFrame" style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(52,211,153,0.28);min-height:255px;background:#0f291e;display:flex;align-items:center;justify-content:center;">
+              <img id="cvFotoImg" alt="Mesin Penggilingan Modern di Area Sawah" style="display:none;width:100%;height:265px;object-fit:cover;" />
+              <svg id="cvFotoSvg" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:265px;display:block;">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bae6fd" />
+                    <stop offset="100%" stop-color="#ecfdf5" />
+                  </linearGradient>
+                  <linearGradient id="sawahGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4ade80" />
+                    <stop offset="100%" stop-color="#15803d" />
+                  </linearGradient>
+                  <linearGradient id="mesinBody" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#cbd5e1" />
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="210" fill="url(#skyGrad)" />
+                <circle cx="535" cy="62" r="28" fill="#fde047" opacity="0.9" />
+                <path d="M0 155 Q150 95 310 150 T640 135 L640 215 L0 215 Z" fill="#86efac" opacity="0.7" />
+                <rect y="195" width="640" height="145" fill="url(#sawahGrad)" />
+                <line x1="0" y1="225" x2="640" y2="225" stroke="#bbf7d0" stroke-width="1.5" opacity="0.45" />
+                <line x1="0" y1="260" x2="640" y2="260" stroke="#bbf7d0" stroke-width="1.5" opacity="0.45" />
+                <line x1="0" y1="298" x2="640" y2="298" stroke="#bbf7d0" stroke-width="1.5" opacity="0.45" />
+                <rect x="235" y="232" width="250" height="16" rx="4" fill="#334155" />
+                <rect x="255" y="248" width="16" height="44" fill="#1e293b" />
+                <rect x="450" y="248" width="16" height="44" fill="#1e293b" />
+                <polygon points="315,72 435,72 405,132 345,132" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+                <rect x="310" y="64" width="130" height="10" rx="3" fill="#059669" />
+                <rect x="285" y="132" width="165" height="100" rx="10" fill="url(#mesinBody)" stroke="#334155" stroke-width="2.5" />
+                <rect x="302" y="150" width="95" height="26" rx="4" fill="#064e3b" />
+                <text id="svgBrandLabel" x="349.5" y="167" text-anchor="middle" fill="#a7f3d0" font-family="Arial, sans-serif" font-size="11" font-weight="bold">BERAS JASMINE</text>
+                <rect x="450" y="148" width="38" height="14" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+                <polygon points="488,125 524,125 514,172 498,172" fill="#f1f5f9" stroke="#334155" stroke-width="2" />
+                <line x1="506" y1="172" x2="506" y2="205" stroke="#475569" stroke-width="4" />
+                <rect x="490" y="205" width="34" height="42" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="2" />
+                <text x="507" y="230" text-anchor="middle" fill="#78350f" font-family="Arial, sans-serif" font-size="9" font-weight="bold">BERAS</text>
+                <rect x="16" y="298" width="608" height="28" rx="6" fill="rgba(6, 78, 59, 0.88)" />
+                <text id="svgMotoText" x="320" y="316" text-anchor="middle" fill="#ecfdf5" font-family="Arial, sans-serif" font-size="11" font-weight="bold" textLength="580" lengthAdjust="spacingAndGlyphs">Dihasilkan langsung dari petani dengan mesin modern</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGIAN BAWAH: ALUR PRODUKSI & STANDAR OPERASIONAL -->
+        <!-- BAGIAN BAWAH: ALUR PRODUKSI & STANDAR OPERASIONAL (DENGAN FOTO PER PROSES) -->
+        <div class="panel" style="margin-top:14px;margin-bottom:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:14px;font-weight:800;">Alur Proses Produksi &amp; Standar Kualitas</h3>
+              <p style="font-size:12px;opacity:0.78;">Tahapan kerja utama dari panen petani hingga beras siap kirim dan tutup buku tiap tanggal 28.</p>
+            </div>
+            <span class="badge" style="padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,0.14);color:#059669;">
+              Mesin YMM20 &amp; YCP20 • Siklus 1–28
+            </span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+            <!-- PROSES 1 -->
+            <div style="padding:12px;border-radius:12px;border:1px solid rgba(52,211,153,0.22);background:rgba(16,185,129,0.05);display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:11.5px;font-weight:800;color:#059669;">1. GABAH PETANI LOKAL</div>
+              <div style="font-size:12px;line-height:1.45;">Penyerapan gabah segar &amp; kering langsung dari petani sekitar Talun dan area sekitar.</div>
+              <div style="position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(52,211,153,0.2);height:110px;background:#0f291e;">
+                <img id="prosesImg1" alt="Gabah Petani Lokal" style="display:none;width:100%;height:110px;object-fit:cover;" />
+                <svg id="prosesSvg1" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:110px;display:block;">
+                  <rect width="320" height="90" fill="#dcfce7" />
+                  <rect y="90" width="320" height="50" fill="#16a34a" />
+                  <circle cx="265" cy="30" r="14" fill="#fde047" />
+                  <ellipse cx="110" cy="96" rx="46" ry="18" fill="#eab308" stroke="#854d0e" stroke-width="2" />
+                  <ellipse cx="195" cy="94" rx="52" ry="20" fill="#facc15" stroke="#854d0e" stroke-width="2" />
+                  <path d="M75 88 L85 68 M110 84 L112 62 M145 88 L155 68 M185 84 L188 60 M215 86 L225 66" stroke="#a16207" stroke-width="2.5" stroke-linecap="round" />
+                  <rect x="10" y="114" width="300" height="20" rx="4" fill="rgba(6,78,59,0.85)" />
+                  <text x="160" y="128" text-anchor="middle" fill="#ecfdf5" font-family="Arial,sans-serif" font-size="10" font-weight="bold">Serap Gabah Petani Talun</text>
+                </svg>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <label class="btn-ghost" style="cursor:pointer;padding:4px 8px;font-size:11px;">
+                  📷 Ganti Foto
+                  <input type="file" accept="image/*" style="display:none;" onchange="uploadFotoProses(1, event)" />
+                </label>
+                <button type="button" class="btn-ghost" style="padding:4px 8px;font-size:11px;" onclick="resetFotoProses(1)">Reset</button>
+              </div>
+            </div>
+
+            <!-- PROSES 2 -->
+            <div style="padding:12px;border-radius:12px;border:1px solid rgba(52,211,153,0.22);background:rgba(16,185,129,0.05);display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:11.5px;font-weight:800;color:#059669;">2. PENJEMURAN &amp; RENDEMEN</div>
+              <div style="font-size:12px;line-height:1.45;">Kontrol kadar air dan pencatatan rendemen aktual per batch sebelum masuk giling.</div>
+              <div style="position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(52,211,153,0.2);height:110px;background:#0f291e;">
+                <img id="prosesImg2" alt="Penjemuran dan Rendemen" style="display:none;width:100%;height:110px;object-fit:cover;" />
+                <svg id="prosesSvg2" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:110px;display:block;">
+                  <rect width="320" height="82" fill="#e0f2fe" />
+                  <rect y="82" width="320" height="58" fill="#86efac" />
+                  <circle cx="260" cy="28" r="16" fill="#facc15" />
+                  <polygon points="55,95 265,95 280,112 40,112" fill="#fde047" stroke="#ca8a04" stroke-width="2" />
+                  <line x1="85" y1="95" x2="95" y2="112" stroke="#eab308" stroke-width="1.5" />
+                  <line x1="135" y1="95" x2="140" y2="112" stroke="#eab308" stroke-width="1.5" />
+                  <line x1="185" y1="95" x2="185" y2="112" stroke="#eab308" stroke-width="1.5" />
+                  <line x1="235" y1="95" x2="230" y2="112" stroke="#eab308" stroke-width="1.5" />
+                  <rect x="10" y="114" width="300" height="20" rx="4" fill="rgba(6,78,59,0.85)" />
+                  <text x="160" y="128" text-anchor="middle" fill="#ecfdf5" font-family="Arial,sans-serif" font-size="10" font-weight="bold">Jemur Alami &amp; Cek Rendemen</text>
+                </svg>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <label class="btn-ghost" style="cursor:pointer;padding:4px 8px;font-size:11px;">
+                  📷 Ganti Foto
+                  <input type="file" accept="image/*" style="display:none;" onchange="uploadFotoProses(2, event)" />
+                </label>
+                <button type="button" class="btn-ghost" style="padding:4px 8px;font-size:11px;" onclick="resetFotoProses(2)">Reset</button>
+              </div>
+            </div>
+
+            <!-- PROSES 3 -->
+            <div style="padding:12px;border-radius:12px;border:1px solid rgba(52,211,153,0.22);background:rgba(16,185,129,0.05);display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:11.5px;font-weight:800;color:#059669;">3. PENGGILINGAN MODERN</div>
+              <div style="font-size:12px;line-height:1.45;">Proses pecah kulit &amp; penyosohan menggunakan mesin YMM20 serta YCP20 agar hasil bersih.</div>
+              <div style="position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(52,211,153,0.2);height:110px;background:#0f291e;">
+                <img id="prosesImg3" alt="Penggilingan Modern YMM20 dan YCP20" style="display:none;width:100%;height:110px;object-fit:cover;" />
+                <svg id="prosesSvg3" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:110px;display:block;">
+                  <rect width="320" height="92" fill="#ecfdf5" />
+                  <rect y="92" width="320" height="48" fill="#22c55e" />
+                  <polygon points="105,24 165,24 150,52 120,52" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+                  <rect x="92" y="52" width="86" height="44" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+                  <rect x="102" y="62" width="66" height="14" rx="2" fill="#065f46" />
+                  <text x="135" y="72" text-anchor="middle" fill="#a7f3d0" font-family="Arial,sans-serif" font-size="8" font-weight="bold">YMM20 • YCP20</text>
+                  <rect x="195" y="64" width="35" height="32" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="2" />
+                  <rect x="10" y="114" width="300" height="20" rx="4" fill="rgba(6,78,59,0.85)" />
+                  <text x="160" y="128" text-anchor="middle" fill="#ecfdf5" font-family="Arial,sans-serif" font-size="10" font-weight="bold">Giling Presisi YMM20 &amp; YCP20</text>
+                </svg>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <label class="btn-ghost" style="cursor:pointer;padding:4px 8px;font-size:11px;">
+                  📷 Ganti Foto
+                  <input type="file" accept="image/*" style="display:none;" onchange="uploadFotoProses(3, event)" />
+                </label>
+                <button type="button" class="btn-ghost" style="padding:4px 8px;font-size:11px;" onclick="resetFotoProses(3)">Reset</button>
+              </div>
+            </div>
+
+            <!-- PROSES 4 -->
+            <div style="padding:12px;border-radius:12px;border:1px solid rgba(52,211,153,0.22);background:rgba(16,185,129,0.05);display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:11.5px;font-weight:800;color:#059669;">4. DISTRIBUSI &amp; TUTUP BUKU</div>
+              <div style="font-size:12px;line-height:1.45;">Penjualan grosir/eceran (Tunai, Transfer, QRIS) dengan rekap tutup buku setiap tanggal 28.</div>
+              <div style="position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(52,211,153,0.2);height:110px;background:#0f291e;">
+                <img id="prosesImg4" alt="Distribusi Beras dan Tutup Buku" style="display:none;width:100%;height:110px;object-fit:cover;" />
+                <svg id="prosesSvg4" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:110px;display:block;">
+                  <rect width="320" height="92" fill="#f0fdf4" />
+                  <rect y="92" width="320" height="48" fill="#15803d" />
+                  <rect x="65" y="42" width="44" height="52" rx="6" fill="#fef9c3" stroke="#854d0e" stroke-width="2" />
+                  <rect x="118" y="48" width="44" height="46" rx="6" fill="#fef9c3" stroke="#854d0e" stroke-width="2" />
+                  <rect x="185" y="34" width="76" height="58" rx="6" fill="#ffffff" stroke="#059669" stroke-width="2" />
+                  <line x1="196" y1="48" x2="248" y2="48" stroke="#10b981" stroke-width="3" />
+                  <line x1="196" y1="60" x2="238" y2="60" stroke="#94a3b8" stroke-width="2.5" />
+                  <line x1="196" y1="72" x2="244" y2="72" stroke="#94a3b8" stroke-width="2.5" />
+                  <rect x="10" y="114" width="300" height="20" rx="4" fill="rgba(6,78,59,0.85)" />
+                  <text x="160" y="128" text-anchor="middle" fill="#ecfdf5" font-family="Arial,sans-serif" font-size="10" font-weight="bold">Kirim Beras &amp; Tutup Buku Tgl 28</text>
+                </svg>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <label class="btn-ghost" style="cursor:pointer;padding:4px 8px;font-size:11px;">
+                  📷 Ganti Foto
+                  <input type="file" accept="image/*" style="display:none;" onchange="uploadFotoProses(4, event)" />
+                </label>
+                <button type="button" class="btn-ghost" style="padding:4px 8px;font-size:11px;" onclick="resetFotoProses(4)">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM EDIT BIODATA -->
+        <div id="profilEditBox" class="panel" style="display:none;margin-top:14px;margin-bottom:0;">
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:12px;">Ubah Biodata, Rekening &amp; Moto Perusahaan</h3>
+          <form id="profilCvForm" onsubmit="simpanProfilCV(event)">
             <div class="form-grid">
               <div class="form-group">
-                <label>Nama Singkat (Sidebar)</label>
-                <input type="text" id="prfBrandName" class="form-control" required />
+                <label>Nama Sidebar</label>
+                <input type="text" id="cvInBrandName" class="form-control" required />
               </div>
               <div class="form-group">
                 <label>Tag / Wilayah</label>
-                <input type="text" id="prfBrandTag" class="form-control" required />
+                <input type="text" id="cvInBrandTag" class="form-control" required />
               </div>
               <div class="form-group">
                 <label>Nama Resmi Usaha</label>
-                <input type="text" id="prfNamaUsaha" class="form-control" required />
+                <input type="text" id="cvInNamaUsaha" class="form-control" required />
               </div>
               <div class="form-group">
                 <label>No. HP / WhatsApp</label>
-                <input type="text" id="prfKontak" class="form-control" required />
-              </div>
-              <div class="form-group">
-                <label>Moto / Siklus Buku</label>
-                <input type="text" id="prfMotto" class="form-control" required />
-              </div>
-              <div class="form-group">
-                <label>Subtitle Header</label>
-                <input type="text" id="prfSubtitle" class="form-control" required />
+                <input type="text" id="cvInKontak" class="form-control" required />
               </div>
               <div class="form-group full">
-                <label>Tagline Nota</label>
-                <input type="text" id="prfTaglineNota" class="form-control" />
+                <label>Moto Usaha</label>
+                <input type="text" id="cvInMoto" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Siklus Buku</label>
+                <input type="text" id="cvInSiklus" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Rekening Resmi (Bank / QRIS)</label>
+                <input type="text" id="cvInRekening" class="form-control" placeholder="Contoh: BCA 12345678 a.n. UD Beras Jasmine" />
               </div>
               <div class="form-group full">
                 <label>Alamat Usaha</label>
-                <input type="text" id="prfAlamat" class="form-control" />
+                <input type="text" id="cvInAlamat" class="form-control" required />
               </div>
-              <div class="form-group full">
-                <button type="submit" class="btn-add">Simpan Profil Perusahaan</button>
+              <div class="form-group full" style="display:flex;gap:8px;">
+                <button type="submit" class="btn-add">Simpan Perubahan</button>
+                <button type="button" class="btn-ghost" onclick="toggleEditProfilBox(false)">Batal</button>
               </div>
             </div>
           </form>
-
-          <div class="panel" style="margin-bottom:0;">
-            <h3 style="font-size:14px;font-weight:800;margin-bottom:12px;">Profil Aktif</h3>
-            <table class="kv-table">
-              <tbody>
-                <tr><td>Nama Sidebar</td><td id="pvBrandName">BERAS JASMINE</td></tr>
-                <tr><td>Tag</td><td id="pvBrandTag">NGEUNAH • TALUN</td></tr>
-                <tr><td>Nama Resmi</td><td id="pvNamaUsaha">UD. BERAS JASMINE - TALUN</td></tr>
-                <tr><td>Kontak</td><td id="pvKontak">085888777653</td></tr>
-                <tr><td>Siklus / Moto</td><td id="pvMotto">Siklus Buku Tgl 1 – 28</td></tr>
-                <tr><td>Alamat</td><td id="pvAlamat">Talun</td></tr>
-              </tbody>
-            </table>
-          </div>
         </div>
       </div>
     </section>
@@ -4087,84 +4311,184 @@
       }
     }
 
-    const KEY_PROFIL = "beras_cc_profil_v1";
-    const DEFAULT_PROFIL = {
+ localStorage.removeItem("beras_cc_profil_v1");
+
+    const KEY_PROFIL_CV = "beras_cc_profil_cv_v1";
+    const KEY_FOTO_CV = "beras_cc_foto_cv_v1";
+
+    const DEFAULT_PROFIL_CV = {
       brandName: "BERAS JASMINE",
       brandTag: "NGEUNAH • TALUN",
-      namaUsaha: "UD. BERAS JASMINE - TALUN",
+      namaUsaha: "UD. BERAS JASMINE TALUN",
       kontak: "085888777653",
-      motto: "Siklus Buku Tgl 1 – 28",
-      subtitle: "Rice Business Control Center • UD. Beras Jasmine - Talun",
-      taglineNota: "Pusat Grosir & Eceran Beras Kualitas Super",
-      alamat: "Talun"
+      moto: "Dihasilkan langsung dari petani dengan mesin modern",
+      siklus: "Siklus Buku Tgl 1 – 28",
+      alamat: "Talun",
+      rekening: ""
     };
 
-    function getProfilPerusahaan() {
+    function getProfilCV() {
       try {
-        return { ...DEFAULT_PROFIL, ...JSON.parse(localStorage.getItem(KEY_PROFIL) || "{}") };
-      } catch {
-        return { ...DEFAULT_PROFIL };
+        return Object.assign({}, DEFAULT_PROFIL_CV, JSON.parse(localStorage.getItem(KEY_PROFIL_CV) || "{}"));
+      } catch (err) {
+        return Object.assign({}, DEFAULT_PROFIL_CV);
       }
     }
 
-    function terapkanProfilKeUI() {
-      const p = getProfilPerusahaan();
+    function terapkanProfilCV() {
+      const p = getProfilCV();
+
       if (document.getElementById("sbBrandName")) document.getElementById("sbBrandName").textContent = p.brandName;
       if (document.getElementById("sbBrandTag")) document.getElementById("sbBrandTag").textContent = p.brandTag;
-      if (document.getElementById("sbBrandMotto")) document.getElementById("sbBrandMotto").textContent = p.motto;
+      if (document.getElementById("sbBrandMotto")) document.getElementById("sbBrandMotto").textContent = p.siklus;
 
       const subEl = document.querySelector(".title-group p");
-      if (subEl) subEl.textContent = p.subtitle;
+      if (subEl) subEl.textContent = "Rice Business Control Center • " + p.namaUsaha;
 
-      if (document.getElementById("prfBrandName")) document.getElementById("prfBrandName").value = p.brandName;
-      if (document.getElementById("prfBrandTag")) document.getElementById("prfBrandTag").value = p.brandTag;
-      if (document.getElementById("prfNamaUsaha")) document.getElementById("prfNamaUsaha").value = p.namaUsaha;
-      if (document.getElementById("prfKontak")) document.getElementById("prfKontak").value = p.kontak;
-      if (document.getElementById("prfMotto")) document.getElementById("prfMotto").value = p.motto;
-      if (document.getElementById("prfSubtitle")) document.getElementById("prfSubtitle").value = p.subtitle;
-      if (document.getElementById("prfTaglineNota")) document.getElementById("prfTaglineNota").value = p.taglineNota;
-      if (document.getElementById("prfAlamat")) document.getElementById("prfAlamat").value = p.alamat;
+      if (document.getElementById("cvTitleHeading")) document.getElementById("cvTitleHeading").textContent = "PROFIL PERUSAHAAN: " + p.namaUsaha;
+      if (document.getElementById("cvMotoSub")) document.getElementById("cvMotoSub").textContent = '"' + p.moto + '"';
+      if (document.getElementById("cvMotoBanner")) document.getElementById("cvMotoBanner").textContent = p.moto;
 
-      if (document.getElementById("pvBrandName")) document.getElementById("pvBrandName").textContent = p.brandName;
-      if (document.getElementById("pvBrandTag")) document.getElementById("pvBrandTag").textContent = p.brandTag;
-      if (document.getElementById("pvNamaUsaha")) document.getElementById("pvNamaUsaha").textContent = p.namaUsaha;
-      if (document.getElementById("pvKontak")) document.getElementById("pvKontak").textContent = p.kontak;
-      if (document.getElementById("pvMotto")) document.getElementById("pvMotto").textContent = p.motto;
-      if (document.getElementById("pvAlamat")) document.getElementById("pvAlamat").textContent = p.alamat || "-";
+      if (document.getElementById("cvBrandName")) document.getElementById("cvBrandName").textContent = p.brandName;
+      if (document.getElementById("cvBrandTag")) document.getElementById("cvBrandTag").textContent = p.brandTag;
+      if (document.getElementById("cvNamaUsaha")) document.getElementById("cvNamaUsaha").textContent = p.namaUsaha;
+      if (document.getElementById("cvKontak")) document.getElementById("cvKontak").textContent = p.kontak;
+      if (document.getElementById("cvMoto")) document.getElementById("cvMoto").textContent = p.moto;
+      if (document.getElementById("cvSiklus")) document.getElementById("cvSiklus").textContent = p.siklus;
+      if (document.getElementById("cvAlamat")) document.getElementById("cvAlamat").textContent = p.alamat;
+      if (document.getElementById("cvRekening")) document.getElementById("cvRekening").textContent = p.rekening || "Belum diatur";
+
+      if (document.getElementById("cvInBrandName")) document.getElementById("cvInBrandName").value = p.brandName;
+      if (document.getElementById("cvInBrandTag")) document.getElementById("cvInBrandTag").value = p.brandTag;
+      if (document.getElementById("cvInNamaUsaha")) document.getElementById("cvInNamaUsaha").value = p.namaUsaha;
+      if (document.getElementById("cvInKontak")) document.getElementById("cvInKontak").value = p.kontak;
+      if (document.getElementById("cvInMoto")) document.getElementById("cvInMoto").value = p.moto;
+      if (document.getElementById("cvInSiklus")) document.getElementById("cvInSiklus").value = p.siklus;
+      if (document.getElementById("cvInAlamat")) document.getElementById("cvInAlamat").value = p.alamat;
+      if (document.getElementById("cvInRekening")) document.getElementById("cvInRekening").value = p.rekening || "";
+
+      if (document.getElementById("svgBrandLabel")) document.getElementById("svgBrandLabel").textContent = p.brandName;
+      if (document.getElementById("svgMotoText")) document.getElementById("svgMotoText").textContent = p.moto;
+
+      const customFoto = localStorage.getItem(KEY_FOTO_CV);
+      const imgEl = document.getElementById("cvFotoImg");
+      const svgEl = document.getElementById("cvFotoSvg");
+      if (imgEl && svgEl) {
+        if (customFoto) {
+          imgEl.src = customFoto;
+          imgEl.style.display = "block";
+          svgEl.style.display = "none";
+        } else {
+          imgEl.style.display = "none";
+          svgEl.style.display = "block";
+        }
+      }
 
       const notaHeader = document.querySelector("#notaPrintArea .nota-header");
       if (notaHeader) {
-        notaHeader.innerHTML = `<h3>${p.namaUsaha}</h3><p>${p.taglineNota}</p><p>${p.kontak}</p>`;
+        const rekLine = p.rekening ? "<p>Rekening: " + p.rekening + "</p>" : "";
+        notaHeader.innerHTML = "<h3>" + p.namaUsaha + "</h3><p>" + p.moto + "</p><p>" + p.kontak + "</p>" + rekLine;
       }
+
       const slipHeader = document.querySelector("#slipPrintArea .nota-header");
       if (slipHeader) {
-        slipHeader.innerHTML = `<h3>SLIP GAJI KARYAWAN</h3><p>${p.namaUsaha}</p><p>${p.kontak}</p>`;
+        slipHeader.innerHTML = "<h3>SLIP GAJI KARYAWAN</h3><p>" + p.namaUsaha + "</p><p>" + p.kontak + "</p>";
       }
     }
 
-    function simpanProfilPerusahaan(e) {
+    function toggleEditProfilBox(forceState) {
+      const box = document.getElementById("profilEditBox");
+      if (!box) return;
+      const nextShow = typeof forceState === "boolean" ? forceState : box.style.display === "none";
+      box.style.display = nextShow ? "block" : "none";
+    }
+
+    function simpanProfilCV(e) {
       e.preventDefault();
-      const nextProfil = {
-        brandName: document.getElementById("prfBrandName").value.trim() || DEFAULT_PROFIL.brandName,
-        brandTag: document.getElementById("prfBrandTag").value.trim() || DEFAULT_PROFIL.brandTag,
-        namaUsaha: document.getElementById("prfNamaUsaha").value.trim() || DEFAULT_PROFIL.namaUsaha,
-        kontak: document.getElementById("prfKontak").value.trim() || DEFAULT_PROFIL.kontak,
-        motto: document.getElementById("prfMotto").value.trim() || DEFAULT_PROFIL.motto,
-        subtitle: document.getElementById("prfSubtitle").value.trim() || DEFAULT_PROFIL.subtitle,
-        taglineNota: document.getElementById("prfTaglineNota").value.trim() || DEFAULT_PROFIL.taglineNota,
-        alamat: document.getElementById("prfAlamat").value.trim() || DEFAULT_PROFIL.alamat
+      const rekInput = document.getElementById("cvInRekening");
+      const nextData = {
+        brandName: (document.getElementById("cvInBrandName")?.value || "").trim() || DEFAULT_PROFIL_CV.brandName,
+        brandTag: (document.getElementById("cvInBrandTag")?.value || "").trim() || DEFAULT_PROFIL_CV.brandTag,
+        namaUsaha: (document.getElementById("cvInNamaUsaha")?.value || "").trim() || DEFAULT_PROFIL_CV.namaUsaha,
+        kontak: (document.getElementById("cvInKontak")?.value || "").trim() || DEFAULT_PROFIL_CV.kontak,
+        moto: (document.getElementById("cvInMoto")?.value || "").trim() || DEFAULT_PROFIL_CV.moto,
+        siklus: (document.getElementById("cvInSiklus")?.value || "").trim() || DEFAULT_PROFIL_CV.siklus,
+        alamat: (document.getElementById("cvInAlamat")?.value || "").trim() || DEFAULT_PROFIL_CV.alamat,
+        rekening: rekInput ? rekInput.value.trim() : ""
       };
-      localStorage.setItem(KEY_PROFIL, JSON.stringify(nextProfil));
-      terapkanProfilKeUI();
-      alert("Profil perusahaan tersimpan!");
+      localStorage.setItem(KEY_PROFIL_CV, JSON.stringify(nextData));
+      terapkanProfilCV();
+      toggleEditProfilBox(false);
     }
 
-    function resetProfilPerusahaan() {
-      localStorage.setItem(KEY_PROFIL, JSON.stringify(DEFAULT_PROFIL));
-      terapkanProfilKeUI();
+    function uploadFotoProfilCV(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          localStorage.setItem(KEY_FOTO_CV, ev.target.result);
+          terapkanProfilCV();
+        } catch (err) {
+          alert("Ukuran foto terlalu besar untuk disimpan di browser. Pilih foto yang ukurannya lebih kecil.");
+        }
+      };
+      reader.readAsDataURL(file);
     }
 
-     (function gabungkanSubHalamanKeMenuUtama() {
+    function hapusFotoCustomCV() {
+      localStorage.removeItem(KEY_FOTO_CV);
+      terapkanProfilCV();
+    }
+
+    function resetProfilCV() {
+      localStorage.removeItem(KEY_PROFIL_CV);
+      localStorage.removeItem(KEY_FOTO_CV);
+      terapkanProfilCV();
+      toggleEditProfilBox(false);
+    }
+    function getFotoProsesKey(no) {
+      return "beras_cc_foto_proses_" + no + "_v1";
+    }
+
+    function terapkanFotoProses() {
+      for (let i = 1; i <= 4; i++) {
+        const foto = localStorage.getItem(getFotoProsesKey(i));
+        const imgEl = document.getElementById("prosesImg" + i);
+        const svgEl = document.getElementById("prosesSvg" + i);
+        if (!imgEl || !svgEl) continue;
+        if (foto) {
+          imgEl.src = foto;
+          imgEl.style.display = "block";
+          svgEl.style.display = "none";
+        } else {
+          imgEl.style.display = "none";
+          svgEl.style.display = "block";
+        }
+      }
+    }
+
+    function uploadFotoProses(no, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          localStorage.setItem(getFotoProsesKey(no), ev.target.result);
+          terapkanFotoProses();
+        } catch (err) {
+          alert("Ukuran foto terlalu besar untuk disimpan di browser. Pilih foto yang lebih kecil.");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetFotoProses(no) {
+      localStorage.removeItem(getFotoProsesKey(no));
+      terapkanFotoProses();
+    }
+
+    (function gabungkanSubHalamanKeMenuUtama() {
       function pindahkanPanel(panelId, tujuanSectionId) {
         const panel = document.getElementById(panelId)?.querySelector(".panel");
         const tujuan = document.getElementById(tujuanSectionId);
@@ -4176,40 +4500,35 @@
         }
       }
 
-      // Gabah & Rendemen
       pindahkanPanel("view-rendemen", "view-gabah");
-
-      // Penjualan & Pembayaran (Keluar + Nota + Pembayaran)
       pindahkanPanel("view-nota", "view-keluar");
       pindahkanPanel("view-pembayaran", "view-keluar");
-
-      // Karyawan & Gaji (Absensi + Slip Gaji)
       pindahkanPanel("view-slipgaji", "view-absensi");
-
-      // Budget, Biaya & PO (Modal + Biaya + PO)
       pindahkanPanel("view-biaya", "view-modal");
       pindahkanPanel("view-po", "view-modal");
     })();
 
-    terapkanProfilKeUI();
+    terapkanProfilCV();
 
     const savedTheme = localStorage.getItem("beras_cc_theme") || "dark";
     document.documentElement.setAttribute("data-theme", savedTheme);
-    document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️ Mode Terang" : "🌙 Mode Gelap";
-    populateModalInputs();
-    populateBatchDropdown();
-    calcRendemenPreview();
-    updateNotaPreview();
-    populateSlipDropdowns();
-    renderRekapSlipTable();
-    updateSlipPreview();
-    if (document.getElementById("absTanggal") && !document.getElementById("absTanggal").value) {
+    if (document.getElementById("themeBtn")) {
+      document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️ Mode Terang" : "🌙 Mode Gelap";
+    }
+    if (typeof populateModalInputs === "function") populateModalInputs();
+    if (typeof populateBatchDropdown === "function") populateBatchDropdown();
+    if (typeof calcRendemenPreview === "function") calcRendemenPreview();
+    if (typeof updateNotaPreview === "function") updateNotaPreview();
+    if (typeof populateSlipDropdowns === "function") populateSlipDropdowns();
+    if (typeof renderRekapSlipTable === "function") renderRekapSlipTable();
+    if (typeof updateSlipPreview === "function") updateSlipPreview();
+    if (document.getElementById("absTanggal") && !document.getElementById("absTanggal").value && typeof getDefaultDateForActivePeriod === "function") {
       document.getElementById("absTanggal").value = getDefaultDateForActivePeriod();
     }
-    renderAbsensiTable();
-    renderPembayaranTable();
-    syncAll();
-    pullFromGoogleSheets(true);
+    if (typeof renderAbsensiTable === "function") renderAbsensiTable();
+    if (typeof renderPembayaranTable === "function") renderPembayaranTable();
+    if (typeof syncAll === "function") syncAll();
+    if (typeof pullFromGoogleSheets === "function") pullFromGoogleSheets(true);
   </script>
 </body>
 </html>
