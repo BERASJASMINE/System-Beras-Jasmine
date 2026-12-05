@@ -355,6 +355,29 @@
       body.print-slip #slipPrintArea, body.print-slip #slipPrintArea * { visibility: visible; }
       body.print-slip #slipPrintArea { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
     }
+@media print {
+      body.print-pembayaran > * {
+        display: none !important;
+      }
+      body.print-pembayaran #strukBayarArea {
+        display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 16px !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+      }
+      body.print-pembayaran #strukBayarArea * {
+        display: revert !important;
+        visibility: visible !important;
+        color: #111827 !important;
+      }
+    }
 
     @media (max-width: 1280px) {
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
@@ -399,32 +422,31 @@
       <div class="brand-card">
         <div class="brand-emblem">🌾</div>
         <div>
-          <div class="brand-name">BERAS JASMINE</div>
-          <div class="brand-tag">NGEUNAH • TALUN</div>
-          <div class="brand-motto">Siklus Buku Tgl 1 – 28</div>
+          <div class="brand-name" id="sbBrandName">BERAS JASMINE</div>
+          <div class="brand-tag" id="sbBrandTag">NGEUNAH • TALUN</div>
+          <div class="brand-motto" id="sbBrandMotto">Siklus Buku Tgl 1 – 28</div>
         </div>
       </div>
 
+      <button type="button" class="nav-btn" data-view="profil" onclick="showDataView('profil', this)" style="margin-bottom:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(52,211,153,0.18);">
+        <span>🏢</span><span>Profil Perusahaan</span><span style="margin-left:auto;opacity:0.7;">→</span>
+      </button>
+
       <nav class="nav-list">
-        <button class="nav-btn active" data-view="dashboard" onclick="showDataView('dashboard', this)">📊 Dashboard</button>
-        <button class="nav-btn" data-view="livestok" onclick="showDataView('livestok', this)">📦 Live Stok (4 Item)</button>
-        <button class="nav-btn" data-view="rendemen" onclick="showDataView('rendemen', this)">⚖️ Aktual Kualitas & Rendemen</button>
-        <button class="nav-btn" data-view="modal" onclick="showDataView('modal', this)">💰 Budget Modal Bulan Ini</button>
-        <button class="nav-btn" data-view="gabah" onclick="showDataView('gabah', this)">🌾 Data Gabah Masuk</button>
-        <button class="nav-btn" data-view="biaya" onclick="showDataView('biaya', this)">🧾 Biaya Operasional</button>
-        <button class="nav-btn" data-view="keluar" onclick="showDataView('keluar', this)">🍚 Data Beras Keluar</button>
-        <button class="nav-btn" data-view="po" onclick="showDataView('po', this)">📋 Purchase Order (PO)</button>
-        <button class="nav-btn" data-view="stoktrx" onclick="showDataView('stoktrx', this)">🏷️ Target & Tutup Buku</button>
-        <button class="nav-btn" data-view="labarugi" onclick="showDataView('labarugi', this)">📈 Laporan & Rekap Laba Rugi</button>
-        <button class="nav-btn" data-view="nota" onclick="showDataView('nota', this)">🧾 Nota Penjualan</button>
-        <button class="nav-btn" data-view="slipgaji" onclick="showDataView('slipgaji', this)">💵 Slip Gaji Karyawan</button>
-        <button class="nav-btn" data-view="absensi" onclick="showDataView('absensi', this)">🕒 Absensi Karyawan</button>
+        <button type="button" class="nav-btn active" data-view="dashboard" onclick="showDataView('dashboard', this)">📊 Dashboard</button>
+        <button type="button" class="nav-btn" data-view="livestok" onclick="showDataView('livestok', this)">📦 Live Stok (4 Item)</button>
+        <button type="button" class="nav-btn" data-view="gabah" onclick="showDataView('gabah', this)">🌾 Gabah &amp; Rendemen</button>
+        <button type="button" class="nav-btn" data-view="keluar" onclick="showDataView('keluar', this)">🛒 Penjualan &amp; Pembayaran</button>
+        <button type="button" class="nav-btn" data-view="absensi" onclick="showDataView('absensi', this)">👥 Karyawan &amp; Gaji</button>
+        <button type="button" class="nav-btn" data-view="modal" onclick="showDataView('modal', this)">💼 Budget, Biaya &amp; PO</button>
+        <button type="button" class="nav-btn" data-view="stoktrx" onclick="showDataView('stoktrx', this)">🎯 Target &amp; Tutup Buku</button>
+        <button type="button" class="nav-btn" data-view="labarugi" onclick="showDataView('labarugi', this)">📊 Laporan &amp; Laba Rugi</button>
       </nav>
     </div>
 
     <div class="sidebar-bottom">
-      <button class="btn-sync" onclick="manualRefreshAndSync()">🔄 REFRESH & KIRIM ANTREAN</button>
-      <button class="nav-btn" onclick="openSheetSettingsModal()">🔗 URL Google Sheets</button>
+      <button type="button" class="btn-sync" onclick="manualRefreshAndSync()">🔄 REFRESH &amp; KIRIM ANTREAN</button>
+      <button type="button" class="nav-btn" onclick="openSheetSettingsModal()">🔗 URL Google Sheets</button>
     </div>
   </aside>
 
@@ -1535,6 +1557,194 @@
         </div>
       </div>
     </section>
+
+
+    <!-- VIEW PEMBAYARAN & NOTIF QRIS / TF -->
+    <section class="view-section" id="view-pembayaran">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>PEMBAYARAN & NOTIFIKASI MASUK (QRIS / TRANSFER)</h2>
+            <p>Terima notif masuk QRIS/TF • bunyi & badge otomatis • 1-klik cocokkan & tandai lunas nota</p>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn-ghost" onclick="bunyiNotifKasir()">🔔 Tes Suara</button>
+            <button type="button" class="btn-ghost" onclick="pullFromGoogleSheets(false)">↻ Cek Notif Sheets</button>
+            <button type="button" class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+            <button type="button" class="btn-add" onclick="cetakBuktiPembayaran()">🖨️ Cetak Bukti Bayar</button>
+          </div>
+        </div>
+
+        <div class="sub-grid-2" style="margin-bottom:18px;">
+<div class="nota-paper" id="strukBayarArea" style="margin-bottom:18px;max-width:440px;">
+  <div class="nota-header">
+    <h3>BUKTI PEMBAYARAN</h3>
+    <p>UD. BERAS JASMINE - TALUN</p>
+    <p>085888777653</p>
+  </div>
+  <div class="nota-row"><span>ID / Ref</span><span id="pbId">: -</span></div>
+  <div class="nota-row"><span>Waktu</span><span id="pbWaktu">: -</span></div>
+  <div class="nota-row"><span>Metode</span><span id="pbMetode">: -</span></div>
+  <div class="nota-row"><span>Pengirim</span><span id="pbPengirim">: -</span></div>
+  <div class="nota-row"><span>Status</span><span id="pbStatus">: -</span></div>
+  <div class="nota-divider"></div>
+  <div class="nota-row"><span>Keterangan Nota</span><span id="pbNota">: -</span></div>
+  <div class="nota-row"><span>Catatan / Ref</span><span id="pbCatatan">: -</span></div>
+  <div class="nota-total"><span>NOMINAL DITERIMA</span><span id="pbNominal">Rp 0</span></div>
+  <div class="nota-footer">Pembayaran sah tercatat di sistem UD. Beras Jasmine</div>
+</div>
+          <!-- PANEL INPUT / SIMULASI NOTIF MASUK -->
+          <div style="border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <div style="font-weight:700;margin-bottom:10px;">📥 Simulasi / Terima Payload QRIS & Transfer</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Metode Pembayaran</label>
+                <select id="payMetode" class="form-control">
+                  <option value="QRIS">QRIS</option>
+                  <option value="TRANSFER">TRANSFER BANK</option>
+                  <option value="CASH">CASH / TUNAI</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nominal Masuk (Rp)</label>
+                <input type="number" id="payNominal" class="form-control" placeholder="Contoh: 1500000" />
+              </div>
+              <div class="form-group">
+                <label>Nama Pengirim / Customer</label>
+                <input type="text" id="payPengirim" class="form-control" placeholder="Nama pembeli / rekening..." />
+              </div>
+              <div class="form-group">
+                <label>Cocokkan ke Nota Pending (Opsional)</label>
+                <select id="payTargetNota" class="form-control" onchange="isiNominalDariNotaTarget()">
+                  <option value="">-- Otomatis / Pilih Nota Pending --</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Catatan / Ref Transaksi</label>
+                <input type="text" id="payCatatan" class="form-control" placeholder="Contoh: QRIS Dinamis / Ref BCA 8821" />
+              </div>
+              <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-add" onclick="simulasiPayloadMasuk()">⚡ Simulasikan Notif Masuk (+ Bunyi)</button>
+                <button type="button" class="btn-ghost" onclick="toggleJsonPayloadBox()">{ } Paste JSON Webhook</button>
+              </div>
+
+              <!-- BOX TEST PAYLOAD JSON MENTAH -->
+              <div id="boxJsonPayload" class="form-group full" style="display:none;margin-top:6px;">
+                <label>Payload JSON Masuk (Format Webhook / Forwarder HP)</label>
+                <textarea id="payRawJson" class="form-control" rows="3" placeholder='{"metode":"QRIS","nominal":1500000,"pengirim":"Toko Makmur","ref":"QR-9921"}'></textarea>
+                <button type="button" class="btn-add" style="margin-top:6px;" onclick="prosesJsonPayloadManual()">Proses Payload JSON</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RINGKASAN STATUS PEMBAYARAN -->
+          <div style="border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-weight:700;margin-bottom:10px;">📊 Ringkasan Notifikasi & Pelunasan</div>
+              <div class="nota-row"><span>Notif Baru (Belum Diverifikasi)</span><strong id="sumNotifBaru" style="color:#f87171;">0 notif</strong></div>
+              <div class="nota-row"><span>Total Masuk via QRIS</span><strong id="sumPayQris">Rp 0</strong></div>
+              <div class="nota-row"><span>Total Masuk via Transfer</span><strong id="sumPayTf">Rp 0</strong></div>
+              <div class="nota-row"><span>Total Masuk via Cash</span><strong id="sumPayCash">Rp 0</strong></div>
+              <div class="nota-divider"></div>
+              <div class="nota-row"><span>Total Terverifikasi / Lunas</span><strong id="sumPayTotal" style="color:#34d399;">Rp 0</strong></div>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:12px;">
+              Tips: Saat notif masuk dengan nominal yang sama persis dengan salah satu Nota Pending, sistem otomatis menandai rekomendasi nota tersebut agar tinggal 1-klik <strong>Tandai Lunas</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- TABEL ANTREAN & RIWAYAT NOTIF PEMBAYARAN -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th class="num-center">Metode</th>
+                <th>Pengirim / Ref</th>
+                <th class="num-right">Nominal</th>
+                <th>Target Nota / Customer</th>
+                <th class="num-center">Status Notif</th>
+                <th class="num-center">Aksi Cepat</th>
+              </tr>
+            </thead>
+            <tbody id="pembayaranTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW PROFIL PERUSAHAAN -->
+    <section class="view-section" id="view-profil">
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>PROFIL PERUSAHAAN</h2>
+            <p>Identitas usaha UD. Beras Jasmine - Talun untuk sidebar, nota, dan slip gaji.</p>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn-ghost" onclick="resetProfilPerusahaan()">Reset Default</button>
+            <button type="button" class="btn-ghost" onclick="showDataView('dashboard')">← Dashboard</button>
+          </div>
+        </div>
+
+        <div class="sub-grid-2">
+          <form id="profilForm" onsubmit="simpanProfilPerusahaan(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nama Singkat (Sidebar)</label>
+                <input type="text" id="prfBrandName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Tag / Wilayah</label>
+                <input type="text" id="prfBrandTag" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Nama Resmi Usaha</label>
+                <input type="text" id="prfNamaUsaha" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>No. HP / WhatsApp</label>
+                <input type="text" id="prfKontak" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Moto / Siklus Buku</label>
+                <input type="text" id="prfMotto" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Subtitle Header</label>
+                <input type="text" id="prfSubtitle" class="form-control" required />
+              </div>
+              <div class="form-group full">
+                <label>Tagline Nota</label>
+                <input type="text" id="prfTaglineNota" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label>Alamat Usaha</label>
+                <input type="text" id="prfAlamat" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn-add">Simpan Profil Perusahaan</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="panel" style="margin-bottom:0;">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:12px;">Profil Aktif</h3>
+            <table class="kv-table">
+              <tbody>
+                <tr><td>Nama Sidebar</td><td id="pvBrandName">BERAS JASMINE</td></tr>
+                <tr><td>Tag</td><td id="pvBrandTag">NGEUNAH • TALUN</td></tr>
+                <tr><td>Nama Resmi</td><td id="pvNamaUsaha">UD. BERAS JASMINE - TALUN</td></tr>
+                <tr><td>Kontak</td><td id="pvKontak">085888777653</td></tr>
+                <tr><td>Siklus / Moto</td><td id="pvMotto">Siklus Buku Tgl 1 – 28</td></tr>
+                <tr><td>Alamat</td><td id="pvAlamat">Talun</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- MODAL FORM INPUT -->
@@ -1904,23 +2114,47 @@
       const target = document.getElementById("view-" + viewName);
       if (target) target.classList.add("active");
 
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      const matchedBtn = btnEl || document.querySelector(`.nav-btn[data-view="${viewName}"]`);
-      if (matchedBtn) matchedBtn.classList.add("active");
+      document.querySelectorAll(".sidebar .nav-btn[data-view]").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
 
       if (window.innerWidth <= 860) {
-        document.getElementById("sidebar").classList.remove("open");
-        document.getElementById("backdrop").classList.remove("show");
+        document.getElementById("sidebar")?.classList.remove("open");
+        document.getElementById("backdrop")?.classList.remove("show");
       }
-      if (viewName === "dashboard") buildCharts();
-      if (viewName === "rendemen") {
-        if (!document.getElementById("rdTanggal").value) {
-          document.getElementById("rdTanggal").value = getDefaultDateForActivePeriod();
-        }
-        populateBatchDropdown();
-        calcRendemenPreview();
+
+      if (viewName === "dashboard" && typeof buildCharts === "function") buildCharts();
+      if (viewName === "livestok" && typeof syncAll === "function") syncAll();
+      if (viewName === "gabah") {
+        const rdTgl = document.getElementById("rdTanggal");
+        if (rdTgl && !rdTgl.value) rdTgl.value = getDefaultDateForActivePeriod();
+        if (typeof populateBatchDropdown === "function") populateBatchDropdown();
+        if (typeof calcRendemenPreview === "function") calcRendemenPreview();
+        if (typeof renderGabahTable === "function") renderGabahTable();
+        if (typeof syncAll === "function") syncAll();
       }
-      if (viewName === "nota") updateNotaPreview();
+      if (viewName === "keluar") {
+        if (typeof renderKeluarTable === "function") renderKeluarTable();
+        if (typeof updateNotaPreview === "function") updateNotaPreview();
+        if (typeof renderPembayaranTable === "function") renderPembayaranTable();
+      }
+      if (viewName === "absensi") {
+        const absTgl = document.getElementById("absTanggal");
+        if (absTgl && !absTgl.value) absTgl.value = getDefaultDateForActivePeriod();
+        if (typeof renderAbsensiTable === "function") renderAbsensiTable();
+        if (typeof populateSlipDropdowns === "function") populateSlipDropdowns();
+        if (typeof renderRekapSlipTable === "function") renderRekapSlipTable();
+        if (typeof updateSlipPreview === "function") updateSlipPreview();
+      }
+      if (viewName === "modal") {
+        if (typeof populateModalInputs === "function") populateModalInputs();
+        if (typeof renderBiayaTable === "function") renderBiayaTable();
+        if (typeof renderPOTable === "function") renderPOTable();
+        if (typeof syncAll === "function") syncAll();
+      }
+      if (viewName === "profil" && typeof terapkanProfilKeUI === "function") {
+        terapkanProfilKeUI();
+      }
     }
 
     function getDefaultDateForActivePeriod() {
@@ -3483,6 +3717,481 @@
             </tr>`).join("")
         : '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);">Belum ada data absensi pada periode ini.</td></tr>';
     }
+    KEYS.pembayaran = "beras_cc_pembayaran_v1";
+    let pembayaranList = loadArray(KEYS.pembayaran, []);
+    let selectedPembayaranId = null;
+
+    function bunyiNotifKasir() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // Nada 1 (Ding)
+        const osc1 = ctx.createOscillator();
+        const gain1 = ctx.createGain();
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(880, now);
+        gain1.gain.setValueAtTime(0.18, now);
+        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc1.connect(gain1);
+        gain1.connect(ctx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.25);
+
+        // Nada 2 (Dong tinggi)
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(1318.5, now + 0.14);
+        gain2.gain.setValueAtTime(0.22, now + 0.14);
+        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc2.connect(gain2);
+        gain2.connect(ctx.destination);
+        osc2.start(now + 0.14);
+        osc2.stop(now + 0.55);
+      } catch (err) {
+        console.warn("Audio notif tidak didukung:", err);
+      }
+    }
+
+    function updateBadgeNotifBayar() {
+      const jumlahBaru = (pembayaranList || []).filter(p => p.status === "BARU").length;
+      const badge = document.getElementById("badgeNotifBayar");
+      if (badge) {
+        badge.textContent = jumlahBaru;
+        badge.style.display = jumlahBaru > 0 ? "inline-block" : "none";
+      }
+    }
+
+    function getNotaPendingList() {
+      if (typeof keluarList === "undefined" || !Array.isArray(keluarList)) return [];
+      return keluarList.filter(k => {
+        const st = String(k.status || "").toUpperCase();
+        return st !== "LUNAS";
+      });
+    }
+
+    function getNominalNota(item) {
+      if (!item) return 0;
+      if (item.total !== undefined) return Number(item.total) || 0;
+      if (item.jumlah !== undefined) return Number(item.jumlah) || 0;
+      const qty = Number(item.qty || item.berat || 0);
+      const harga = Number(item.harga || 0);
+      return qty * harga;
+    }
+
+    function populateTargetNotaDropdown() {
+      const sel = document.getElementById("payTargetNota");
+      if (!sel) return;
+      const pending = getNotaPendingList();
+      sel.innerHTML = `<option value="">-- Otomatis / Pilih Nota Pending --</option>` +
+        pending.map(n => {
+          const nom = getNominalNota(n);
+          const labelCust = n.customer || n.pembeli || n.pelanggan || n.nama || "Customer";
+          const labelNo = n.noNota || n.id || "-";
+          return `<option value="${n.id}" data-nominal="${nom}" data-customer="${String(labelCust).replace(/"/g, "&quot;")}">[${labelNo}] ${labelCust} — ${fmtRp(nom)}</option>`;
+        }).join("");
+    }
+
+    function isiNominalDariNotaTarget() {
+      const sel = document.getElementById("payTargetNota");
+      if (!sel || !sel.value) return;
+      const opt = sel.options[sel.selectedIndex];
+      const nom = opt?.getAttribute("data-nominal");
+      const cust = opt?.getAttribute("data-customer");
+      if (nom && !document.getElementById("payNominal").value) {
+        document.getElementById("payNominal").value = nom;
+      }
+      if (cust && !document.getElementById("payPengirim").value) {
+        document.getElementById("payPengirim").value = cust;
+      }
+    }
+
+    function toggleJsonPayloadBox() {
+      const box = document.getElementById("boxJsonPayload");
+      if (!box) return;
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function terimaPayloadPembayaran(payload, playSound = true) {
+      const metode = String(payload.metode || "QRIS").toUpperCase();
+      const nominal = parseFloat(payload.nominal) || 0;
+      if (nominal <= 0) {
+        alert("Nominal pembayaran masuk harus lebih dari Rp 0 cuk.");
+        return;
+      }
+
+      const pengirim = String(payload.pengirim || payload.sender || "Customer").trim();
+      const catatan = String(payload.catatan || payload.ref || "").trim();
+      let targetNotaId = payload.targetNotaId || "";
+
+      // Auto-match ke nota pending jika nominal sama persis
+      const pending = getNotaPendingList();
+      if (!targetNotaId) {
+        const cocok = pending.find(n => Math.round(getNominalNota(n)) === Math.round(nominal));
+        if (cocok) targetNotaId = cocok.id;
+      }
+
+      const now = new Date();
+      const waktuStr = `${fmtDate(now.toISOString().slice(0, 10))} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const record = {
+        id: payload.id || Date.now(),
+        tanggal: payload.tanggal || now.toISOString().slice(0, 10),
+        waktu: payload.waktu || waktuStr,
+        metode,
+        pengirim,
+        nominal,
+        catatan,
+        targetNotaId,
+        status: String(payload.status || "BARU").toUpperCase(),
+        keteranganLunas: payload.keteranganLunas || ""
+      };
+
+      pembayaranList.unshift(record);
+      localStorage.setItem(KEYS.pembayaran, JSON.stringify(pembayaranList));
+
+      if (playSound && record.status === "BARU") bunyiNotifKasir();
+      renderPembayaranTable();
+    }
+
+    function simulasiPayloadMasuk() {
+      const metode = document.getElementById("payMetode").value;
+      const nominal = parseFloat(document.getElementById("payNominal").value) || 0;
+      const pengirim = document.getElementById("payPengirim").value.trim() || "Pelanggan QRIS/TF";
+      const targetNotaId = document.getElementById("payTargetNota").value || "";
+      const catatan = document.getElementById("payCatatan").value.trim();
+
+      terimaPayloadPembayaran({ metode, nominal, pengirim, targetNotaId, catatan }, true);
+
+      document.getElementById("payNominal").value = "";
+      document.getElementById("payCatatan").value = "";
+    }
+
+    function prosesJsonPayloadManual() {
+      const raw = document.getElementById("payRawJson")?.value.trim();
+      if (!raw) return alert("Tempel JSON payload dulu cuk.");
+      try {
+        const parsed = JSON.parse(raw);
+        terimaPayloadPembayaran(parsed, true);
+        document.getElementById("payRawJson").value = "";
+      } catch (e) {
+        alert("Format JSON tidak valid cuk: " + e.message);
+      }
+    }
+
+    async function tandaiLunasDariNotif(payId) {
+      const idx = pembayaranList.findIndex(p => String(p.id) === String(payId));
+      if (idx < 0) return;
+
+      const pay = pembayaranList[idx];
+      let infoNota = "Terverifikasi (Tanpa Nota)";
+
+      if (pay.targetNotaId && typeof keluarList !== "undefined" && Array.isArray(keluarList)) {
+        const notaIdx = keluarList.findIndex(k => String(k.id) === String(pay.targetNotaId));
+        if (notaIdx >= 0) {
+          keluarList[notaIdx].status = "LUNAS";
+          if (typeof KEYS !== "undefined" && KEYS.keluar) {
+            localStorage.setItem(KEYS.keluar, JSON.stringify(keluarList));
+          }
+          const cust = keluarList[notaIdx].customer || keluarList[notaIdx].pembeli || keluarList[notaIdx].pelanggan || pay.pengirim;
+          const noNota = keluarList[notaIdx].noNota || keluarList[notaIdx].id;
+          infoNota = `Nota ${noNota} (${cust}) -> LUNAS`;
+        }
+      }
+
+      pembayaranList[idx].status = "LUNAS";
+      pembayaranList[idx].keteranganLunas = infoNota;
+      localStorage.setItem(KEYS.pembayaran, JSON.stringify(pembayaranList));
+
+      await pushToGoogleSheets("pembayaran", pembayaranList[idx]);
+
+      pilihPembayaranUntukStruk(pay.id);
+      renderPembayaranTable();
+      if (typeof syncAll === "function") syncAll();
+      alert(`Pembayaran ${fmtRp(pay.nominal)} (${pay.metode}) ditandai LUNAS! (${infoNota})`);
+    }
+
+    function hapusNotifPembayaran(payId) {
+      pembayaranList = pembayaranList.filter(p => String(p.id) !== String(payId));
+      localStorage.setItem(KEYS.pembayaran, JSON.stringify(pembayaranList));
+      if (String(selectedPembayaranId) === String(payId)) {
+        selectedPembayaranId = null;
+      }
+      renderPembayaranTable();
+    }
+
+    function pilihPembayaranUntukStruk(payId) {
+      selectedPembayaranId = payId;
+      const p = (pembayaranList || []).find(item => String(item.id) === String(payId));
+      if (!p) return;
+
+      const labelNota = p.keteranganLunas ||
+        (p.targetNotaId && typeof keluarList !== "undefined"
+          ? (() => {
+              const n = keluarList.find(k => String(k.id) === String(p.targetNotaId));
+              return n ? `Nota [${n.noNota || n.id}] ${n.customer || n.pembeli || n.pelanggan || "-"}` : "-";
+            })()
+          : "-");
+
+      if (document.getElementById("pbId")) document.getElementById("pbId").textContent = ": #" + p.id;
+      if (document.getElementById("pbWaktu")) document.getElementById("pbWaktu").textContent = ": " + (p.waktu || fmtDate(p.tanggal));
+      if (document.getElementById("pbMetode")) document.getElementById("pbMetode").textContent = ": " + (p.metode || "-");
+      if (document.getElementById("pbPengirim")) document.getElementById("pbPengirim").textContent = ": " + (p.pengirim || "-");
+      if (document.getElementById("pbStatus")) document.getElementById("pbStatus").textContent = ": " + (p.status || "-");
+      if (document.getElementById("pbNota")) document.getElementById("pbNota").textContent = ": " + labelNota;
+      if (document.getElementById("pbCatatan")) document.getElementById("pbCatatan").textContent = ": " + (p.catatan || "-");
+      if (document.getElementById("pbNominal")) document.getElementById("pbNominal").textContent = fmtRp(p.nominal || 0);
+    }
+
+    function cetakBuktiPembayaran() {
+      if (!selectedPembayaranId && Array.isArray(pembayaranList) && pembayaranList.length) {
+        pilihPembayaranUntukStruk(pembayaranList[0].id);
+      }
+
+      const strukEl = document.getElementById("strukBayarArea");
+      if (!strukEl) {
+        window.print();
+        return;
+      }
+
+      const parentAsli = strukEl.parentNode;
+      const nextSiblingAsli = strukEl.nextSibling;
+      let sudahDibersihkan = false;
+
+      const bersihkanPrint = () => {
+        if (sudahDibersihkan) return;
+        sudahDibersihkan = true;
+        document.body.classList.remove("print-pembayaran");
+        if (parentAsli) {
+          if (nextSiblingAsli) parentAsli.insertBefore(strukEl, nextSiblingAsli);
+          else parentAsli.appendChild(strukEl);
+        }
+        window.removeEventListener("afterprint", bersihkanPrint);
+      };
+
+      document.body.appendChild(strukEl);
+      document.body.classList.add("print-pembayaran");
+      window.addEventListener("afterprint", bersihkanPrint);
+
+      window.print();
+      setTimeout(bersihkanPrint, 1500);
+    }
+
+    function mergePembayaranDariSheets(rowsFromSheets) {
+      if (!Array.isArray(rowsFromSheets) || !rowsFromSheets.length) {
+        renderPembayaranTable();
+        return;
+      }
+
+      const existingIds = new Set((pembayaranList || []).map(p => String(p.id)));
+      let adaNotifBaruMasuk = false;
+
+      rowsFromSheets.forEach(r => {
+        const idStr = String(r.id || "").trim();
+        if (!idStr) return;
+
+        const mapped = {
+          id: Number(idStr) || idStr,
+          tanggal: r.tanggal || new Date().toISOString().slice(0, 10),
+          waktu: r.waktu || fmtDate(r.tanggal || new Date().toISOString().slice(0, 10)),
+          metode: String(r.metode || "QRIS").toUpperCase(),
+          pengirim: String(r.pengirim || "Customer").trim(),
+          nominal: Number(r.nominal) || 0,
+          catatan: String(r.catatan || "").trim(),
+          targetNotaId: r.targetNotaId || "",
+          status: String(r.status || "BARU").toUpperCase(),
+          keteranganLunas: String(r.keteranganLunas || "").trim()
+        };
+
+        if (!existingIds.has(idStr)) {
+          pembayaranList.unshift(mapped);
+          existingIds.add(idStr);
+          if (mapped.status === "BARU") adaNotifBaruMasuk = true;
+        } else {
+          const idx = pembayaranList.findIndex(p => String(p.id) === idStr);
+          if (idx >= 0) {
+            pembayaranList[idx] = { ...pembayaranList[idx], ...mapped };
+          }
+        }
+      });
+
+      localStorage.setItem(KEYS.pembayaran, JSON.stringify(pembayaranList));
+      if (adaNotifBaruMasuk) bunyiNotifKasir();
+      renderPembayaranTable();
+    }
+
+    function renderPembayaranTable() {
+      populateTargetNotaDropdown();
+      updateBadgeNotifBayar();
+
+      let countBaru = 0;
+      let totalQris = 0;
+      let totalTf = 0;
+      let totalCash = 0;
+
+      (pembayaranList || []).forEach(p => {
+        if (p.status === "BARU") countBaru += 1;
+        if (p.status === "LUNAS") {
+          const nom = Number(p.nominal) || 0;
+          if (p.metode === "QRIS") totalQris += nom;
+          else if (p.metode === "TRANSFER") totalTf += nom;
+          else totalCash += nom;
+        }
+      });
+
+      const elBaru = document.getElementById("sumNotifBaru");
+      if (elBaru) elBaru.textContent = `${countBaru} notif`;
+      if (document.getElementById("sumPayQris")) document.getElementById("sumPayQris").textContent = fmtRp(totalQris);
+      if (document.getElementById("sumPayTf")) document.getElementById("sumPayTf").textContent = fmtRp(totalTf);
+      if (document.getElementById("sumPayCash")) document.getElementById("sumPayCash").textContent = fmtRp(totalCash);
+      if (document.getElementById("sumPayTotal")) document.getElementById("sumPayTotal").textContent = fmtRp(totalQris + totalTf + totalCash);
+
+      const tbody = document.getElementById("pembayaranTableBody");
+      if (!tbody) return;
+
+      tbody.innerHTML = (pembayaranList || []).length
+        ? pembayaranList.map(p => {
+            const isBaru = p.status === "BARU";
+            let labelTarget = p.keteranganLunas || "-";
+            if (isBaru && p.targetNotaId && typeof keluarList !== "undefined") {
+              const n = keluarList.find(k => String(k.id) === String(p.targetNotaId));
+              if (n) {
+                labelTarget = `Cocok: [${n.noNota || n.id}] ${n.customer || n.pembeli || n.pelanggan || "-"}`;
+              }
+            }
+            return `
+              <tr style="${isBaru ? "background:rgba(245,158,11,0.08);" : ""}">
+                <td>${p.waktu || fmtDate(p.tanggal)}</td>
+                <td class="num-center"><span class="status-badge st-lunas">${p.metode}</span></td>
+                <td><strong>${p.pengirim}</strong>${p.catatan ? `<div style="font-size:11px;color:var(--text-muted);">${p.catatan}</div>` : ""}</td>
+                <td class="num-right"><strong>${fmtRp(p.nominal)}</strong></td>
+                <td>${labelTarget}</td>
+                <td class="num-center">
+                  <span class="status-badge ${isBaru ? "st-pending" : "st-lunas"}">${isBaru ? "🔔 NOTIF BARU" : "✅ LUNAS"}</span>
+                </td>
+                <td class="num-center" style="white-space:nowrap;">
+                  ${isBaru ? `<button type="button" class="btn-add" onclick="tandaiLunasDariNotif(${p.id})">✅ Tandai Lunas</button>` : ""}
+                  <button type="button" class="btn-ghost" onclick="pilihPembayaranUntukStruk(${p.id}); cetakBuktiPembayaran();">🧾 Struk</button>
+                  <button type="button" class="btn-del" onclick="hapusNotifPembayaran(${p.id})">Hapus</button>
+                </td>
+              </tr>`;
+          }).join("")
+        : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Belum ada notifikasi pembayaran masuk.</td></tr>`;
+
+      if (Array.isArray(pembayaranList) && pembayaranList.length) {
+        const targetAda = pembayaranList.some(x => String(x.id) === String(selectedPembayaranId));
+        pilihPembayaranUntukStruk(targetAda ? selectedPembayaranId : pembayaranList[0].id);
+      }
+    }
+
+    const KEY_PROFIL = "beras_cc_profil_v1";
+    const DEFAULT_PROFIL = {
+      brandName: "BERAS JASMINE",
+      brandTag: "NGEUNAH • TALUN",
+      namaUsaha: "UD. BERAS JASMINE - TALUN",
+      kontak: "085888777653",
+      motto: "Siklus Buku Tgl 1 – 28",
+      subtitle: "Rice Business Control Center • UD. Beras Jasmine - Talun",
+      taglineNota: "Pusat Grosir & Eceran Beras Kualitas Super",
+      alamat: "Talun"
+    };
+
+    function getProfilPerusahaan() {
+      try {
+        return { ...DEFAULT_PROFIL, ...JSON.parse(localStorage.getItem(KEY_PROFIL) || "{}") };
+      } catch {
+        return { ...DEFAULT_PROFIL };
+      }
+    }
+
+    function terapkanProfilKeUI() {
+      const p = getProfilPerusahaan();
+      if (document.getElementById("sbBrandName")) document.getElementById("sbBrandName").textContent = p.brandName;
+      if (document.getElementById("sbBrandTag")) document.getElementById("sbBrandTag").textContent = p.brandTag;
+      if (document.getElementById("sbBrandMotto")) document.getElementById("sbBrandMotto").textContent = p.motto;
+
+      const subEl = document.querySelector(".title-group p");
+      if (subEl) subEl.textContent = p.subtitle;
+
+      if (document.getElementById("prfBrandName")) document.getElementById("prfBrandName").value = p.brandName;
+      if (document.getElementById("prfBrandTag")) document.getElementById("prfBrandTag").value = p.brandTag;
+      if (document.getElementById("prfNamaUsaha")) document.getElementById("prfNamaUsaha").value = p.namaUsaha;
+      if (document.getElementById("prfKontak")) document.getElementById("prfKontak").value = p.kontak;
+      if (document.getElementById("prfMotto")) document.getElementById("prfMotto").value = p.motto;
+      if (document.getElementById("prfSubtitle")) document.getElementById("prfSubtitle").value = p.subtitle;
+      if (document.getElementById("prfTaglineNota")) document.getElementById("prfTaglineNota").value = p.taglineNota;
+      if (document.getElementById("prfAlamat")) document.getElementById("prfAlamat").value = p.alamat;
+
+      if (document.getElementById("pvBrandName")) document.getElementById("pvBrandName").textContent = p.brandName;
+      if (document.getElementById("pvBrandTag")) document.getElementById("pvBrandTag").textContent = p.brandTag;
+      if (document.getElementById("pvNamaUsaha")) document.getElementById("pvNamaUsaha").textContent = p.namaUsaha;
+      if (document.getElementById("pvKontak")) document.getElementById("pvKontak").textContent = p.kontak;
+      if (document.getElementById("pvMotto")) document.getElementById("pvMotto").textContent = p.motto;
+      if (document.getElementById("pvAlamat")) document.getElementById("pvAlamat").textContent = p.alamat || "-";
+
+      const notaHeader = document.querySelector("#notaPrintArea .nota-header");
+      if (notaHeader) {
+        notaHeader.innerHTML = `<h3>${p.namaUsaha}</h3><p>${p.taglineNota}</p><p>${p.kontak}</p>`;
+      }
+      const slipHeader = document.querySelector("#slipPrintArea .nota-header");
+      if (slipHeader) {
+        slipHeader.innerHTML = `<h3>SLIP GAJI KARYAWAN</h3><p>${p.namaUsaha}</p><p>${p.kontak}</p>`;
+      }
+    }
+
+    function simpanProfilPerusahaan(e) {
+      e.preventDefault();
+      const nextProfil = {
+        brandName: document.getElementById("prfBrandName").value.trim() || DEFAULT_PROFIL.brandName,
+        brandTag: document.getElementById("prfBrandTag").value.trim() || DEFAULT_PROFIL.brandTag,
+        namaUsaha: document.getElementById("prfNamaUsaha").value.trim() || DEFAULT_PROFIL.namaUsaha,
+        kontak: document.getElementById("prfKontak").value.trim() || DEFAULT_PROFIL.kontak,
+        motto: document.getElementById("prfMotto").value.trim() || DEFAULT_PROFIL.motto,
+        subtitle: document.getElementById("prfSubtitle").value.trim() || DEFAULT_PROFIL.subtitle,
+        taglineNota: document.getElementById("prfTaglineNota").value.trim() || DEFAULT_PROFIL.taglineNota,
+        alamat: document.getElementById("prfAlamat").value.trim() || DEFAULT_PROFIL.alamat
+      };
+      localStorage.setItem(KEY_PROFIL, JSON.stringify(nextProfil));
+      terapkanProfilKeUI();
+      alert("Profil perusahaan tersimpan!");
+    }
+
+    function resetProfilPerusahaan() {
+      localStorage.setItem(KEY_PROFIL, JSON.stringify(DEFAULT_PROFIL));
+      terapkanProfilKeUI();
+    }
+
+     (function gabungkanSubHalamanKeMenuUtama() {
+      function pindahkanPanel(panelId, tujuanSectionId) {
+        const panel = document.getElementById(panelId)?.querySelector(".panel");
+        const tujuan = document.getElementById(tujuanSectionId);
+        if (!panel || !tujuan) return;
+        if (!panel.dataset.merged) {
+          panel.dataset.merged = "1";
+          panel.style.marginTop = "16px";
+          tujuan.appendChild(panel);
+        }
+      }
+
+      // Gabah & Rendemen
+      pindahkanPanel("view-rendemen", "view-gabah");
+
+      // Penjualan & Pembayaran (Keluar + Nota + Pembayaran)
+      pindahkanPanel("view-nota", "view-keluar");
+      pindahkanPanel("view-pembayaran", "view-keluar");
+
+      // Karyawan & Gaji (Absensi + Slip Gaji)
+      pindahkanPanel("view-slipgaji", "view-absensi");
+
+      // Budget, Biaya & PO (Modal + Biaya + PO)
+      pindahkanPanel("view-biaya", "view-modal");
+      pindahkanPanel("view-po", "view-modal");
+    })();
+
+    terapkanProfilKeUI();
 
     const savedTheme = localStorage.getItem("beras_cc_theme") || "dark";
     document.documentElement.setAttribute("data-theme", savedTheme);
@@ -3498,6 +4207,7 @@
       document.getElementById("absTanggal").value = getDefaultDateForActivePeriod();
     }
     renderAbsensiTable();
+    renderPembayaranTable();
     syncAll();
     pullFromGoogleSheets(true);
   </script>
